@@ -6,10 +6,10 @@ SC2,SC2_method_vs_Remine-own-UUT,BIBLE,Remine-own-UUT,win,1.268,1.259,1.279,5 an
 SC2,SC2_method_vs_Remine-own-UUT,LEVIATHAN,Remine-own-UUT,tie,1.015,1.003,1.027,5 and 5 runs,True
 SC2,SC2_method_vs_Remine-own-UUT,FIFA,Remine-own-UUT,win,1.736,1.726,1.746,5 and 5 runs,True
 SC2,SC2_method_vs_Remine-own-UUT,KOSARAK,Remine-own-UUT,win,1.109,1.101,1.116,5 and 5 runs,True
-SC2,SC2_method_vs_Remine-own-UUT,DUNNHUMBY,Remine-own-UUT,tie,1.072,1.02,1.116,5 and 5 runs,True
+SC2,SC2_method_vs_Remine-own-UUT,DUNNHUMBY,Remine-own-UUT,tie,0.986,0.944,1.03,5 and 5 runs,False
 SC2,SC2_method_vs_Remine-own-UUT-reuse,BIBLE,Remine-own-UUT-reuse,win,1.248,1.236,1.261,5 and 5 runs,True
 SC2,SC2_method_vs_Remine-own-UUT-reuse,C8T1S5I8N5K,Remine-own-UUT-reuse,tie,0.967,0.962,0.973,5 and 5 runs,True
-SC2,SC2_method_vs_Remine-own-UUT-reuse,DUNNHUMBY,Remine-own-UUT-reuse,tie,1.052,0.999,1.098,5 and 5 runs,False
+SC2,SC2_method_vs_Remine-own-UUT-reuse,DUNNHUMBY,Remine-own-UUT-reuse,tie,0.977,0.924,1.035,5 and 5 runs,False
 SC2,SC2_method_vs_Remine-own-UUT-reuse,FIFA,Remine-own-UUT-reuse,win,1.761,1.75,1.772,5 and 5 runs,True
 SC2,SC2_method_vs_Remine-own-UUT-reuse,KOSARAK,Remine-own-UUT-reuse,tie,1.011,0.998,1.023,5 and 5 runs,False
 SC2,SC2_method_vs_Remine-own-UUT-reuse,LEVIATHAN,Remine-own-UUT-reuse,tie,0.99,0.978,1.003,5 and 5 runs,False

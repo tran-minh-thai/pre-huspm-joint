@@ -1,0 +1,154 @@
+key,value,source
+ORII_invoices,"53,628",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_invoices,"8,292",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_share_invoices,15.5%,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_ops,"ins 245, mod 244, del 29",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_operations,518,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_days,245,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_mod_by_cancel,218,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_lines,"6,086",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_removing,"1,955",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_lowering_only,"3,959",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_unmatched,172,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_unmatched_before,"1,397",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_dropped_no_customer,"235,287",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_dropped_stock_code_not_a_product,"3,673",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_dropped_price_0,60,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_overlap_rows,"22,523",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_d_init_sequences,"12,444",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_final_sequences,"12,453",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_sequences_inserted,"9,381",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_sequences_modified,"3,241",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_sequences_deleted,"9,372",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_window_months,12,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_expiry_operations,10,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_expiry_sequences,"9,353",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_emptied_operations,19,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_emptied_sequences,19,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_lines_after_last_day,"133,363",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_uut_pct,0.549,src/common/Datasets.java
+ORII_result_size_end,3,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_result_size_range,3 to 6,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_result_size_end,3,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_false_end,2,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_missed_end,2,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_wrong_max,4,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_wrong_max_day,2011-06-10,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_days_with_wrong,201 of 245,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_total_utility_end_pct,77.76%,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_utility_overstated_max_pct,109.58%,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_utility_overstated_max_day,2011-09-01,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_utility_overstated_end_max_pct,63.43%,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_cancel_result_size_end,4,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_false_end,1,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_missed_end,0,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_wrong_max,3,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_wrong_max_day,2011-09-01,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_days_with_wrong,105 of 245,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_total_utility_end_pct,1.07%,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_utility_overstated_max_pct,15.79%,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_utility_overstated_max_day,2011-08-01,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_utility_overstated_end_max_pct,1.51%,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_examples_leave,3,table_orii_examples.tex
+ORII_examples_enter,3,table_orii_examples.tex
+ORII_verify_comparisons,"3,633",results/verify-joint/husps-long-sc11/verify_husps.csv
+ORII_verify_mismatches,0,results/verify-joint/husps-long-sc11/verify_husps.csv
+ORII_verify_arms,Joint-rule+total-counter; Pre-HUSPM-Joint; Pre-HUSPM-Joint-w5; Remine-from-scratch; Remine-from-scratch-rebuild; Remine-own-UUT; Remine-own-UUT-rebuild,results/verify-joint/husps-long-sc11/verify_husps.csv
+ORII_verify_reference_arm,Pre-HUSPM-Joint-fixed-threshold,results/verify-joint/husps-long-sc11/verify_husps.csv
+ORII_verify_operations,518,results/verify-joint/husps-long-sc11/verify_husps.csv
+ORII_Method_runs,3,table_orii_streams.csv
+ORII_Method_stream_s,78.60,table_orii_streams.csv
+ORII_p99_Method_ms,290.544,table_orii_streams.csv
+ORII_median_Method_ms,189.627,table_orii_streams.csv
+ORII_rescans_Method,349,table_orii_streams.csv
+ORII_rescans_at_threshold_Method,196,table_orii_streams.csv
+ORII_rescans,349,table_orii_streams.csv
+ORII_rescans_at_threshold,196,table_orii_streams.csv
+ORII_FixedFloor_runs,3,table_orii_streams.csv
+ORII_FixedFloor_stream_s,68.67,table_orii_streams.csv
+ORII_p99_FixedFloor_ms,310.794,table_orii_streams.csv
+ORII_median_FixedFloor_ms,1.485,table_orii_streams.csv
+ORII_rescans_FixedFloor,253,table_orii_streams.csv
+ORII_rescans_at_threshold_FixedFloor,0,table_orii_streams.csv
+classes_aa_ORII_vs_FixedFloor,"wins 0, ties 0, losses 1 of 1",table_orii_streams.csv
+ORII_FixedFloor_over_method,0.874,table_orii_streams.csv
+ORII_method_over_FixedFloor,1.145,table_orii_streams.csv
+summary_ratio_ORII_FixedFloor_geomean,0.874,table_orii_streams.csv
+summary_ratio_ORII_FixedFloor_ci95,0.862 to 0.886,table_orii_streams.csv
+summary_ratio_ORII_FixedFloor_comparisons,1,table_orii_streams.csv
+summary_ratio_ORII_FixedFloor_single_run_comparisons,0,table_orii_streams.csv
+ORII_Window5_runs,3,table_orii_streams.csv
+ORII_Window5_stream_s,68.31,table_orii_streams.csv
+ORII_p99_Window5_ms,313.502,table_orii_streams.csv
+ORII_median_Window5_ms,1.415,table_orii_streams.csv
+ORII_rescans_Window5,253,table_orii_streams.csv
+ORII_rescans_at_threshold_Window5,0,table_orii_streams.csv
+classes_aa_ORII_vs_Window5,"wins 0, ties 0, losses 1 of 1",table_orii_streams.csv
+ORII_Window5_over_method,0.869,table_orii_streams.csv
+ORII_method_over_Window5,1.151,table_orii_streams.csv
+summary_ratio_ORII_Window5_geomean,0.869,table_orii_streams.csv
+summary_ratio_ORII_Window5_ci95,0.858 to 0.880,table_orii_streams.csv
+summary_ratio_ORII_Window5_comparisons,1,table_orii_streams.csv
+summary_ratio_ORII_Window5_single_run_comparisons,0,table_orii_streams.csv
+ORII_Remine_runs,3,table_orii_streams.csv
+ORII_Remine_stream_s,139.73,table_orii_streams.csv
+ORII_p99_Remine_ms,333.114,table_orii_streams.csv
+ORII_median_Remine_ms,270.314,table_orii_streams.csv
+classes_aa_ORII_vs_Remine,"wins 1, ties 0, losses 0 of 1",table_orii_streams.csv
+ORII_Remine_over_method,1.778,table_orii_streams.csv
+ORII_method_over_Remine,0.563,table_orii_streams.csv
+summary_ratio_ORII_Remine_geomean,1.778,table_orii_streams.csv
+summary_ratio_ORII_Remine_ci95,1.761 to 1.795,table_orii_streams.csv
+summary_ratio_ORII_Remine_comparisons,1,table_orii_streams.csv
+summary_ratio_ORII_Remine_single_run_comparisons,0,table_orii_streams.csv
+ORII_RemineUUT_runs,3,table_orii_streams.csv
+ORII_RemineUUT_stream_s,101.57,table_orii_streams.csv
+ORII_p99_RemineUUT_ms,234.198,table_orii_streams.csv
+ORII_median_RemineUUT_ms,195.553,table_orii_streams.csv
+classes_aa_ORII_vs_RemineUUT,"wins 1, ties 0, losses 0 of 1",table_orii_streams.csv
+ORII_RemineUUT_over_method,1.292,table_orii_streams.csv
+ORII_method_over_RemineUUT,0.774,table_orii_streams.csv
+summary_ratio_ORII_RemineUUT_geomean,1.292,table_orii_streams.csv
+summary_ratio_ORII_RemineUUT_ci95,1.251 to 1.323,table_orii_streams.csv
+summary_ratio_ORII_RemineUUT_comparisons,1,table_orii_streams.csv
+summary_ratio_ORII_RemineUUT_single_run_comparisons,0,table_orii_streams.csv
+ORII_Remine-UUT-reuse_runs,3,table_orii_streams.csv
+ORII_Remine-UUT-reuse_stream_s,99.06,table_orii_streams.csv
+ORII_p99_Remine-UUT-reuse_ms,221.323,table_orii_streams.csv
+ORII_median_Remine-UUT-reuse_ms,192.086,table_orii_streams.csv
+classes_aa_ORII_vs_Remine-UUT-reuse,"wins 1, ties 0, losses 0 of 1",table_orii_streams.csv
+ORII_Remine-UUT-reuse_over_method,1.260,table_orii_streams.csv
+ORII_method_over_Remine-UUT-reuse,0.793,table_orii_streams.csv
+summary_ratio_ORII_Remine-UUT-reuse_geomean,1.260,table_orii_streams.csv
+summary_ratio_ORII_Remine-UUT-reuse_ci95,1.239 to 1.288,table_orii_streams.csv
+summary_ratio_ORII_Remine-UUT-reuse_comparisons,1,table_orii_streams.csv
+summary_ratio_ORII_Remine-UUT-reuse_single_run_comparisons,0,table_orii_streams.csv
+ORII_PIHUPMOD_runs,3,table_orii_streams.csv
+ORII_PIHUPMOD_stream_s,112.31,table_orii_streams.csv
+ORII_p99_PIHUPMOD_ms,329.627,table_orii_streams.csv
+ORII_median_PIHUPMOD_ms,261.325,table_orii_streams.csv
+ORII_rescans_PIHUPMOD,421,table_orii_streams.csv
+ORII_rescans_at_threshold_PIHUPMOD,0,table_orii_streams.csv
+classes_aa_ORII_vs_PIHUPMOD,"wins 1, ties 0, losses 0 of 1",table_orii_streams.csv
+ORII_PIHUPMOD_over_method,1.429,table_orii_streams.csv
+ORII_method_over_PIHUPMOD,0.700,table_orii_streams.csv
+summary_ratio_ORII_PIHUPMOD_geomean,1.429,table_orii_streams.csv
+summary_ratio_ORII_PIHUPMOD_ci95,1.413 to 1.445,table_orii_streams.csv
+summary_ratio_ORII_PIHUPMOD_comparisons,1,table_orii_streams.csv
+summary_ratio_ORII_PIHUPMOD_single_run_comparisons,0,table_orii_streams.csv
+ORII_runs_per_arm,3,table_orii_streams.csv
+ORII_runs_per_arm_range,3 to 3,table_orii_streams.csv
+ORII_mem_PIHUPMOD_max_mb,56.0,results/campaign-mem/SC11
+ORII_mem_PIHUPMOD_final_mb,53.0,results/campaign-mem/SC11
+ORII_mem_Method_max_mb,56.0,results/campaign-mem/SC11
+ORII_mem_Method_final_mb,48.0,results/campaign-mem/SC11
+ORII_mem_FixedFloor_max_mb,55.0,results/campaign-mem/SC11
+ORII_mem_FixedFloor_final_mb,55.0,results/campaign-mem/SC11
+ORII_mem_Window5_max_mb,55.0,results/campaign-mem/SC11
+ORII_mem_Window5_final_mb,52.0,results/campaign-mem/SC11
+ORII_mem_Remine_max_mb,57.0,results/campaign-mem/SC11
+ORII_mem_Remine_final_mb,57.0,results/campaign-mem/SC11
+ORII_mem_RemineUUT_max_mb,45.0,results/campaign-mem/SC11
+ORII_mem_RemineUUT_final_mb,44.0,results/campaign-mem/SC11
+ORII_mem_Remine-UUT-reuse_max_mb,46.0,results/campaign-mem/SC11
+ORII_mem_Remine-UUT-reuse_final_mb,45.0,results/campaign-mem/SC11
