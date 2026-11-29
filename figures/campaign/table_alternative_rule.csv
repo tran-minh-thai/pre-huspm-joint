@@ -172,5 +172,5 @@ mixed_joint_rule_vs_PIHUPMOD,SC6B DUNNHUMBY,tie,1.042,5,5,0.965,1.104,tie
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC8,tie,0.924,3,3,0.918,0.929,loss
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC8P,loss,0.917,3,3,0.873,0.95,loss
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC9,tie,1.0,3,3,0.918,1.102,tie
-LONG_DUNNHUMBY_method_vs_FixedFloor,SC10,loss,0.86,3,3,0.823,0.919,loss
+LONG_DUNNHUMBY_method_vs_FixedFloor,SC10,tie,0.927,3,3,0.839,1.014,tie
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC10H,loss,0.904,3,3,0.856,0.93,loss
