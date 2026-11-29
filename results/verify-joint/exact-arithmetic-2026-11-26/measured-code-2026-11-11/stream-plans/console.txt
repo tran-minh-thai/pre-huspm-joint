@@ -36,8 +36,8 @@ SC9 C8T1S5I8N5K  seed 42    opSize 19  500 operations (250 insert, 250 delete, 0
 SC9 C8T1S5I8N5K  seed 1337  opSize 19  500 operations (250 insert, 250 delete, 0 modify); new sequences 0
 SC9 C8T1S5I8N5K  seed 2024  opSize 19  500 operations (250 insert, 250 delete, 0 modify); new sequences 0
 SC10 C8T1S5I8N5K  seed 42    opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 1425; picked among recent: 84 of 150
-SC10 C8T1S5I8N5K  seed 1337  opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 1425; picked among recent: 91 of 150
-SC10 C8T1S5I8N5K  seed 2024  opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 1425; picked among recent: 86 of 150
+SC10 C8T1S5I8N5K  seed 1337  opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 1425; picked among recent: 90 of 150
+SC10 C8T1S5I8N5K  seed 2024  opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 1425; picked among recent: 88 of 150
 SC10H C8T1S5I8N5K  seed 42    opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 0
 SC10H C8T1S5I8N5K  seed 1337  opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 0
 SC10H C8T1S5I8N5K  seed 2024  opSize 19  500 operations (350 insert, 75 delete, 75 modify); new sequences 0
