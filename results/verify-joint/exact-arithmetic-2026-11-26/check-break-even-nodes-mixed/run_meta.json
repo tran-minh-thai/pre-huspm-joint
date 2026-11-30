@@ -1,0 +1,16 @@
+{
+  "command": "~/.venvs/pre-huspm-adaptive/bin/python analysis/check_break_even.py --results results/verify-joint/exact-arithmetic-2026-11-26/initial-cycle-2026-11-02/husps-mixed-break-even-nodes --plans results-probe/floor-policy/mixed-plans/mixed_plans.tsv",
+  "path_substitutions": 1,
+  "build_dir": "build-rerun",
+  "git_commit": "e59aea7ae78c08bf0896d14b7a63eb6897fdc864",
+  "tree": "src clean, other files modified",
+  "source_sha256": "0b25c70bdfb51b83d10ec86becd773ef276766b56f424dd11f05b3f2ab2ac09d",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+  "machine": "ThaiTMs-MacBook-Pro.local",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-01T06:30:47",
+  "end": "2026-12-01T06:31:04",
+  "exit_code": 0
+}
