@@ -4091,6 +4091,41 @@ def sc1_runtime_runs_keys(put, out, src="table_SC1_runtime_replicates.csv"):
         + (f", except {'; '.join(other)}" if other else ""), src)
 
 
+def sc2_rescan_gap_keys(put, region, pairs):
+    """Differences in rescans on SC2 (fixed lower threshold): Pre-HUSPM-TSU and Pre-HUSPM-SWUmax minus
+    the joint rule, per database and for each group of databases that share a difference (key named after
+    the group, so a sentence naming a group that has split cites a key that no longer exists and the check of
+    the manuscript fails), and the extremes of alpha and of the gain over the databases outside
+    PREDICTED_LARGEST, with the database that attains them."""
+    src = "table_SC2_operating_region.csv"
+    t = region.set_index("dataset")
+    tsu = {d: int(t.loc[d, "rescans_tsu"] - t.loc[d, "rescans"]) for d in t.index
+           if pd.notna(t.loc[d, "rescans_tsu"]) and t.loc[d, "increments"] == 100}
+    swu = {d: int(t.loc[d, "rescans_swumax"] - t.loc[d, "rescans"]) for d in pairs}
+    for d, v in tsu.items():
+        put(f"SC2_rescans_TSU_minus_joint_{d}", v, src)
+    for d, v in swu.items():
+        put(f"SC2_rescans_SWUmax_minus_joint_{d}", v, src)
+    groups = {}
+    for d, v in tsu.items():
+        groups.setdefault(v, []).append(d)
+    for v, ds in groups.items():
+        if len(ds) > 1:
+            put("SC2_rescans_TSU_minus_joint_" + "_".join(sorted(ds)), v, src)
+    put("SC2_joint_eq_swumax", sum(v == 0 for v in swu.values()), src)
+    put("SC2_joint_eq_swumax_databases", " ".join(sorted(d for d, v in swu.items() if v == 0)), src)
+    others = [d for d in t.index if d not in mf.PREDICTED_LARGEST and pd.notna(t.loc[d, "alpha_median"])]
+    if others:
+        a = t.loc[others, "alpha_median"]
+        g = t.loc[others, "gain_at_decisions"].dropna()
+        put("SC2_alpha_decisions_others_max_median_pct", f"{100 * a.max():.1f}", src)
+        put("SC2_alpha_decisions_others_min_median_pct", f"{100 * a.min():.1f}", src)
+        put("SC2_alpha_decisions_others_min_dataset", a.idxmin(), src)
+        put("SC2_gain_decisions_others_min", f"{g.min():.2f}", src)
+        put("SC2_gain_decisions_others_max", f"{g.max():.2f}", src)
+        put("SC2_gain_decisions_others_max_dataset", g.idxmax(), src)
+
+
 def export_all(out_dir=None):
     out = out_dir or mf.OUT_DIR
     os.makedirs(out, exist_ok=True)
@@ -4649,6 +4684,7 @@ def export_all(out_dir=None):
                 f"differ: largest {sorted(top)}, smallest {sorted(bottom)}", src)
             pairs, more, raised = mf.rescan_order_check(region)
             put("SC2_joint_le_swumax", f"{len(pairs) - len(more)}/{len(pairs)}", "table_SC2_operating_region.csv")
+            sc2_rescan_gap_keys(put, region, pairs)
 
     th = [dict(dataset=d, d_init=v["d_init"], default_uut=v["default_uut"], r_l=v["sl_ratio"],
                thresholds=" ".join(f"{x:.6f}" for x in v["sweep"])) for d, v in mf.DATASETS.items()]
