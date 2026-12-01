@@ -4126,6 +4126,17 @@ def sc2_rescan_gap_keys(put, region, pairs):
         if len(ds) > 1:
             put("SC2_rescans_TSU_minus_joint_" + "_".join(sorted(ds)), v, src)
     put("SC2_joint_eq_swumax", sum(v == 0 for v in swu.values()), src)
+    # streams where the method (with its threshold selection) rescans at every increment and mines each
+    # rescan at the threshold, and streams where both Pre-HUSPM-TSU and the joint rule at the fixed lower
+    # threshold rescan at every increment: one key named after the whole group, valued the increments
+    full = t[t["increments"] == 100]
+    at_uut = sorted(d for d in full.index if full.loc[d, "method_rescans"] == 100
+                    and full.loc[d, "method_rescans_at_uut"] == 100)
+    if at_uut:
+        put("SC2_FloorSelect_all_at_threshold_" + "_".join(at_uut), 100, src)
+    for d in full.index:
+        if full.loc[d, "rescans"] == 100 and full.loc[d, "rescans_tsu"] == 100:
+            put(f"SC2_rescans_TSU_and_joint_all_increments_{d}", 100, src)
     put("SC2_joint_eq_swumax_databases", " ".join(sorted(d for d, v in swu.items() if v == 0)), src)
     others = [d for d in t.index if d not in mf.PREDICTED_LARGEST and pd.notna(t.loc[d, "alpha_median"])]
     if others:
