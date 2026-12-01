@@ -1798,6 +1798,7 @@ def sc2_isolation_keys(put, iso):
     T = {(r.dataset, r.algorithm): r for r in iso.itertuples() if r.finished}
     RT = _sc2_run_totals()
     rule_ratio = {}
+    floor_tracked = {}   # tag -> [(dataset, mean tracked set over the direct increments, over the max floor's)]
     for d in sorted({r.dataset for r in iso.itertuples()}):
         pr = T.get((d, FIXED))
         if pr is None:
@@ -1834,6 +1835,7 @@ def sc2_isolation_keys(put, iso):
             if pr.direct_increments and pr.tracked_direct_mean > 0:
                 put(f"SC2_floor_{tag}_over_max_floor_{d}_tracked_direct", f"{x.tracked_direct_mean / pr.tracked_direct_mean:.2f}",
                     src)
+                floor_tracked.setdefault(tag, []).append((d, x.tracked_direct_mean / pr.tracked_direct_mean))
                 if tag == "min_floor":
                     put(f"SC2_floor_{d}_direct_increments", pr.direct_increments, src)
             put(f"SC2_floor_{tag}_{d}_rescans_equal_max_floor", "yes" if x.rescans == pr.rescans
@@ -1850,6 +1852,15 @@ def sc2_isolation_keys(put, iso):
             put(f"SC2_isolation_tracking_over_fixed_floor_{d}", f"{x.time_s / pr.time_s:.2f}", src)
             put(f"SC2_isolation_tracking_tracked_over_fixed_floor_{d}",
                 f"{x.tracked_after_last / pr.tracked_after_last:.2f}" if pr.tracked_after_last else "", src)
+    # each discard floor over the streams with direct increments: the smallest and the largest ratio of the
+    # mean tracked set, with the stream that attains each (the ratios as printed per stream)
+    for tag, v in floor_tracked.items():
+        lo, hi = min(v, key=lambda t: t[1]), max(v, key=lambda t: t[1])
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_min", f"{lo[1]:.2f}", src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_min_dataset", lo[0], src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_max", f"{hi[1]:.2f}", src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_max_dataset", hi[0], src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_streams", len(v), src)
     # the rule over every stream: each Pre-HUSPM test on the proposal's miner and tracking over the
     # joint rule, the smallest and the largest ratio, and the largest change in either direction
     for a, v in rule_ratio.items():
@@ -2023,6 +2034,8 @@ def sc7_static_runtime(put, t7):
             lo, hi = min(slower, key=slower.get), max(slower, key=slower.get)
             put(f"SC7_{tag}_slower_on", f"{len(slower)} ({slower[lo]:.2f} {lo} to {slower[hi]:.2f} {hi})",
                 "table_SC7_static.csv")
+            put(f"SC7_{tag}_slower_on_min_dataset", lo, "table_SC7_static.csv")
+            put(f"SC7_{tag}_slower_on_max_dataset", hi, "table_SC7_static.csv")
         put(f"SC7_{tag}_faster_on", "; ".join(f"{d} {r:.2f}" for d, r in sorted(faster.items())) or "none",
             "table_SC7_static.csv")
         put(f"SC7_{tag}_runs_overlapping", "; ".join(d for d, st_ in sorted(state.items()) if st_ == "overlapping")
@@ -4582,6 +4595,8 @@ def export_all(out_dir=None):
             if len(r):
                 put("SC7_no_IPS_explored_over_full_min", f"{r.min():.2f} ({r.idxmin()})", "table_SC7_static.csv")
                 put("SC7_no_IPS_explored_over_full_max", f"{r.max():.2f} ({r.idxmax()})", "table_SC7_static.csv")
+                put("SC7_no_IPS_explored_over_full_min_dataset", r.idxmin(), "table_SC7_static.csv")
+                put("SC7_no_IPS_explored_over_full_max_dataset", r.idxmax(), "table_SC7_static.csv")
         sc7_static_runtime(put, t7)
 
     # Keys requested by name.

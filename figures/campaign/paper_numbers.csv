@@ -6209,6 +6209,8 @@ SC3_all_explored_proposal_over_Pre-HUSPM_min,0.18 (C8T1S5I8N5K),table_explored_n
 SC3_all_explored_proposal_over_Pre-HUSPM_max,0.31 (C8T1S5I8N5K),table_explored_nodes.csv
 SC7_no_IPS_explored_over_full_min,2.52 (TAFENG),table_SC7_static.csv
 SC7_no_IPS_explored_over_full_max,350.94 (KOSARAK),table_SC7_static.csv
+SC7_no_IPS_explored_over_full_min_dataset,TAFENG,table_SC7_static.csv
+SC7_no_IPS_explored_over_full_max_dataset,KOSARAK,table_SC7_static.csv
 SC7_IUB_explored_equal,8/8,table_SC7_static.csv
 SC7_IUB_over_full_SIGN,0.97 (separated),table_SC7_static.csv
 SC7_IUB_SIGN_s,0.24 vs 0.25,table_SC7_static.csv
@@ -6227,6 +6229,8 @@ SC7_IUB_TAFENG_s,0.25 vs 0.23,table_SC7_static.csv
 SC7_IUB_over_full_DUNNHUMBY,0.96 (overlapping),table_SC7_static.csv
 SC7_IUB_DUNNHUMBY_s,2.51 vs 2.61,table_SC7_static.csv
 SC7_IUB_slower_on,4 (1.01 LEVIATHAN to 1.08 TAFENG),table_SC7_static.csv
+SC7_IUB_slower_on_min_dataset,LEVIATHAN,table_SC7_static.csv
+SC7_IUB_slower_on_max_dataset,TAFENG,table_SC7_static.csv
 SC7_IUB_faster_on,BIBLE 1.00; DUNNHUMBY 0.96; FIFA 1.00; SIGN 0.97,table_SC7_static.csv
 SC7_IUB_runs_overlapping,BIBLE; C8T1S5I8N5K; DUNNHUMBY; FIFA; KOSARAK; LEVIATHAN,table_SC7_static.csv
 SC7_IPS_over_full_SIGN,1.54 (separated),table_SC7_static.csv
@@ -6246,6 +6250,8 @@ SC7_IPS_TAFENG_s,0.24 vs 0.23,table_SC7_static.csv
 SC7_IPS_over_full_DUNNHUMBY,2.22 (separated),table_SC7_static.csv
 SC7_IPS_DUNNHUMBY_s,5.79 vs 2.61,table_SC7_static.csv
 SC7_IPS_slower_on,8 (1.04 TAFENG to 11.11 FIFA),table_SC7_static.csv
+SC7_IPS_slower_on_min_dataset,TAFENG,table_SC7_static.csv
+SC7_IPS_slower_on_max_dataset,FIFA,table_SC7_static.csv
 SC7_IPS_faster_on,none,table_SC7_static.csv
 SC7_IPS_runs_overlapping,TAFENG,table_SC7_static.csv
 SC7_Pre_HUSPM_over_full_SIGN,4.83 (separated),table_SC7_static.csv
@@ -6265,6 +6271,8 @@ SC7_Pre_HUSPM_TAFENG_s,0.19 vs 0.23,table_SC7_static.csv
 SC7_Pre_HUSPM_over_full_DUNNHUMBY,7.61 (separated),table_SC7_static.csv
 SC7_Pre_HUSPM_DUNNHUMBY_s,19.81 vs 2.61,table_SC7_static.csv
 SC7_Pre_HUSPM_slower_on,7 (1.28 KOSARAK to 41.47 FIFA),table_SC7_static.csv
+SC7_Pre_HUSPM_slower_on_min_dataset,KOSARAK,table_SC7_static.csv
+SC7_Pre_HUSPM_slower_on_max_dataset,FIFA,table_SC7_static.csv
 SC7_Pre_HUSPM_faster_on,TAFENG 0.82,table_SC7_static.csv
 SC7_Pre_HUSPM_runs_overlapping,none,table_SC7_static.csv
 verify_ips_vs_exhaustive_databases,2000,table_verification.csv
@@ -7220,6 +7228,16 @@ SC2_floor_plain_floor_over_max_floor_TAFENG_separation,overlapping,table_SC2_rul
 SC2_isolation_tracking_minus_fixed_floor_TAFENG_s,-1.33,table_SC2_rule_isolation.csv
 SC2_isolation_tracking_over_fixed_floor_TAFENG,0.78,table_SC2_rule_isolation.csv
 SC2_isolation_tracking_tracked_over_fixed_floor_TAFENG,21.11,table_SC2_rule_isolation.csv
+SC2_floor_min_floor_over_max_floor_tracked_direct_min,1.00,table_SC2_rule_isolation.csv
+SC2_floor_min_floor_over_max_floor_tracked_direct_min_dataset,TAFENG,table_SC2_rule_isolation.csv
+SC2_floor_min_floor_over_max_floor_tracked_direct_max,1.91,table_SC2_rule_isolation.csv
+SC2_floor_min_floor_over_max_floor_tracked_direct_max_dataset,SIGN,table_SC2_rule_isolation.csv
+SC2_floor_min_floor_over_max_floor_tracked_direct_streams,6,table_SC2_rule_isolation.csv
+SC2_floor_plain_floor_over_max_floor_tracked_direct_min,1.06,table_SC2_rule_isolation.csv
+SC2_floor_plain_floor_over_max_floor_tracked_direct_min_dataset,C8T1S5I8N5K,table_SC2_rule_isolation.csv
+SC2_floor_plain_floor_over_max_floor_tracked_direct_max,3.20,table_SC2_rule_isolation.csv
+SC2_floor_plain_floor_over_max_floor_tracked_direct_max_dataset,FIFA,table_SC2_rule_isolation.csv
+SC2_floor_plain_floor_over_max_floor_tracked_direct_streams,6,table_SC2_rule_isolation.csv
 SC2_isolation_rule_Joint-miner+SWUmax_over_fixed_floor_range,0.997 (LEVIATHAN) to 1.085 (TAFENG),table_SC2_rule_isolation.csv
 SC2_isolation_rule_Joint-miner+SWUmax_over_fixed_floor_largest_change_pct,8.5 (TAFENG),table_SC2_rule_isolation.csv
 SC2_isolation_rule_Joint-miner+TSU_over_fixed_floor_range,0.998 (DUNNHUMBY) to 1.905 (TAFENG),table_SC2_rule_isolation.csv
