@@ -35,6 +35,7 @@ ORII_stale_missed_end,2,results-invariant/stale-result/2026-11-26-uut-0.00549-in
 ORII_stale_wrong_max,4,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
 ORII_stale_wrong_max_day,2011-06-10,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
 ORII_stale_days_with_wrong,201 of 245,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
+ORII_stale_wrong_days,201,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
 ORII_stale_total_utility_end_pct,77.76%,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
 ORII_stale_utility_overstated_max_pct,109.58%,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
 ORII_stale_utility_overstated_max_day,2011-09-01,results-invariant/stale-result/2026-11-26-uut-0.00549-insertonly/stale_by_day.csv
@@ -45,6 +46,7 @@ ORII_stale_cancel_missed_end,0,results-invariant/stale-result/2026-11-26-uut-0.0
 ORII_stale_cancel_wrong_max,3,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
 ORII_stale_cancel_wrong_max_day,2011-09-01,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
 ORII_stale_cancel_days_with_wrong,105 of 245,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
+ORII_stale_cancel_wrong_days,105,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
 ORII_stale_cancel_total_utility_end_pct,1.07%,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
 ORII_stale_cancel_utility_overstated_max_pct,15.79%,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
 ORII_stale_cancel_utility_overstated_max_day,2011-08-01,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
@@ -138,6 +140,9 @@ summary_ratio_ORII_PIHUPMOD_comparisons,1,table_orii_streams.csv
 summary_ratio_ORII_PIHUPMOD_single_run_comparisons,0,table_orii_streams.csv
 ORII_runs_per_arm,3,table_orii_streams.csv
 ORII_runs_per_arm_range,3 to 3,table_orii_streams.csv
+ORII_mine_ms_at_threshold,190.707,SC11_long.csv (mine_ms)
+ORII_mine_ms_below,266.170,SC11_long.csv (mine_ms)
+ORII_mine_runs,3,SC11_long.csv (mine_ms)
 ORII_mem_PIHUPMOD_max_mb,56.0,results/campaign-mem/SC11
 ORII_mem_PIHUPMOD_final_mb,53.0,results/campaign-mem/SC11
 ORII_mem_Method_max_mb,56.0,results/campaign-mem/SC11
