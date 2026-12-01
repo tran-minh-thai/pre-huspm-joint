@@ -114,6 +114,7 @@ def stale_keys(put, uut, other, prefix):
     put(f"{prefix}_wrong_max", int(t.loc[i, "wrong_patterns"]), src)
     put(f"{prefix}_wrong_max_day", t.loc[i, "day"], src)
     put(f"{prefix}_days_with_wrong", f"{int((t['wrong_patterns'] > 0).sum())} of {len(t) - 1}", src)
+    put(f"{prefix}_wrong_days", int((t["wrong_patterns"] > 0).sum()), src)
     put(f"{prefix}_total_utility_end_pct",
         f"{pct(end['total_utility_without_cancellations'] - end['total_utility'], end['total_utility']):.2f}%", src)
     j = int(t["utility_overstated_max_pct"].idxmax())
@@ -148,7 +149,7 @@ def examples_table(stale_dir, out, put):
     put("ORII_examples_enter", int((ex["kind"] == "enter by threshold").sum()), src)
     lines = ["\\begin{table}[!htbp]\\centering", "\\setlength{\\tabcolsep}{3pt}", "\\footnotesize",
              "\\caption{Patterns leaving and entering the result on SC11}\\label{tab:orii_examples}",
-             "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llp{7.2cm}rr@{}}\\toprule",
+             "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}ll>{\\raggedright\\arraybackslash}p{4.9cm}rr@{}}\\toprule",
              "Change & Day & Pattern & Utility & Threshold \\\\\\midrule"]
     for r in ex.itertuples():
         change = "leaves" if r.kind.startswith("leave") else "enters"
@@ -187,6 +188,35 @@ def run_totals(raw, arm):
     a = raw[(raw["algorithm"] == arm) & (raw["kind"] != "INIT")]
     ok = a.groupby("replicate")["status"].apply(lambda s: bool((s == "OK").all()))
     return [float(g["runtime_ms"].sum()) / 1000.0 for tag, g in a.groupby("replicate") if ok[tag]]
+
+
+def mine_time_keys(put, raw):
+    """The method's mean time of one mine (column mine_ms) at the threshold and below it: per run the mean over
+    its rescans, then the mean over the runs. A rescan is a row whose rescan_count rose; it is at the threshold
+    when rescans_at_uut rose too (and then lut_dyn equals uut_val), below it otherwise (lut_dyn below uut_val)."""
+    src = "SC11_long.csv (mine_ms)"
+    at_runs, below_runs = [], []
+    for tag, g in raw[raw["algorithm"] == ls.METHOD].groupby("replicate"):
+        g = g.sort_values("iteration")
+        rose = g["rescan_count"].diff().fillna(0) > 0
+        at = g["rescans_at_uut"].diff().fillna(0) > 0
+        if (at & ~rose).any():
+            sys.exit(f"[{SC}] {tag}: a rescan at the threshold counted without a rescan")
+        r = g[rose & (g["kind"] != "INIT")]
+        if r["mine_ms"].isna().any():
+            sys.exit(f"[{SC}] {tag}: a rescan without mine_ms")
+        ra, rb = r[at[r.index]], r[~at[r.index]]
+        if not (ra["lut_dyn"] == ra["uut_val"]).all() or not (rb["lut_dyn"] < rb["uut_val"]).all():
+            sys.exit(f"[{SC}] {tag}: the level of a rescan disagrees with lut_dyn")
+        if len(r) != int(g["rescan_count"].max()):
+            sys.exit(f"[{SC}] {tag}: {len(r)} rescan rows, rescan_count {int(g['rescan_count'].max())}")
+        at_runs.append(float(ra["mine_ms"].mean()))
+        below_runs.append(float(rb["mine_ms"].mean()))
+    if not at_runs:
+        sys.exit(f"[{SC}] no run of {ls.METHOD}")
+    put("ORII_mine_ms_at_threshold", f"{np.mean(at_runs):.3f}", src)
+    put("ORII_mine_ms_below", f"{np.mean(below_runs):.3f}", src)
+    put("ORII_mine_runs", len(at_runs), src)
 
 
 def timing_keys(put, raw, df, runs_of, out):
@@ -290,6 +320,7 @@ def main(argv=None):
     else:
         df, runs_of = ls.mean_over_runs(SC, raw)
         timing_keys(put, raw, df, runs_of, a.out)
+        mine_time_keys(put, raw)
     memory_keys(put, a.mem_root, a.no_done)
     k = pd.DataFrame(nums)
     if k["key"].duplicated().any():

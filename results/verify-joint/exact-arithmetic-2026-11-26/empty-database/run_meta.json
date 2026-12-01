@@ -1,0 +1,16 @@
+{
+  "command": "java -cp build-five verify.EmptyDatabaseCheck 3000 7",
+  "path_substitutions": 0,
+  "build_dir": "build-five",
+  "git_commit": "f85bd9de1488e586ede995860be30d748b530cb8",
+  "tree": "src clean, other files modified",
+  "source_sha256": "0b25c70bdfb51b83d10ec86becd773ef276766b56f424dd11f05b3f2ab2ac09d",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+  "machine": "ThaiTMs-MacBook-Pro.local",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-01T06:40:35",
+  "end": "2026-12-01T06:40:43",
+  "exit_code": 0
+}

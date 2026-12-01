@@ -7,12 +7,12 @@ SC3_cold_miner_at_threshold_vs_HUSP-SP,12,0,1.219,1.099,1.28
 SC1_cold_method_vs_HUSP-ULL,32,0,0.823,0.809,0.838
 SC1_cold_method_vs_HUSP-SP,32,0,0.913,0.897,0.926
 SC1_method_vs_HUSP-ULL,36,0,0.986,0.966,1.019
-SC2_method_vs_IncUSP-Miner+,7,1,2.806,2.781,2.827
-SC2_method_vs_Remine-own-UUT,8,0,1.291,1.281,1.299
-SC2_method_vs_Remine-own-UUT-reuse,8,0,1.192,1.182,1.201
+SC2_method_vs_IncUSP-Miner+,7,1,2.796,2.771,2.816
+SC2_method_vs_Remine-own-UUT,8,0,1.277,1.267,1.287
+SC2_method_vs_Remine-own-UUT-reuse,8,0,1.181,1.169,1.193
 mixed_pooled_stream_vs_Remine,15,0,1.679,1.675,1.685
 mixed_pooled_stream_vs_Remine-UUT,15,0,1.249,1.23,1.264
 mixed_pooled_stream_vs_Remine-UUT-reuse,15,0,1.122,1.106,1.139
 mixed_joint_rule_vs_PIHUPMOD,15,0,1.085,1.072,1.097
 mixed_pooled_stream_vs_FixedFloor,15,0,1.109,1.1,1.12
-LONG_DUNNHUMBY_method_vs_FixedFloor,5,0,0.92,0.897,0.943
+LONG_DUNNHUMBY_method_vs_FixedFloor,5,0,0.934,0.88,0.979

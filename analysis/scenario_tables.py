@@ -1798,6 +1798,7 @@ def sc2_isolation_keys(put, iso):
     T = {(r.dataset, r.algorithm): r for r in iso.itertuples() if r.finished}
     RT = _sc2_run_totals()
     rule_ratio = {}
+    floor_tracked = {}   # tag -> [(dataset, mean tracked set over the direct increments, over the max floor's)]
     for d in sorted({r.dataset for r in iso.itertuples()}):
         pr = T.get((d, FIXED))
         if pr is None:
@@ -1834,6 +1835,7 @@ def sc2_isolation_keys(put, iso):
             if pr.direct_increments and pr.tracked_direct_mean > 0:
                 put(f"SC2_floor_{tag}_over_max_floor_{d}_tracked_direct", f"{x.tracked_direct_mean / pr.tracked_direct_mean:.2f}",
                     src)
+                floor_tracked.setdefault(tag, []).append((d, x.tracked_direct_mean / pr.tracked_direct_mean))
                 if tag == "min_floor":
                     put(f"SC2_floor_{d}_direct_increments", pr.direct_increments, src)
             put(f"SC2_floor_{tag}_{d}_rescans_equal_max_floor", "yes" if x.rescans == pr.rescans
@@ -1850,6 +1852,15 @@ def sc2_isolation_keys(put, iso):
             put(f"SC2_isolation_tracking_over_fixed_floor_{d}", f"{x.time_s / pr.time_s:.2f}", src)
             put(f"SC2_isolation_tracking_tracked_over_fixed_floor_{d}",
                 f"{x.tracked_after_last / pr.tracked_after_last:.2f}" if pr.tracked_after_last else "", src)
+    # each discard floor over the streams with direct increments: the smallest and the largest ratio of the
+    # mean tracked set, with the stream that attains each (the ratios as printed per stream)
+    for tag, v in floor_tracked.items():
+        lo, hi = min(v, key=lambda t: t[1]), max(v, key=lambda t: t[1])
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_min", f"{lo[1]:.2f}", src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_min_dataset", lo[0], src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_max", f"{hi[1]:.2f}", src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_max_dataset", hi[0], src)
+        put(f"SC2_floor_{tag}_over_max_floor_tracked_direct_streams", len(v), src)
     # the rule over every stream: each Pre-HUSPM test on the proposal's miner and tracking over the
     # joint rule, the smallest and the largest ratio, and the largest change in either direction
     for a, v in rule_ratio.items():
@@ -2023,6 +2034,8 @@ def sc7_static_runtime(put, t7):
             lo, hi = min(slower, key=slower.get), max(slower, key=slower.get)
             put(f"SC7_{tag}_slower_on", f"{len(slower)} ({slower[lo]:.2f} {lo} to {slower[hi]:.2f} {hi})",
                 "table_SC7_static.csv")
+            put(f"SC7_{tag}_slower_on_min_dataset", lo, "table_SC7_static.csv")
+            put(f"SC7_{tag}_slower_on_max_dataset", hi, "table_SC7_static.csv")
         put(f"SC7_{tag}_faster_on", "; ".join(f"{d} {r:.2f}" for d, r in sorted(faster.items())) or "none",
             "table_SC7_static.csv")
         put(f"SC7_{tag}_runs_overlapping", "; ".join(d for d, st_ in sorted(state.items()) if st_ == "overlapping")
@@ -4091,6 +4104,52 @@ def sc1_runtime_runs_keys(put, out, src="table_SC1_runtime_replicates.csv"):
         + (f", except {'; '.join(other)}" if other else ""), src)
 
 
+def sc2_rescan_gap_keys(put, region, pairs):
+    """Differences in rescans on SC2 (fixed lower threshold): Pre-HUSPM-TSU and Pre-HUSPM-SWUmax minus
+    the joint rule, per database and for each group of databases that share a difference (key named after
+    the group, so a sentence naming a group that has split cites a key that no longer exists and the check of
+    the manuscript fails), and the extremes of alpha and of the gain over the databases outside
+    PREDICTED_LARGEST, with the database that attains them."""
+    src = "table_SC2_operating_region.csv"
+    t = region.set_index("dataset")
+    tsu = {d: int(t.loc[d, "rescans_tsu"] - t.loc[d, "rescans"]) for d in t.index
+           if pd.notna(t.loc[d, "rescans_tsu"]) and t.loc[d, "increments"] == 100}
+    swu = {d: int(t.loc[d, "rescans_swumax"] - t.loc[d, "rescans"]) for d in pairs}
+    for d, v in tsu.items():
+        put(f"SC2_rescans_TSU_minus_joint_{d}", v, src)
+    for d, v in swu.items():
+        put(f"SC2_rescans_SWUmax_minus_joint_{d}", v, src)
+    groups = {}
+    for d, v in tsu.items():
+        groups.setdefault(v, []).append(d)
+    for v, ds in groups.items():
+        if len(ds) > 1:
+            put("SC2_rescans_TSU_minus_joint_" + "_".join(sorted(ds)), v, src)
+    put("SC2_joint_eq_swumax", sum(v == 0 for v in swu.values()), src)
+    # streams where the method (with its threshold selection) rescans at every increment and mines each
+    # rescan at the threshold, and streams where both Pre-HUSPM-TSU and the joint rule at the fixed lower
+    # threshold rescan at every increment: one key named after the whole group, valued the increments
+    full = t[t["increments"] == 100]
+    at_uut = sorted(d for d in full.index if full.loc[d, "method_rescans"] == 100
+                    and full.loc[d, "method_rescans_at_uut"] == 100)
+    if at_uut:
+        put("SC2_FloorSelect_all_at_threshold_" + "_".join(at_uut), 100, src)
+    for d in full.index:
+        if full.loc[d, "rescans"] == 100 and full.loc[d, "rescans_tsu"] == 100:
+            put(f"SC2_rescans_TSU_and_joint_all_increments_{d}", 100, src)
+    put("SC2_joint_eq_swumax_databases", " ".join(sorted(d for d, v in swu.items() if v == 0)), src)
+    others = [d for d in t.index if d not in mf.PREDICTED_LARGEST and pd.notna(t.loc[d, "alpha_median"])]
+    if others:
+        a = t.loc[others, "alpha_median"]
+        g = t.loc[others, "gain_at_decisions"].dropna()
+        put("SC2_alpha_decisions_others_max_median_pct", f"{100 * a.max():.1f}", src)
+        put("SC2_alpha_decisions_others_min_median_pct", f"{100 * a.min():.1f}", src)
+        put("SC2_alpha_decisions_others_min_dataset", a.idxmin(), src)
+        put("SC2_gain_decisions_others_min", f"{g.min():.2f}", src)
+        put("SC2_gain_decisions_others_max", f"{g.max():.2f}", src)
+        put("SC2_gain_decisions_others_max_dataset", g.idxmax(), src)
+
+
 def export_all(out_dir=None):
     out = out_dir or mf.OUT_DIR
     os.makedirs(out, exist_ok=True)
@@ -4547,6 +4606,8 @@ def export_all(out_dir=None):
             if len(r):
                 put("SC7_no_IPS_explored_over_full_min", f"{r.min():.2f} ({r.idxmin()})", "table_SC7_static.csv")
                 put("SC7_no_IPS_explored_over_full_max", f"{r.max():.2f} ({r.idxmax()})", "table_SC7_static.csv")
+                put("SC7_no_IPS_explored_over_full_min_dataset", r.idxmin(), "table_SC7_static.csv")
+                put("SC7_no_IPS_explored_over_full_max_dataset", r.idxmax(), "table_SC7_static.csv")
         sc7_static_runtime(put, t7)
 
     # Keys requested by name.
@@ -4621,6 +4682,11 @@ def export_all(out_dir=None):
             open(os.path.join(out, "table_SC2_rule.tex"), "w", encoding="utf-8").write(rule_tex)
             h = mf.rescan_hypothesis(region)
             put("SC2_prediction", h["verdict"], "table_SC2_operating_region.csv")
+            # the same test on the databases for which the prediction was fixed before the runs
+            reg = region[~region["dataset"].isin(mf.PREDICTION_ADDED_LATER)]
+            h_reg = mf.rescan_hypothesis(reg)
+            put("SC2_prediction_registered", h_reg["verdict"], "table_SC2_operating_region.csv")
+            put("SC2_prediction_registered_databases", len(h_reg["gap"]), "table_SC2_operating_region.csv")
             # alpha and the gain of the corollary, at the rescan decisions (median, min, max over
             # the 100 decisions) and, for reference, over the whole insertion stream
             src = "table_SC2_operating_region.csv"
@@ -4644,6 +4710,7 @@ def export_all(out_dir=None):
                 f"differ: largest {sorted(top)}, smallest {sorted(bottom)}", src)
             pairs, more, raised = mf.rescan_order_check(region)
             put("SC2_joint_le_swumax", f"{len(pairs) - len(more)}/{len(pairs)}", "table_SC2_operating_region.csv")
+            sc2_rescan_gap_keys(put, region, pairs)
 
     th = [dict(dataset=d, d_init=v["d_init"], default_uut=v["default_uut"], r_l=v["sl_ratio"],
                thresholds=" ".join(f"{x:.6f}" for x in v["sweep"])) for d, v in mf.DATASETS.items()]

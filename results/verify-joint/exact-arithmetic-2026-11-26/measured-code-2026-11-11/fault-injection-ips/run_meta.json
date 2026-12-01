@@ -1,0 +1,16 @@
+{
+  "command": "~\\AppData\\Local\\Programs\\Python\\Python311\\python.exe analysis/fault_injection.py --item-removal --trials 2000 --seed 1",
+  "path_substitutions": 1,
+  "build_dir": "build-rerun",
+  "git_commit": "9a2980e32db447a29658298cd1125e78aa0c30cf",
+  "tree": "src clean, other files modified",
+  "source_sha256": "15370bd1533d5aa2465d8a7a89023b20846ffc34a69800c7bf9d8b67599183c6",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Windows 10 (Windows-10-10.0.26300-SP0)",
+  "machine": "PC-THAI",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-11-29T14:31:14",
+  "end": "2026-11-29T14:34:20",
+  "exit_code": 0
+}

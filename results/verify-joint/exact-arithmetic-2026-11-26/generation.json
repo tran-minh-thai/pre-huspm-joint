@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-26",
+  "commit": "13a5369e9 (source of the SC10 fix, pushed as 3354439f3) for the records run from 2026-11-28 on; 22d3a8fd9 or a later commit with exact arithmetic for the others; each run_meta.json holds its commit and source digest",
+  "why": "Every check of the Records read table run again after thresholds and rescan decisions became exact (common.Exact, integer utilities). analysis/rerun_records.py ran each record with its own command; each new record was audited against the old one (failed operations, comparisons) and none has a problem. SC10 modifications round a changed utility to an integer since 3354439f3, so the three SC10 checks ran on that stream. The four check-* records ran on the development machine, with the mixed-stream plans dumped again with DUNNHUMBY. Five checks outside the Records read table that feed keys (baseline-exhaustive, baseline-exhaustive-zero-to-one, empty-database, total-counter-fuzz, husps-mixed-total-counter) ran again on the Mac with their own commands; the first three repeat the old result lines, total-counter-fuzz has 0 mismatching operations with a few more operations on the direct branch, husps-mixed-total-counter 1575 comparisons and 0 mismatching as before.",
+  "replaces": {
+    "adversarial": [
+      "adversarial"
+    ],
+    "adversarial-tafeng": [
+      "adversarial-tafeng"
+    ],
+    "adversarial-tafeng-probe0.7": [
+      "adversarial-tafeng-probe0.7"
+    ],
+    "break-even-adversarial": [
+      "break-even-adversarial"
+    ],
+    "break-even-random": [
+      "break-even-random"
+    ],
+    "break-even-switching-adversarial": [
+      "break-even-switching-adversarial"
+    ],
+    "break-even-switching-random": [
+      "break-even-switching-random"
+    ],
+    "check-break-even-mixed": [
+      "check-break-even-mixed"
+    ],
+    "check-break-even-nodes-mixed": [
+      "check-break-even-nodes-mixed"
+    ],
+    "check-break-even-nodes-sc2": [
+      "check-break-even-nodes-sc2"
+    ],
+    "check-break-even-sc2": [
+      "check-break-even-sc2"
+    ],
+    "fault-injection-real": [
+      "fault-injection-real"
+    ],
+    "floor-selection-adversarial": [
+      "floor-selection-adversarial"
+    ],
+    "floor-selection-random": [
+      "floor-selection-random"
+    ],
+    "floor-selection-random-floors": [
+      "floor-selection-random-floors"
+    ],
+    "floor-selection-switching-adversarial": [
+      "floor-selection-switching-adversarial"
+    ],
+    "floor-selection-switching-random": [
+      "floor-selection-switching-random"
+    ],
+    "husps-dunnhumby-mixed-all-arms": [
+      "husps-dunnhumby-mixed-all-arms"
+    ],
+    "husps-long-sc10": [
+      "husps-long-sc10"
+    ],
+    "husps-long-sc10h": [
+      "husps-long-sc10h"
+    ],
+    "husps-long-sc10h-sequences-c8t1s5i8n5k": [
+      "husps-long-sc10h-sequences-c8t1s5i8n5k"
+    ],
+    "husps-long-sc10h-sequences-leviathan": [
+      "husps-long-sc10h-sequences-leviathan"
+    ],
+    "husps-long-sc10h-sequences-tafeng": [
+      "husps-long-sc10h-sequences-tafeng"
+    ],
+    "husps-long-sc8": [
+      "husps-long-sc8"
+    ],
+    "husps-long-sc8-dunnhumby": [
+      "husps-long-sc8-dunnhumby"
+    ],
+    "husps-long-sc8p": [
+      "husps-long-sc8p"
+    ],
+    "husps-long-sc9": [
+      "husps-long-sc9"
+    ],
+    "husps-long-sc9-dunnhumby": [
+      "husps-long-sc9-dunnhumby"
+    ],
+    "husps-mixed": [
+      "husps-mixed"
+    ],
+    "husps-mixed-break-even": [
+      "husps-mixed-break-even"
+    ],
+    "husps-mixed-remine": [
+      "husps-mixed-remine"
+    ],
+    "husps-sc2": [
+      "husps-sc2"
+    ],
+    "husps-sc2-break-even": [
+      "husps-sc2-break-even"
+    ],
+    "husps-sc2-remine": [
+      "husps-sc2-remine"
+    ],
+    "initial-cycle-2026-11-02/acceptance": [
+      "merge-acceptance"
+    ],
+    "initial-cycle-2026-11-02/break-even-nodes-adversarial": [
+      "break-even-nodes-adversarial"
+    ],
+    "initial-cycle-2026-11-02/break-even-nodes-fuzz": [
+      "break-even-nodes-fuzz"
+    ],
+    "initial-cycle-2026-11-02/break-even-nodes-random": [
+      "break-even-nodes-random"
+    ],
+    "initial-cycle-2026-11-02/husps-mixed-break-even-nodes": [
+      "husps-mixed-break-even-nodes"
+    ],
+    "initial-cycle-2026-11-02/husps-sc2-break-even-nodes": [
+      "husps-sc2-break-even-nodes"
+    ],
+    "ips-real": [
+      "ips-real"
+    ],
+    "measured-code-2026-11-11/acceptance-modification-twice": [
+      "acceptance"
+    ],
+    "measured-code-2026-11-11/break-even-fuzz": [
+      "break-even-fuzz"
+    ],
+    "measured-code-2026-11-11/break-even-nodes-switching-adversarial": [
+      "break-even-nodes-switching-adversarial"
+    ],
+    "measured-code-2026-11-11/break-even-nodes-switching-random": [
+      "break-even-nodes-switching-random"
+    ],
+    "measured-code-2026-11-11/fault-injection": [
+      "fault-injection"
+    ],
+    "measured-code-2026-11-11/fault-injection-floor-selection": [
+      "fault-injection-floor-selection"
+    ],
+    "measured-code-2026-11-11/fault-injection-ips": [
+      "fault-injection-ips"
+    ],
+    "measured-code-2026-11-11/floor-selection-acceptance": [
+      "floor-selection-acceptance"
+    ],
+    "measured-code-2026-11-11/floor-selection-fuzz": [
+      "floor-selection-fuzz"
+    ],
+    "measured-code-2026-11-11/fuzz-modification-twice": [
+      "fuzz"
+    ],
+    "measured-code-2026-11-11/husps-long-sc10-dunnhumby": [
+      "husps-long-sc10-dunnhumby"
+    ],
+    "measured-code-2026-11-11/husps-long-sc10-method": [
+      "husps-long-sc10-method"
+    ],
+    "measured-code-2026-11-11/husps-long-sc10h-dunnhumby": [
+      "husps-long-sc10h-dunnhumby"
+    ],
+    "measured-code-2026-11-11/husps-long-sc10h-method": [
+      "husps-long-sc10h-method"
+    ],
+    "measured-code-2026-11-11/husps-long-sc8-method": [
+      "husps-long-sc8-method"
+    ],
+    "measured-code-2026-11-11/husps-long-sc8p-dunnhumby": [
+      "husps-long-sc8p-dunnhumby"
+    ],
+    "measured-code-2026-11-11/husps-long-sc8p-method": [
+      "husps-long-sc8p-method"
+    ],
+    "measured-code-2026-11-11/husps-long-sc9-index-rebuild": [
+      "husps-long-sc9-index-rebuild"
+    ],
+    "measured-code-2026-11-11/husps-long-sc9-method": [
+      "husps-long-sc9-method"
+    ],
+    "measured-code-2026-11-11/ips-random": [
+      "ips-random"
+    ],
+    "measured-code-2026-11-11/merge-fuzz": [
+      "merge-fuzz"
+    ],
+    "measured-code-2026-11-11/min-floor-acceptance": [
+      "min-floor-acceptance"
+    ],
+    "measured-code-2026-11-11/min-floor-fuzz": [
+      "min-floor-fuzz"
+    ],
+    "measured-code-2026-11-11/plain-floor-acceptance": [
+      "plain-floor-acceptance"
+    ],
+    "measured-code-2026-11-11/plain-floor-fuzz": [
+      "plain-floor-fuzz"
+    ],
+    "measured-code-2026-11-11/pre-tests-acceptance": [
+      "pre-tests-acceptance"
+    ],
+    "measured-code-2026-11-11/pre-tests-fuzz": [
+      "pre-tests-fuzz"
+    ],
+    "measured-code-2026-11-11/prehuspm-tracking-acceptance": [
+      "prehuspm-tracking-acceptance"
+    ],
+    "measured-code-2026-11-11/prehuspm-tracking-fuzz": [
+      "prehuspm-tracking-fuzz"
+    ],
+    "measured-code-2026-11-11/running-example": [
+      "running-example-break-even-nodes"
+    ],
+    "measured-code-2026-11-11/stream-plans": [
+      "stream-plans"
+    ],
+    "merge-adversarial": [
+      "merge-adversarial"
+    ],
+    "merge-random": [
+      "merge-random"
+    ],
+    "min-floor-adversarial": [
+      "min-floor-adversarial"
+    ],
+    "min-floor-random": [
+      "min-floor-random"
+    ],
+    "plain-floor-adversarial": [
+      "plain-floor-adversarial"
+    ],
+    "plain-floor-random": [
+      "plain-floor-random"
+    ],
+    "pre-tests-adversarial": [
+      "pre-tests-adversarial"
+    ],
+    "pre-tests-random": [
+      "pre-tests-random"
+    ],
+    "prehuspm-tracking-adversarial": [
+      "prehuspm-tracking-adversarial"
+    ],
+    "prehuspm-tracking-equivalence": [
+      "prehuspm-tracking-equivalence"
+    ],
+    "prehuspm-tracking-random": [
+      "prehuspm-tracking-random"
+    ],
+    "random": [
+      "random"
+    ],
+    "running-example": [
+      "running-example"
+    ],
+    "static-joint-miner-uut": [
+      "static-joint-miner-uut"
+    ],
+    "baseline-exhaustive": [
+      "baseline-exhaustive"
+    ],
+    "baseline-exhaustive-zero-to-one": [
+      "baseline-exhaustive-zero-to-one"
+    ],
+    "empty-database": [
+      "empty-database"
+    ],
+    "total-counter-fuzz": [
+      "total-counter-fuzz"
+    ],
+    "husps-mixed-total-counter": [
+      "husps-mixed-total-counter"
+    ]
+  }
+}

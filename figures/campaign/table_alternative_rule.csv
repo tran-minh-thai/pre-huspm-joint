@@ -77,7 +77,7 @@ SC2_method_vs_IncUSP-Miner+,C8T1S5I8N5K,win,3.025,5,5,3.013,3.036,win
 SC2_method_vs_IncUSP-Miner+,BIBLE,tie,1.059,5,5,1.051,1.068,win
 SC2_method_vs_IncUSP-Miner+,LEVIATHAN,win,2.686,5,5,2.666,2.71,win
 SC2_method_vs_IncUSP-Miner+,KOSARAK,win,5.717,5,5,5.566,5.837,win
-SC2_method_vs_IncUSP-Miner+,DUNNHUMBY,win,4.611,1,5,,,
+SC2_method_vs_IncUSP-Miner+,DUNNHUMBY,win,4.494,1,5,,,
 SC2_method_vs_Remine-own-UUT,SIGN,win,1.09,5,5,1.077,1.102,win
 SC2_method_vs_Remine-own-UUT,TAFENG,win,2.264,5,5,2.244,2.284,win
 SC2_method_vs_Remine-own-UUT,C8T1S5I8N5K,win,1.174,5,5,1.156,1.2,win
@@ -85,10 +85,10 @@ SC2_method_vs_Remine-own-UUT,BIBLE,win,1.268,5,5,1.259,1.279,win
 SC2_method_vs_Remine-own-UUT,LEVIATHAN,tie,1.015,5,5,1.003,1.027,win
 SC2_method_vs_Remine-own-UUT,FIFA,win,1.736,5,5,1.726,1.746,win
 SC2_method_vs_Remine-own-UUT,KOSARAK,win,1.109,5,5,1.101,1.116,win
-SC2_method_vs_Remine-own-UUT,DUNNHUMBY,tie,1.072,5,5,1.02,1.116,win
+SC2_method_vs_Remine-own-UUT,DUNNHUMBY,tie,0.986,5,5,0.944,1.03,tie
 SC2_method_vs_Remine-own-UUT-reuse,BIBLE,win,1.248,5,5,1.236,1.261,win
 SC2_method_vs_Remine-own-UUT-reuse,C8T1S5I8N5K,tie,0.967,5,5,0.962,0.973,loss
-SC2_method_vs_Remine-own-UUT-reuse,DUNNHUMBY,tie,1.052,5,5,0.999,1.098,tie
+SC2_method_vs_Remine-own-UUT-reuse,DUNNHUMBY,tie,0.977,5,5,0.924,1.035,tie
 SC2_method_vs_Remine-own-UUT-reuse,FIFA,win,1.761,5,5,1.75,1.772,win
 SC2_method_vs_Remine-own-UUT-reuse,KOSARAK,tie,1.011,5,5,0.998,1.023,tie
 SC2_method_vs_Remine-own-UUT-reuse,LEVIATHAN,tie,0.99,5,5,0.978,1.003,tie
@@ -172,5 +172,5 @@ mixed_joint_rule_vs_PIHUPMOD,SC6B DUNNHUMBY,tie,1.042,5,5,0.965,1.104,tie
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC8,tie,0.924,3,3,0.918,0.929,loss
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC8P,loss,0.917,3,3,0.873,0.95,loss
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC9,tie,1.0,3,3,0.918,1.102,tie
-LONG_DUNNHUMBY_method_vs_FixedFloor,SC10,loss,0.86,3,3,0.823,0.919,loss
+LONG_DUNNHUMBY_method_vs_FixedFloor,SC10,tie,0.927,3,3,0.839,1.014,tie
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC10H,loss,0.904,3,3,0.856,0.93,loss
