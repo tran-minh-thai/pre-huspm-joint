@@ -765,14 +765,31 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
             if i % ncols == 0:
                 ax.set_ylabel(ylab)
         fig.tight_layout(w_pad=0.6)
-        # Measured after the layout: where the labels of a panel overlap, keep the two ends.
+        # Measured after the layout. Where the labels of a panel overlap, first narrow that panel's
+        # margin beside the outer levels, which spreads the four levels over more of the axis without
+        # changing the font, the data or the figure size; keep the two ends only if they still overlap.
         fig.canvas.draw()
-        for i, (ax, ds) in enumerate(zip(axes, datasets)):
-            texts = [t.get_text() for t in ax.get_xticklabels()]
+
+        def overlapping(ax):
             ex = [t.get_window_extent() for t in ax.get_xticklabels() if t.get_text()]
             # at least 2.5 pt between two labels: one display pixel (0.24 pt at 300 dpi) let labels that
             # touch pass as separate
-            if any(b.x0 - a.x1 < 2.5 * fig.dpi / 72 for a, b in zip(ex, ex[1:])):
+            return any(b.x0 - a.x1 < 2.5 * fig.dpi / 72 for a, b in zip(ex, ex[1:]))
+
+        for i, (ax, ds) in enumerate(zip(axes, datasets)):
+            if not overlapping(ax):
+                continue
+            n = len(ax.get_xticks())
+            for margin in (0.25, 0.2):
+                ax.set_xlim(-margin, n - 1 + margin)
+                fig.canvas.draw()
+                if not overlapping(ax):
+                    print(f"[labels] {tag}_{sc}_{metric} {ds}: the UUT labels overlap at {FONT_PT} pt with "
+                          f"the margin 0.3; margin {margin} of a level spacing, all {n} labels kept")
+                    break
+            else:
+                ax.set_xlim(-0.3, n - 0.7)
+                texts = [t.get_text() for t in ax.get_xticklabels()]
                 ax.set_xticklabels([t if k in (0, len(texts) - 1) else "" for k, t in enumerate(texts)])
                 print(f"[labels] {tag}_{sc}_{metric} {ds}: the UUT labels overlap "
                       f"at {FONT_PT} pt; only the lowest and highest are labelled")
