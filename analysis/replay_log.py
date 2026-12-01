@@ -149,7 +149,7 @@ def examples_table(stale_dir, out, put):
     put("ORII_examples_enter", int((ex["kind"] == "enter by threshold").sum()), src)
     lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{3pt}", "\\footnotesize",
              "\\caption{Patterns leaving and entering the result on SC11}\\label{tab:orii_examples}",
-             "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}ll>{\\raggedright\\arraybackslash}p{4.9cm}rr@{}}\\toprule",
+             "\\begin{tabularx}{\\textwidth}{@{}ll>{\\raggedright\\arraybackslash}Xrr@{}}\\toprule",
              "Change & Day & Pattern & Utility & Threshold \\\\\\midrule"]
     for r in ex.itertuples():
         change = "leaves" if r.kind.startswith("leave") else "enters"
@@ -159,7 +159,7 @@ def examples_table(stale_dir, out, put):
     if len(ex) == 0:
         lines.append("\\multicolumn{5}{@{}l}{no pattern leaves or enters the result} \\\\")
     lines[-1] += "\\bottomrule"
-    lines += ["\\end{tabular*}", "\\end{table}", ""]
+    lines += ["\\end{tabularx}", "\\end{table}", ""]
     open(os.path.join(out, src), "w", encoding="utf-8").write("\n".join(lines))
 
 

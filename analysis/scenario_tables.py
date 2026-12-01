@@ -3837,7 +3837,10 @@ def datasets_table(put, out):
     lines += ["\\end{tabular*}",
               "\\par\\smallskip $^{\\ast}$\\,measured utilities; the others generated (seed 42)."
               + ("\\\\ $^{\\dagger}$\\,measured prices, every quantity 1; replayed in SC11 only, $|D|$ after its last day."
-                 if (t["utilities"] == "replayed").any() else ""),
+                 if (t["utilities"] == "replayed").any() else "")
+              # SC1 and SC3 sweep the four thresholds; every other scenario mines at the default
+              # (AutomatedExperimentRunner: ds.suSweep in SC1 and SC3 only, ds.defaultSu elsewhere)
+              + "\\\\ $\\UUT$: the four thresholds of SC1 and SC3; default: the threshold of the other scenarios.",
               "\\end{table}", ""]
     open(os.path.join(out, "table_databases.tex"), "w", encoding="utf-8").write("\n".join(lines))
     for old in ("table_datasets.tex", "table_thresholds.tex"):   # merged into table_databases.tex
