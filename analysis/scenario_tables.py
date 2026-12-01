@@ -1895,7 +1895,8 @@ def sc2_tex(totals, region, reps=None):
 
     def row(d, arms, among=None):
         """The cells of arms on database d; the bold marks the lowest time among `among`
-        (default: arms), so that a table in two parts sets it over every arm of the row."""
+        (default: arms). The two parts of the runtime table each mark their own lowest, so that
+        every part reads on its own: a row whose lowest lies in the other part has a bold cell too."""
         among = list(dict.fromkeys(among or arms))
         st = {a: stat(d, a) for a in among}
         low = dict(zip(among, mf.lowest([f"{st[a]['mean']:.{mf.pm_digits(st[a]['mean'])}f}"
@@ -1968,7 +1969,7 @@ def sc2_tex(totals, region, reps=None):
         return ([f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * len(arms)}@{{}}}}\\toprule",
                  f"\\multicolumn{{{len(arms) + 1}}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\",
                  "Database & " + " & ".join(lab[a] for a in arms) + " \\\\\\midrule"]
-                + [f"{d} & " + " & ".join(row(d, arms, every)) + " \\\\" for d in order]
+                + [f"{d} & " + " & ".join(row(d, arms)) + " \\\\" for d in order]
                 + ["\\bottomrule\\end{tabular*}"])
 
     body = part("Incremental methods", upper, flat)
