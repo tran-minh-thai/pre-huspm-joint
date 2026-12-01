@@ -175,8 +175,9 @@ def c6(I):
 
 def c7(I):
     L = {(r["scenario"], r["arm"]): r for r in I["long"] if r["dataset"] == "DUNNHUMBY"}
-    f8 = L[("SC8", "Pre-HUSPM-Joint-fixed-threshold")]
-    a = f8["paired_method_faster"] in ("0", "0.0") and float(f8["paired_runs"]) > 0
+    every_slower = ("SC8", "SC8P")       # "on SC8 and SC8P every run is slower"
+    fx = {sc: L[(sc, "Pre-HUSPM-Joint-fixed-threshold")] for sc in every_slower}
+    a = all(r["paired_method_faster"] in ("0", "0.0") and float(r["paired_runs"]) > 0 for r in fx.values())
     slow = {sc: float(L[(sc, "Pre-HUSPM-Joint-w5")]["method_over_arm_pooled"])
             for sc in ("SC8", "SC8P", "SC9", "SC10", "SC10H")}
     b = {sc for sc, v in slow.items() if v > TIE_HIGH} == {"SC8", "SC10"}
@@ -184,12 +185,12 @@ def c7(I):
            if r["arm"] == "Pre-HUSPM-Joint-index-rebuild"}
     # proposed / rebuild above the tie band would mean the rebuild is faster
     c = all(v <= TIE_HIGH for v in reb.values()) and len(reb) > 0
-    det = [f"SC8 vs fixed lower threshold: {f8['paired_method_faster']} of {f8['paired_runs']} same-session pairs "
-           f"with the proposed method faster, ratios {f8['paired_min']} to {f8['paired_max']}",
-           f"proposed / window rule w=5: {slow}",
+    det = [f"{sc} vs fixed lower threshold: {r['paired_method_faster']} of {r['paired_runs']} same-session pairs "
+           f"with the proposed method faster, ratios {r['paired_min']} to {r['paired_max']}" for sc, r in fx.items()]
+    det += [f"proposed / window rule w=5: {slow}",
            f"proposed / index rebuild on SC9 (above 1: rebuild faster): {reb}"]
-    return verdict("7 long streams: SC8 every run slower; slower than w=5 on SC8, SC10; rebuild faster nowhere",
-                   a and b and c, 1 + len(slow) + len(reb), det)
+    return verdict("7 long streams: SC8 and SC8P every run slower; slower than w=5 on SC8, SC10; rebuild faster nowhere",
+                   a and b and c, len(fx) + len(slow) + len(reb), det)
 
 
 def c8(I):
@@ -344,14 +345,18 @@ def self_test(I):
         for r in J["by_op"]["SC6D"]:
             if r["dataset"] == "SIGN" and r["kind"] == "deletion":
                 r["rescans"] = "20"
+    def m7b(J):
+        for r in J["long"]:
+            if (r["scenario"], r["dataset"], r["arm"]) == ("SC8P", "DUNNHUMBY", "Pre-HUSPM-Joint-fixed-threshold"):
+                r["paired_method_faster"] = "1.0"
     caught = 0
-    for check, mutate in zip(CHECKS, (m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12)):
+    for check, mutate in zip(CHECKS + [c7], (m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m7b)):
         J = copy.deepcopy(I)
         mutate(J)
         print(f"--- self-test, {check.__name__} on changed input:")
         caught += not check(J)
-    print(f"self-test: {caught} of {len(CHECKS)} changes caught")
-    return caught == len(CHECKS)
+    print(f"self-test: {caught} of {len(CHECKS) + 1} changes caught")
+    return caught == len(CHECKS) + 1
 
 
 def main():
