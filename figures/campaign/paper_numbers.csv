@@ -7225,6 +7225,8 @@ SC2_isolation_rule_Joint-miner+SWUmax_over_fixed_floor_largest_change_pct,8.5 (T
 SC2_isolation_rule_Joint-miner+TSU_over_fixed_floor_range,0.998 (DUNNHUMBY) to 1.905 (TAFENG),table_SC2_rule_isolation.csv
 SC2_isolation_rule_Joint-miner+TSU_over_fixed_floor_largest_change_pct,90.5 (TAFENG),table_SC2_rule_isolation.csv
 SC2_prediction,refuted,table_SC2_operating_region.csv
+SC2_prediction_registered,holds,table_SC2_operating_region.csv
+SC2_prediction_registered_databases,7,table_SC2_operating_region.csv
 SC2_phi_over_beta_median_BIBLE,120,table_SC2_operating_region.csv
 SC2_alpha_decisions_BIBLE_median_pct,84.6,table_SC2_operating_region.csv
 SC2_alpha_decisions_BIBLE_range_pct,71.1 to 95.5,table_SC2_operating_region.csv

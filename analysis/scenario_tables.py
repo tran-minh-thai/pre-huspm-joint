@@ -4621,6 +4621,11 @@ def export_all(out_dir=None):
             open(os.path.join(out, "table_SC2_rule.tex"), "w", encoding="utf-8").write(rule_tex)
             h = mf.rescan_hypothesis(region)
             put("SC2_prediction", h["verdict"], "table_SC2_operating_region.csv")
+            # the same test on the databases for which the prediction was fixed before the runs
+            reg = region[~region["dataset"].isin(mf.PREDICTION_ADDED_LATER)]
+            h_reg = mf.rescan_hypothesis(reg)
+            put("SC2_prediction_registered", h_reg["verdict"], "table_SC2_operating_region.csv")
+            put("SC2_prediction_registered_databases", len(h_reg["gap"]), "table_SC2_operating_region.csv")
             # alpha and the gain of the corollary, at the rescan decisions (median, min, max over
             # the 100 decisions) and, for reference, over the whole insertion stream
             src = "table_SC2_operating_region.csv"

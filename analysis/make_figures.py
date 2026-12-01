@@ -943,6 +943,9 @@ def baseline_rescans(df, ds):
 # three with the highest.
 PREDICTED_LARGEST = ("C8T1S5I8N5K", "TAFENG")
 PREDICTED_SMALLEST = ("SIGN", "LEVIATHAN", "KOSARAK")
+# The prediction above was fixed before the measurements for the databases of SC2 other than these,
+# which were added to SC2 afterwards; rescan_hypothesis is read both with and without them.
+PREDICTION_ADDED_LATER = ("DUNNHUMBY",)
 
 
 def rescan_hypothesis(tab):
