@@ -694,9 +694,11 @@ def shared_legend(fig, axes, ncol=None, y=0.97):
         leg.remove()
 
 
-def panel_xlabel(ax, i, name, xlabel):
-    """No titles inside a figure: the panel is named under its axis, as (a) NAME."""
-    ax.set_xlabel(f"{xlabel}\n({chr(ord('a') + i)}) {name}")
+def panel_xlabel(ax, i, name, xlabel, lettered=True):
+    """No titles inside a figure: the panel is named under its axis, as (a) NAME, or as NAME alone
+    where the manuscript letters the figure files themselves (a), (b) and a letter per panel would
+    give "(a)" two meanings."""
+    ax.set_xlabel(f"{xlabel}\n({chr(ord('a') + i)}) {name}" if lettered else f"{xlabel}\n{name}")
 
 
 def panel_grid(n, ncols=PANEL_COLS, h=PANEL_H, width=LINEWIDTH_IN):
@@ -756,7 +758,9 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
             ax.set_xticklabels([f"{100 * v:#.3g}" for v in sus])
             ax.set_xlim(-0.3, len(sus) - 0.7)
             ax.minorticks_off()
-            panel_xlabel(ax, i, ds, "UUT (%)")
+            # the manuscript letters the two files of the figure (a) runtime and (b) explored nodes,
+            # so a panel is named by its database alone
+            panel_xlabel(ax, i, ds, "UUT (%)", lettered=False)
             safe_log(ax)
             if i % ncols == 0:
                 ax.set_ylabel(ylab)
@@ -770,7 +774,7 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
             # touch pass as separate
             if any(b.x0 - a.x1 < 2.5 * fig.dpi / 72 for a, b in zip(ex, ex[1:])):
                 ax.set_xticklabels([t if k in (0, len(texts) - 1) else "" for k, t in enumerate(texts)])
-                print(f"[labels] {tag}_{sc}_{metric} ({chr(ord('a') + i)}) {ds}: the UUT labels overlap "
+                print(f"[labels] {tag}_{sc}_{metric} {ds}: the UUT labels overlap "
                       f"at {FONT_PT} pt; only the lowest and highest are labelled")
         place_legend(fig, axes, f"{tag}_{sc}_{metric}", ncol=3)
         save(fig, f"{tag}_{sc}_{metric}.pdf")
