@@ -2,18 +2,20 @@
 \caption{Runtime (s) of SC2 over 100 increments}\label{tab:sc2_time}
 \setlength{\tabcolsep}{2pt}
 \footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrr@{}}\toprule
+\multicolumn{5}{@{}l}{\emph{Incremental methods}} \\
+Database & Pre-HUSPM-Joint & Pre-HUSPM-SWUmax & Pre-HUSPM-TSU & IncUSP-Miner$^{+}$ \\\midrule
+SIGN & \textbf{9.90} $\pm$ 0.05 & 50.5 $\pm$ 0.6 & 50.2 $\pm$ 0.3 & 23.7 $\pm$ 0.1 \\
+TAFENG & \textbf{6.18} $\pm$ 0.05 & 7.38 $\pm$ 0.08 & 13.1 $\pm$ 0.1 & 15.6 $\pm$ 1.0 \\
+C8T1S5I8N5K & 6.10 $\pm$ 0.02 & 51.4 $\pm$ 0.3 & 62.9 $\pm$ 0.4 & 18.4 $\pm$ 0.1 \\
+BIBLE & \textbf{54.4} $\pm$ 0.4 & 92.0 $\pm$ 1.2 & 112 $\pm$ 2 & 57.6 $\pm$ 0.4 \\
+LEVIATHAN & \textbf{26.6} $\pm$ 0.3 & 112 $\pm$ 2 & 115 $\pm$ 1 & 71.4 $\pm$ 0.3 \\
+FIFA & \textbf{182} $\pm$ 1 & 5,017 $\pm$ 35 & 6,979 $\pm$ 39 & Stopped (25/100) \\
+KOSARAK & \textbf{278} $\pm$ 2 & 728 $\pm$ 23 & 725 $\pm$ 21 & 1,589 $\pm$ 46 \\
+DUNNHUMBY & \textbf{128} $\pm$ 7 & 5,636 $\pm$ 23 & 5,596$^{\dagger}$ & 576$^{\dagger}$ \\
+\bottomrule\end{tabular*}
+\par\medskip
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrr@{}}\toprule
-\multicolumn{7}{@{}l}{\emph{Incremental methods}} \\
-Database & \begin{tabular}[b]{@{}r@{}}Pre-HUSPM-\\Joint\end{tabular} & \begin{tabular}[b]{@{}r@{}}Pre-HUSPM-\\SWUmax\end{tabular} & \begin{tabular}[b]{@{}r@{}}Pre-HUSPM-\\TSU\end{tabular} & \begin{tabular}[b]{@{}r@{}}IncUSP-\\Miner$^{+}$\end{tabular} &  &  \\\midrule
-SIGN & \textbf{9.90} $\pm$ 0.05 & 50.5 $\pm$ 0.6 & 50.2 $\pm$ 0.3 & 23.7 $\pm$ 0.1 &  &  \\
-TAFENG & \textbf{6.18} $\pm$ 0.05 & 7.38 $\pm$ 0.08 & 13.1 $\pm$ 0.1 & 15.6 $\pm$ 1.0 &  &  \\
-C8T1S5I8N5K & 6.10 $\pm$ 0.02 & 51.4 $\pm$ 0.3 & 62.9 $\pm$ 0.4 & 18.4 $\pm$ 0.1 &  &  \\
-BIBLE & \textbf{54.4} $\pm$ 0.4 & 92.0 $\pm$ 1.2 & 112 $\pm$ 2 & 57.6 $\pm$ 0.4 &  &  \\
-LEVIATHAN & \textbf{26.6} $\pm$ 0.3 & 112 $\pm$ 2 & 115 $\pm$ 1 & 71.4 $\pm$ 0.3 &  &  \\
-FIFA & \textbf{182} $\pm$ 1 & 5,017 $\pm$ 35 & 6,979 $\pm$ 39 & Stopped (25/100) &  &  \\
-KOSARAK & \textbf{278} $\pm$ 2 & 728 $\pm$ 23 & 725 $\pm$ 21 & 1,589 $\pm$ 46 &  &  \\
-DUNNHUMBY & \textbf{128} $\pm$ 7 & 5,636 $\pm$ 23 & 5,596$^{\dagger}$ & 576$^{\dagger}$ &  &  \\
-\midrule
 \multicolumn{7}{@{}l}{\emph{Remining after every operation}} \\
 Database & \begin{tabular}[b]{@{}r@{}}Pre-HUSPM-\\Joint\end{tabular} & Remine & \begin{tabular}[b]{@{}r@{}}Remine-\\HUSP-ULL\end{tabular} & \begin{tabular}[b]{@{}r@{}}Remine-\\HUSP-SP\end{tabular} & \begin{tabular}[b]{@{}r@{}}Remine-\\UUT\end{tabular} & \begin{tabular}[b]{@{}r@{}}Remine-\\UUT-R\end{tabular} \\\midrule
 SIGN & \textbf{9.90} $\pm$ 0.05 & 18.1 $\pm$ 0.3 & 17.6 $\pm$ 0.2 & 17.7 $\pm$ 0.1 & 10.8 $\pm$ 0.2 & 10.8 $\pm$ 0.2 \\
@@ -25,5 +27,5 @@ FIFA & \textbf{182} $\pm$ 1 & 679 $\pm$ 7 & 592 $\pm$ 3 & 465 $\pm$ 3 & 316 $\pm
 KOSARAK & \textbf{278} $\pm$ 2 & 659 $\pm$ 7 & 643 $\pm$ 3 & 344 $\pm$ 3 & 308 $\pm$ 1 & \textbf{281} $\pm$ 4 \\
 DUNNHUMBY & \textbf{128} $\pm$ 7 & 152 $\pm$ 7 & 304 $\pm$ 5 & 626 $\pm$ 2 & \textbf{126} $\pm$ 1 & \textbf{125} $\pm$ 6 \\
 \bottomrule\end{tabular*}
-\par\smallskip $^{\dagger}$\,one run; other cells: mean $\pm$ standard deviation.
+\par\smallskip $^{\dagger}$\,one run; otherwise mean $\pm$ standard deviation.
 \end{table}

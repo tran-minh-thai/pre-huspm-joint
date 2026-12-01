@@ -1959,22 +1959,25 @@ def sc2_tex(totals, region, reps=None):
     if not any((d, a) in T for d in order for a in lower[2:]):
         lower = []        # no finished arm of Remine-HUSP-ULL or Remine-HUSP-SP: the upper part alone
     every = upper + lower
-    width = max(len(upper), len(lower))
-    fill = lambda cells: cells + [""] * (width - len(cells))
+    # The two parts are two tabulars over the text width, so that the four columns of the upper part
+    # are wide enough for their headings on one line.
+    flat = {P: "Pre-HUSPM-Joint", "Pre-HUSPM-SWUmax": "Pre-HUSPM-SWUmax", "Pre-HUSPM-TSU": "Pre-HUSPM-TSU",
+            "IncUSP-Miner+": "IncUSP-Miner$^{+}$"}
 
-    def part(title, arms):
-        out = [f"\\multicolumn{{{width + 1}}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\",
-               "Database & " + " & ".join(fill([label[a] for a in arms])) + " \\\\\\midrule"]
-        return out + [f"{d} & " + " & ".join(fill(row(d, arms, every))) + " \\\\" for d in order]
+    def part(title, arms, lab):
+        return ([f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * len(arms)}@{{}}}}\\toprule",
+                 f"\\multicolumn{{{len(arms) + 1}}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\",
+                 "Database & " + " & ".join(lab[a] for a in arms) + " \\\\\\midrule"]
+                + [f"{d} & " + " & ".join(row(d, arms, every)) + " \\\\" for d in order]
+                + ["\\bottomrule\\end{tabular*}"])
 
-    body = part("Incremental methods", upper)
+    body = part("Incremental methods", upper, flat)
     if lower:
-        body += ["\\midrule"] + part("Remining after every operation", lower)
+        body += ["\\par\\medskip"] + part("Remining after every operation", lower, label)
     runtime_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
                              f"\\caption{{{caption('Runtime (s) of SC2 over 100 increments', every, 'SC2_time_table_runs', bare=True)}}}\\label{{tab:sc2_time}}",
-                             "\\setlength{\\tabcolsep}{2pt}", "\\footnotesize",
-                             f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * width}@{{}}}}\\toprule"]
-                            + body + ["\\bottomrule\\end{tabular*}", "\\end{table}", ""])
+                             "\\setlength{\\tabcolsep}{2pt}", "\\footnotesize"]
+                            + body + ["\\end{table}", ""])
     def rescans(d):
         v = [str(int(op.loc[d, c])) for c in ("rescans", "rescans_swumax", "rescans_tsu")]
         cells = " & ".join(f"\\textbf{{{x}}}" if b else x for x, b in zip(v, mf.lowest(v)))
@@ -3835,12 +3838,12 @@ def datasets_table(put, out):
         put(f"{b}_total_utility", tu, src)
     lines[-1] = lines[-1] + "\\bottomrule"
     lines += ["\\end{tabular*}",
-              "\\par\\smallskip $^{\\ast}$\\,measured utilities; the others generated (seed 42)."
-              + ("\\\\ $^{\\dagger}$\\,measured prices, every quantity 1; replayed in SC11 only, $|D|$ after its last day."
+              "\\par\\smallskip $^{\\ast}$\\,measured utilities; others generated (seed 42)."
+              + ("\\\\ $^{\\dagger}$\\,measured prices, quantities 1; SC11 only, $|D|$ after its last day."
                  if (t["utilities"] == "replayed").any() else "")
               # SC1 and SC3 sweep the four thresholds; every other scenario mines at the default
               # (AutomatedExperimentRunner: ds.suSweep in SC1 and SC3 only, ds.defaultSu elsewhere)
-              + "\\\\ $\\UUT$: the four thresholds of SC1 and SC3; default: the threshold of the other scenarios.",
+              + "\\\\ $\\UUT$: thresholds of SC1 and SC3; the other scenarios use the default.",
               "\\end{table}", ""]
     open(os.path.join(out, "table_databases.tex"), "w", encoding="utf-8").write("\n".join(lines))
     for old in ("table_datasets.tex", "table_thresholds.tex"):   # merged into table_databases.tex

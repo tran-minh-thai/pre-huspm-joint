@@ -19,7 +19,7 @@ license: MIT
 repository-code: https://github.com/tran-minh-thai/pre-huspm-joint
 preferred-citation:
   type: article
-  title: Per-item utility bounds for exact maintenance of high-utility sequential patterns under insertion, deletion and modification
+  title: Per-item utility bounds for exact high-utility sequential pattern mining in dynamic databases
   authors:
     - family-names: Huynh
       given-names: Bao
