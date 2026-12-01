@@ -402,7 +402,7 @@ def latency_keys(st, put, out):
     put("latency_long_max_over_RemineUUTR_range", f"{q.min():.3f} to {q.max():.3f}", src)
     order = [(sc, d) for sc in SCENARIOS for d in mf.ALL_DATASETS if (sc, d) in both.index]
     f = lambda v: f"{v:.1f}" if v >= 10 else f"{v:.2f}"
-    lines = ["\\begin{table}[!htbp]\\centering",
+    lines = ["\\begin{table}[pos=htbp]\\centering",
              "\\caption{Per-operation latency (ms) on the long streams}\\label{tab:latency}",
              "\\setlength{\\tabcolsep}{4pt}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrr}\\toprule",

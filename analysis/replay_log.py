@@ -147,7 +147,7 @@ def examples_table(stale_dir, out, put):
     src = "table_orii_examples.tex"
     put("ORII_examples_leave", int((ex["kind"] == "leave by removal").sum()), src)
     put("ORII_examples_enter", int((ex["kind"] == "enter by threshold").sum()), src)
-    lines = ["\\begin{table}[!htbp]\\centering", "\\setlength{\\tabcolsep}{3pt}", "\\footnotesize",
+    lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{3pt}", "\\footnotesize",
              "\\caption{Patterns leaving and entering the result on SC11}\\label{tab:orii_examples}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}ll>{\\raggedright\\arraybackslash}p{4.9cm}rr@{}}\\toprule",
              "Change & Day & Pattern & Utility & Threshold \\\\\\midrule"]

@@ -592,7 +592,7 @@ def mixed_seed_spread(put, out):
     # group row, so that four databases fit the text width at the text size.
     # "{}" after the line break, or "[min, max]" is read as its optional vertical space
     two = lambda a, b: f"\\begin{{tabular}}[t]{{@{{}}r@{{}}}}{a}\\\\{{}}{b}\\end{{tabular}}"
-    lines = ["\\begin{table}[!htbp]\\centering",
+    lines = ["\\begin{table}[pos=htbp]\\centering",
              "\\caption{Stream time (s) of SC6, SC6-D and SC6-B over five seeds}\\label{tab:sc6_seeds}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}l" + "r" * len(dbs) + "}\\toprule",
              "Arm & " + " & ".join(dbs) + " \\\\"]
@@ -618,7 +618,7 @@ def mixed_seed_spread(put, out):
 
     rng = lambda r, c: (f"{r[c + '_mean']:.1f} [{int(r[c + '_min'])}, {int(r[c + '_max'])}]"
                         if pd.notna(r.get(c + "_mean")) else "--")
-    bl = ["\\begin{table}[!htbp]\\centering",
+    bl = ["\\begin{table}[pos=htbp]\\centering",
           "\\caption{Rescans and direct updates of the proposal over five seeds}\\label{tab:sc6_branches}",
           "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrr}\\toprule",
           "Database & Rescans & \\multicolumn{4}{c}{Direct updates} \\\\\\cmidrule{3-6}",
@@ -1970,7 +1970,7 @@ def sc2_tex(totals, region, reps=None):
     body = part("Incremental methods", upper)
     if lower:
         body += ["\\midrule"] + part("Remining after every operation", lower)
-    runtime_tex = "\n".join(["\\begin{table}[!htbp]\\centering",
+    runtime_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
                              f"\\caption{{{caption('Runtime (s) of SC2 over 100 increments', every, 'SC2_time_table_runs', bare=True)}}}\\label{{tab:sc2_time}}",
                              "\\setlength{\\tabcolsep}{2pt}", "\\footnotesize",
                              f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * width}@{{}}}}\\toprule"]
@@ -1988,7 +1988,7 @@ def sc2_tex(totals, region, reps=None):
             f"{op.loc[d, 'gain_at_decisions']:.2f} & "
             f"{100 * op.loc[d, 'ratio_median']:.0f} & {int(op.loc[d, 'within_budget'])} & {rescans(d)} \\\\"
             for d in order]
-    rule_tex = "\n".join(["\\begin{table}[!htbp]\\centering",
+    rule_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
                           "\\caption{Rescan rule in SC2}\\label{tab:sc2_rule}",
                           # ten columns: at 4pt the table is 7pt wider than the text (measured)
                           "\\setlength{\\tabcolsep}{3pt}",
@@ -2134,7 +2134,7 @@ def window_sc2_tex(t):
         cells = [(f"\\textbf{{{txt[w]}}}" if bold[w] else txt[w]) + f" ({int(g.loc[w, 'rescans_at_uut'])})"
                  if w in txt else "--" for w in mf.WINDOWS]
         lines.append(f"{d} & " + " & ".join(cells) + " \\\\")
-    return ("\\begin{table}[!htbp]\\centering\n"
+    return ("\\begin{table}[pos=htbp]\\centering\n"
             "\\caption{Effect of the window $w$ in SC2}\\label{tab:sc2_window}\n"
             "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}l" + "r" * len(mf.WINDOWS) + "}\\toprule\n"
             f"Database & {head} \\\\\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\\end{tabular*}\n\\end{table}\n")
@@ -2564,7 +2564,7 @@ def break_even_window_sensitivity(put, out):
     head = " & ".join(f"$m={w}$" for w in BE_SWEEP)
     body = "\n".join(f"{names[sc]} & " + " & ".join(f"{tot.loc[sc, w] / tot.loc[sc, 5]:.3f}" for w in BE_SWEEP) + " \\\\"
                      for sc in ("SC2", "SC5", "SC6", "SC6D", "SC6B") if sc in tot.index)
-    tex = ("\\begin{table}[!htbp]\\centering\n"
+    tex = ("\\begin{table}[pos=htbp]\\centering\n"
            "\\caption{Total runtime at $m$ over that at $m=5$}\\label{tab:be_window}\n"
            "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}l" + "r" * len(BE_SWEEP) + "}\\toprule\n"
            f"Scenario & {head} \\\\\\midrule\n{body}\n\\bottomrule\\end{{tabular*}}\n\\end{{table}}\n")
@@ -3813,7 +3813,7 @@ def datasets_table(put, out):
             sys.exit(f"table_databases.tex: on {d} the default UUT {mf.DATASETS[d]['default_uut']} is not "
                      f"the second of the four thresholds {sweep}")
     two = lambda a, b: f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
-    lines = ["\\begin{table}[!htbp]\\centering", "\\setlength{\\tabcolsep}{1.5pt}", "\\footnotesize",
+    lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{1.5pt}", "\\footnotesize",
              "\\caption{Databases and the thresholds of SC1 and SC3}\\label{tab:datasets}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrrrr@{}}\\toprule",
              " & & & & & & & & \\multicolumn{4}{c@{}}{$\\UUT$ (\\%)} \\\\\\cmidrule(l){9-12}",

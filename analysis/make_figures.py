@@ -72,27 +72,30 @@ def memory_replicate_dirs(sc):
 
 # ---- Journal aesthetics -------------------------------------------------------
 # No fills: series are told apart by colour, line style and hollow marker, bars by hatching.
-# Lettering follows the artwork rules of Data Mining and Knowledge Discovery (Springer): Arial,
-# a sans-serif face, consistently sized within 8-12 pt at final size, fonts embedded, lines at
-# least 0.3 pt. The journal prints at 155 x 235 mm and sizes figures to 119 mm wide and at
-# most 195 mm high, so every figure is drawn at 119 mm and an 8 pt font here is 8 pt in print; the
-# manuscript includes them at natural size. 8 pt, the smallest size the rules allow, because Arial has
-# a taller x-height than the 10 pt Computer Modern of the text: at 9 pt the figures read larger than it.
+# Lettering follows the artwork rules of Information Sciences (Elsevier): vector PDF with the fonts
+# embedded (TrueType, pdf.fonttype 42), Times New Roman, one of the faces Elsevier lists (Arial,
+# Courier, Symbol, Times) and the face of the STIX text of the manuscript's CAS class, no title drawn
+# on the figure, lines at least 0.3 pt. The CAS single-column class at 12 pt in review mode, measured
+# on the manuscript, has a text width of 468.33 pt (165 mm), a text height of 637.34 pt (224 mm) and
+# table text at 10 pt (footnotesize). Every figure is drawn 140 mm wide, Elsevier's one-and-a-half
+# column size, below the text width, and the manuscript includes it at natural size, so a 10 pt font
+# here is 10 pt on the page, the size of the table text; sub- and superscripts print at 7 pt, above
+# Elsevier's 6 pt minimum.
 from matplotlib import font_manager
 try:
-    font_manager.findfont("Arial", fallback_to_default=False)
+    font_manager.findfont("Times New Roman", fallback_to_default=False)
 except Exception:
-    sys.exit("Arial is not installed; refusing to draw with a substitute font.")
+    sys.exit("Times New Roman is not installed; refusing to draw with a substitute font.")
 
-LINEWIDTH_IN = 119 / 25.4              # final figure width of the journal, in inches
-MAX_HEIGHT_IN = 195 / 25.4             # final figure height limit of the journal
-FONT_PT = 8
+LINEWIDTH_IN = 140 / 25.4              # drawn width, in inches; the manuscript includes it at natural size
+MAX_HEIGHT_IN = 637.34 / 72.27         # the text height of the manuscript's class, in inches
+FONT_PT = 10
 plt.rcParams.update({
-    "font.family":        "Arial",
+    "font.family":        "Times New Roman",
     "mathtext.fontset":   "custom",
-    "mathtext.rm":        "Arial",
-    "mathtext.it":        "Arial:italic",
-    "mathtext.bf":        "Arial:bold",
+    "mathtext.rm":        "Times New Roman",
+    "mathtext.it":        "Times New Roman:italic",
+    "mathtext.bf":        "Times New Roman:bold",
     "font.size":          FONT_PT,
     "axes.titlesize":     FONT_PT,
     "axes.labelsize":     FONT_PT,
@@ -119,13 +122,14 @@ plt.rcParams.update({
     "ps.fonttype":        42,
 })
 
-# Sub- and superscripts (10^3, D_init, B_sz, r_l, IncUSP-Miner^+) are drawn at 0.7 of the base
-# size by matplotlib, 5.6 pt here, below the journal's 8 pt. The factor is a module constant of
-# the pinned matplotlib (3.11.2); raise it so that they print at 8 pt, the size of the rest.
+# Sub- and superscripts (10^3, D_init, B_sz, r_l, IncUSP-Miner^+) are drawn at SHRINK_FACTOR of the
+# base size by matplotlib; at 0.7 and 10 pt they print at 7 pt, above Elsevier's 6 pt minimum. The
+# factor is a module constant of the pinned matplotlib (3.11.2); it is set here so that the size does
+# not depend on the matplotlib default.
 import matplotlib._mathtext as _mathtext
 if not hasattr(_mathtext, "SHRINK_FACTOR"):
-    sys.exit("matplotlib._mathtext.SHRINK_FACTOR is gone; sub- and superscripts would print below 8 pt.")
-_mathtext.SHRINK_FACTOR = 8 / FONT_PT
+    sys.exit("matplotlib._mathtext.SHRINK_FACTOR is gone; the size of sub- and superscripts is unknown.")
+_mathtext.SHRINK_FACTOR = 0.7
 
 # ---- Algorithms: order, labels, line styles, markers --------------------------
 PROPOSED = "Pre-HUSPM-Joint"
@@ -1156,7 +1160,7 @@ def export_ablation_table():
                              final_patterns=ok["total_patterns_found"].iloc[-1] if len(ok) else np.nan))
     write_csv(pd.DataFrame(rows), os.path.join(OUT_DIR, "table_SC7_incremental.csv"))
 
-    lines = ["\\begin{table}[!htbp]", "\\centering",
+    lines = ["\\begin{table}[pos=htbp]", "\\centering",
              "\\caption{Ablation of the miner on the whole database}",
              "\\label{tab:sc7_ablation}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrr}", "\\toprule",
@@ -1561,7 +1565,7 @@ def write_sc1_runtime_tex(tab, cols, fname, caption, label, tabcolsep=None):
     table: mean and deviation of the runs per cell, the lowest mean of each row in bold, over
     every column of the row (the rule the manuscript states for its tables). tabcolsep (pt), when
     given, narrows the column gaps so that the columns fit the text width."""
-    lines = ["\\begin{table}[!htbp]", "\\centering",
+    lines = ["\\begin{table}[pos=htbp]", "\\centering",
              f"\\caption{{{caption}}}",
              f"\\label{{{label}}}"] + ([f"\\setlength{{\\tabcolsep}}{{{tabcolsep}pt}}"] if tabcolsep else []) + [
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}l" + "r" * len(cols) + "}", "\\toprule",
