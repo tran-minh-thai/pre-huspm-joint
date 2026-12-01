@@ -1,0 +1,10 @@
+{
+ "command": "java -Xmx4g -Dadapt.singlePassCap=0 -cp <build> verify.ItemRemovalCheck random 2000 2",
+ "git_commit": "162938065b3da7c67928f179b4ba7aa9fac0614d",
+ "tree": "clean",
+ "source_sha256": "28ceae5392b40d6bdcea5b1fbb2652174be086312a0e0cfed2386f7f2590d909",
+ "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+ "machine": "development machine (counts do not depend on the machine)",
+ "date": "2026-12-01",
+ "purpose": "the one-child-at-a-time strategy for nodes in more than adapt.singlePassCap sequences (default 100000) against the default single pass, on the same 2000 random databases"
+}
