@@ -482,12 +482,17 @@ def _source_commit():
 SOURCE_COMMIT = _source_commit()
 
 
-def save(fig, name, full_width=False):
+def save(fig, name, full_width=False, x_range=None):
     """Save a PDF cropped to its content. full_width keeps the whole figure width (crops only
     above and below), for a figure whose panels are centred: cropping its side margins would
-    make it narrower than the others, and it would be scaled up, text included, on the page."""
+    make it narrower than the others, and it would be scaled up, text included, on the page.
+    x_range, (x0, x1) in inches, crops the sides there instead and only the top and bottom to
+    the content: a figure stacked under another keeps the other's width and panel positions."""
     path = os.path.join(OUT_DIR, name)
     tb = fig.get_tightbbox(fig.canvas.get_renderer())
+    if x_range is not None:
+        from matplotlib.transforms import Bbox
+        tb = Bbox([[x_range[0], tb.y0], [x_range[1], tb.y1]])
     if tb.height > MAX_HEIGHT_IN or tb.width > LINEWIDTH_IN + 0.05:
         raise ValueError(f"{name}: {tb.width * 25.4:.1f} x {tb.height * 25.4:.1f} mm exceeds the "
                          f"journal's {LINEWIDTH_IN * 25.4:.0f} x {MAX_HEIGHT_IN * 25.4:.0f} mm")
@@ -495,6 +500,10 @@ def save(fig, name, full_width=False):
     if full_width:
         from matplotlib.transforms import Bbox
         bbox = Bbox([[0, tb.y0 - 0.02], [fig.get_figwidth(), tb.y1 + 0.02]])
+    elif x_range is not None:
+        # the padding that "tight" adds, so that the width equals that of the figure it matches
+        p = float(matplotlib.rcParams["savefig.pad_inches"])
+        bbox = Bbox([[tb.x0 - p, tb.y0 - p], [tb.x1 + p, tb.y1 + p]])
     fig.savefig(path, format="pdf", bbox_inches=bbox,
                 metadata={"Title": name, "Subject": f"pre-huspm-joint {SOURCE_COMMIT}",
                           "Creator": "analysis/make_figures.py"})
@@ -722,6 +731,7 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
     spec = {"runtime_ms": ("Runtime (s)", ms_to_s),
             "explored_nodes": ("Explored nodes", lambda x: np.asarray(x, float))}
     ncols = PANEL_COLS
+    legend_labels = None       # the entries of the legend drawn so far, on the first metric
     for metric in metrics:
         ylab, conv = spec[metric]
         fig, axes = panel_grid(len(datasets))
@@ -793,8 +803,29 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
                 ax.set_xticklabels([t if k in (0, len(texts) - 1) else "" for k, t in enumerate(texts)])
                 print(f"[labels] {tag}_{sc}_{metric} {ds}: the UUT labels overlap "
                       f"at {FONT_PT} pt; only the lowest and highest are labelled")
-        place_legend(fig, axes, f"{tag}_{sc}_{metric}", ncol=3)
-        save(fig, f"{tag}_{sc}_{metric}.pdf")
+        # The metrics are stacked in one figure of the manuscript, (a) above (b): the legend is drawn
+        # on the first only. A later metric keeps its own legend when it shows an entry the first
+        # one does not (a series, or the symbol of a run that did not finish).
+        _, entries = _legend_entries(axes)
+        if legend_labels is None or not set(entries) <= set(legend_labels):
+            if legend_labels is not None:
+                print(f"[legend] {tag}_{sc}_{metric}: entries {sorted(set(entries) - set(legend_labels))} "
+                      "are not in the legend of the first metric; legend kept")
+            place_legend(fig, axes, f"{tag}_{sc}_{metric}", ncol=3)
+            legend_labels = (legend_labels or []) + [e for e in entries if e not in (legend_labels or [])]
+            save(fig, f"{tag}_{sc}_{metric}.pdf")
+        else:
+            # Place the legend to learn the width it gives, then remove it: the figure keeps the
+            # width and panel positions of the one above it and loses only the legend's height.
+            place_legend(fig, axes, f"{tag}_{sc}_{metric}", ncol=3)
+            tb = fig.get_tightbbox(fig.canvas.get_renderer())
+            for leg in list(fig.legends):
+                leg.remove()
+            for ax in axes:
+                if ax.get_legend() is not None:
+                    ax.get_legend().remove()
+            print(f"[legend] {tag}_{sc}_{metric}: same entries as the legend above it; no legend")
+            save(fig, f"{tag}_{sc}_{metric}.pdf", x_range=(tb.x0, tb.x1))
 
 
 # %% ------------------------------------------------------------------ Cell 4
