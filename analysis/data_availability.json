@@ -6,5 +6,9 @@
   "DATA_code_release_tag": {
     "value": "v2.7-submission",
     "source": "the release of this repository that the paper cites; set when the tag is made"
+  },
+  "DATA_onlineretail_release_tag": {
+    "value": "v2.1.0-onlineretail",
+    "source": "the release of github.com/tran-minh-thai/huspm-datasets that holds ONLINERETAIL, published 2026-11-26"
   }
 }
