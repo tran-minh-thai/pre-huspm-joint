@@ -2001,7 +2001,12 @@ def sc2_tex(totals, region, reps=None):
                           "Database & Median & Range & Gain & \\begin{tabular}[b]{@{}r@{}}Median\\\\$\\Phi/\\beta$ (\\%)\\end{tabular} & "
                           "\\begin{tabular}[b]{@{}r@{}}No\\\\rescan\\end{tabular} & Joint & SWUmax & TSU & "
                           "\\begin{tabular}[b]{@{}r@{}}Selec-\\\\tion\\end{tabular} \\\\\\midrule"]
-                         + rows + ["\\bottomrule\\end{tabular*}", "\\end{table}", ""])
+                         + rows + ["\\bottomrule\\end{tabular*}",
+                                   # Gain is gain_at_decisions, Eq. gain at the median alpha; Selection is the
+                                   # method's rescans, in parentheses those mined at UUT
+                                   "\\par\\smallskip Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$. "
+                                   "Selection: rescans of the threshold selection (of them at the threshold).",
+                                   "\\end{table}", ""])
     return "\n".join(mf.one_run_note(runtime_tex.split("\n"))), rule_tex
 
 
@@ -2469,6 +2474,26 @@ def mixed_pooled(put, out):
 
 
 OFFLINE_OPTIMUM = os.path.join(mf.REPO_DIR, "results-invariant", "offline-optimum-nodes", "2026-11-11")
+BECOST_ASSUMPTION = os.path.join(mf.REPO_DIR, "results-invariant", "becost-assumption")
+
+
+def becost_assumption(put):
+    """The assumption of the cost bound against ALL_UUT on the streams of SC2, SC5 and the mixed scenarios:
+    of the units after the first rescan, how many have Phi(d) <= 0 (analysis/becost_assumption.py, newest
+    record under results-invariant/becost-assumption). becost_streams_with_violation is written only when
+    some unit violates it, as the sentence it fills exists only then."""
+    hits = sorted(glob.glob(os.path.join(BECOST_ASSUMPTION, "*", "summary.json")))
+    if not hits:
+        print("[not written] becost_units_phi_nonpositive: no record under results-invariant/becost-assumption")
+        return
+    b = json.load(open(hits[-1], encoding="utf-8"))
+    src = os.path.relpath(hits[-1], mf.REPO_DIR)
+    if b["first_rescan_disagreements"]:
+        raise SystemExit(f"{src}: the replayed first rescan disagrees with the measured one")
+    put("becost_units_phi_nonpositive", f"{b['units_phi_nonpositive']} of {b['units_after_first_rescan']}", src)
+    put("becost_streams", b["streams"], src)
+    if b["streams_with_phi_nonpositive"]:
+        put("becost_streams_with_violation", f"{b['streams_with_phi_nonpositive']} of {b['streams']}", src)
 
 
 def offline_optimum_nodes(put):
@@ -4340,6 +4365,7 @@ def export_all(out_dir=None):
     mixed_shares(put, out)
     mixed_pooled(put, out)
     offline_optimum_nodes(put)
+    becost_assumption(put)
     break_even_window_sensitivity(put, out)
     identical_search_keys(put, out)
     time_rule_keys(put, out)

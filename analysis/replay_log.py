@@ -78,6 +78,16 @@ def build_keys(put):
     put("ORII_cancel_removing", f"{L['from 2010-12-01: cancellations removing a purchase']:,}", src)
     put("ORII_cancel_lowering_only", f"{L['from 2010-12-01: cancellations lowering the units only (no change at internal utility 1)']:,}", src)
     put("ORII_cancel_unmatched", f"{L['from 2010-12-01: cancellations without a purchase (dropped)']:,}", src)
+    # Lines that change no utility: with internal utility 1, a cancellation changes a utility only when it
+    # removes a purchase; one that only lowers the units, and one without a purchase (dropped), change none.
+    # The three kinds partition the cancellation lines replayed (checked).
+    lower = L['from 2010-12-01: cancellations lowering the units only (no change at internal utility 1)']
+    unmatched = L['from 2010-12-01: cancellations without a purchase (dropped)']
+    removing = L['from 2010-12-01: cancellations removing a purchase']
+    lines = L['from 2010-12-01: cancellation lines']
+    if lower + unmatched + removing != lines:
+        sys.exit(f"[{SC}] cancellation lines {lines} != lowering {lower} + unmatched {unmatched} + removing {removing}")
+    put("ORII_cancel_lines_noop", f"{lower + unmatched:,} of {lines:,}", src)
     put("ORII_cancel_unmatched_before", f"{L['before 2010-12-01: cancellations without a purchase (dropped)']:,}", src)
     for k in ("no customer", "stock code not a product", "price <= 0"):
         put("ORII_dropped_" + re.sub(r"\W+", "_", k).strip("_"), f"{L['dropped: ' + k]:,}", src)

@@ -1134,10 +1134,20 @@ public class AutomatedExperimentRunner {
      *  a comparison arm, run only when named. */
     static final String TIME_BREAK_EVEN_ARM = METHOD + "-time";
 
+    /** The method with every rescan after the initial mine made at UUT, the initial mine at r_l
+     *  (PreHUSPMAdaptiveAlgo.FloorRule.ALL_THRESHOLD): the selection ALL_UUT against which the
+     *  break-even rule is bounded. Same miner, joint rule and discard floor as METHOD. A comparison
+     *  arm, run only when named. */
+    static final String ALL_THRESHOLD_ARM = METHOD + "-all-threshold";
+
     /** Applies the arm's rescan floor rule: break-even by explored nodes for METHOD and for a
      *  break-even sensitivity arm (with its window), break-even by time for TIME_BREAK_EVEN_ARM,
      *  the window of a window arm. */
     static void setFloorRule(PreHUSPMAdaptiveAlgorithm.PreHUSPMAdaptiveAlgo adp, String arm) {
+        if (ALL_THRESHOLD_ARM.equals(arm)) {
+            adp.floorRule = PreHUSPMAdaptiveAlgorithm.PreHUSPMAdaptiveAlgo.FloorRule.ALL_THRESHOLD;
+            return;
+        }
         if (METHOD.equals(arm) || breakEvenWindowOf(arm) > 0 || TIME_BREAK_EVEN_ARM.equals(arm)) {
             adp.floorRule = PreHUSPMAdaptiveAlgorithm.PreHUSPMAdaptiveAlgo.FloorRule.BREAK_EVEN;
             adp.breakEvenCost = TIME_BREAK_EVEN_ARM.equals(arm)
@@ -1146,6 +1156,11 @@ public class AutomatedExperimentRunner {
             if (breakEvenWindowOf(arm) > 0) adp.breakEvenWindow = breakEvenWindowOf(arm);
         }
         else if (floorWindowOf(arm) > 0) adp.floorWindow = floorWindowOf(arm);
+    }
+
+    /** True for the arms whose floor setFloorRule sets: the break-even arms and ALL_THRESHOLD_ARM. */
+    static boolean hasFloorRule(String arm) {
+        return isBreakEvenArm(arm) || ALL_THRESHOLD_ARM.equals(arm);
     }
 
     /** True for the arms that select the floor by the break-even rule. */
@@ -1247,6 +1262,7 @@ public class AutomatedExperimentRunner {
                         for (int n : BREAK_EVEN_SWEEP)
                             if (algoNamed(breakEvenArm(n))) runMixedArm(ds, dInit, initTotalUtil, plan, col, breakEvenArm(n));
                         if (algoNamed(TIME_BREAK_EVEN_ARM)) runMixedArm(ds, dInit, initTotalUtil, plan, col, TIME_BREAK_EVEN_ARM);
+                        if (algoNamed(ALL_THRESHOLD_ARM)) runMixedArm(ds, dInit, initTotalUtil, plan, col, ALL_THRESHOLD_ARM);
                         if (algoNamed(TOTAL_COUNTER_ARM)) runMixedArm(ds, dInit, initTotalUtil, plan, col, TOTAL_COUNTER_ARM);
                     }
                     forceFullGC();
@@ -1298,6 +1314,7 @@ public class AutomatedExperimentRunner {
                             if (algoEnabled(arm)) runMixedArm(ds, dInit, initTotalUtil, plan, col, arm);
                         if ("SC9".equals(sc) && algoEnabled(INDEX_REBUILD_ARM))
                             runMixedArm(ds, dInit, initTotalUtil, plan, col, INDEX_REBUILD_ARM);
+                        if (algoNamed(ALL_THRESHOLD_ARM)) runMixedArm(ds, dInit, initTotalUtil, plan, col, ALL_THRESHOLD_ARM);
                     }
                     forceFullGC();
                 }
@@ -1343,6 +1360,7 @@ public class AutomatedExperimentRunner {
                     beginVerify(REPLAY_SCENARIO, ds.name);
                     for (String arm : REPLAY_ARMS)
                         if (algoEnabled(arm)) runMixedArm(ds, log.dInit, initTotalUtil, log.plan, col, arm);
+                    if (algoNamed(ALL_THRESHOLD_ARM)) runMixedArm(ds, log.dInit, initTotalUtil, log.plan, col, ALL_THRESHOLD_ARM);
                 }
                 forceFullGC();
             }
@@ -1353,7 +1371,7 @@ public class AutomatedExperimentRunner {
     private static void runMixedArm(DatasetConfig ds, List<Sequence> dInit, double initTotalUtil,
                                     List<MixedPlan.Op> plan, ResultCollector col, String arm) throws IOException {
         final boolean incremental = FIXED_THRESHOLD.equals(arm) || METHOD.equals(arm) || floorWindowOf(arm) > 0 || PLAIN_FLOOR_ARM.equals(arm)
-                || MIN_FLOOR_ARM.equals(arm) || isBreakEvenArm(arm) || INDEX_REBUILD_ARM.equals(arm)
+                || MIN_FLOOR_ARM.equals(arm) || hasFloorRule(arm) || INDEX_REBUILD_ARM.equals(arm)
                 || TOTAL_COUNTER_ARM.equals(arm);
 
         beginMemArm();
@@ -2085,6 +2103,8 @@ public class AutomatedExperimentRunner {
                     batches, col, tag);
         if (algoNamed(TIME_BREAK_EVEN_ARM)) runAdaptiveStream(TIME_BREAK_EVEN_ARM, null, null, 0, dsName, Su, dInit,
                 batches, col, tag);
+        if (algoNamed(ALL_THRESHOLD_ARM)) runAdaptiveStream(ALL_THRESHOLD_ARM, null, null, 0, dsName, Su, dInit,
+                batches, col, tag);
         forceFullGC();
     }
 
@@ -2106,7 +2126,7 @@ public class AutomatedExperimentRunner {
         if (rule != null) adp.triggerRule = rule;
         if (tracking != null) adp.tracking = tracking;
         if (floorWindow > 0) adp.floorWindow = floorWindow;
-        if (isBreakEvenArm(label)) setFloorRule(adp, label);
+        if (hasFloorRule(label)) setFloorRule(adp, label);
         adp.floor = floorOf(label);
         boolean poisoned = false;
         announce(label, dsName, tag + "_INIT", 0);

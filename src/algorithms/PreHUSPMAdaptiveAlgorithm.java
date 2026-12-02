@@ -663,10 +663,16 @@ public class PreHUSPMAdaptiveAlgorithm {
          * last mine at UUT, and delta is 0, since a unit taken directly explores no node. The node
          * count of a mine depends on the database and the floor alone, so every decision, and with
          * it the whole run, is the same in every run.
+         *
+         * ALL_THRESHOLD (-Dadapt.floorRule=allThreshold): every rescan after the initial mine mines at
+         * UUT (floor ratio 1, budget 0); the initial mine stays at r_l. The selection ALL_UUT against
+         * which the break-even rule's cost is bounded; a comparison arm. Exact for the same reason as
+         * WINDOW: the floor of every rescan lies in [r_l, 1].
          */
-        public enum FloorRule { WINDOW, BREAK_EVEN }
-        public FloorRule floorRule = "breakEven".equals(System.getProperty("adapt.floorRule"))
-                ? FloorRule.BREAK_EVEN : FloorRule.WINDOW;
+        public enum FloorRule { WINDOW, BREAK_EVEN, ALL_THRESHOLD }
+        public FloorRule floorRule = "breakEven".equals(System.getProperty("adapt.floorRule")) ? FloorRule.BREAK_EVEN
+                : "allThreshold".equals(System.getProperty("adapt.floorRule")) ? FloorRule.ALL_THRESHOLD
+                : FloorRule.WINDOW;
         public int breakEvenWindow = Integer.getInteger("adapt.breakEvenWindow", 5);
         /** What the BREAK_EVEN rule measures a mine by: its time or the nodes it explores. */
         public enum BreakEvenCost { TIME, NODES }
@@ -687,7 +693,9 @@ public class PreHUSPMAdaptiveAlgorithm {
         private int shadowUnits = 0;
         private boolean shadowTriggeredInUnit = false;
 
-        private boolean selectsFloor() { return floorWindow > 0 || floorRule == FloorRule.BREAK_EVEN; }
+        private boolean selectsFloor() {
+            return floorWindow > 0 || floorRule == FloorRule.BREAK_EVEN || floorRule == FloorRule.ALL_THRESHOLD;
+        }
 
         /**
          * A modification is one unit that mines at most once (-Dadapt.mergeModification=false
@@ -804,6 +812,8 @@ public class PreHUSPMAdaptiveAlgorithm {
                 }
                 if (high && shadow == null) { shadow = new ShadowJoint(tsuAtLastRescan); shadowUnits = 0; }
                 directSinceLow = high ? -1 : 0;
+            } else if (floorRule == FloorRule.ALL_THRESHOLD) {
+                high = true;
             } else {
                 high = overLowRun >= floorWindow;
             }
