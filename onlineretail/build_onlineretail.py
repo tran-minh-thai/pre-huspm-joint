@@ -91,6 +91,8 @@ SPLIT = datetime.datetime(2010, 12, 1)          # first instant after D_init
 NAME = "ONLINERETAIL"
 WINDOW_MONTHS = 12                              # months a customer-month stays in the database
 LAST_DAY = datetime.date(2011, 9, 30)           # the last day replayed (see the docstring)
+# Probe variants only (--internal units, --last-day): the database of SC11 is the default of both.
+INTERNAL = "one"                                # "one": every occurrence at one unit; "units": its net units
 
 
 def col_index(ref):
@@ -261,7 +263,8 @@ class Database:
         seq = self.seqs.get(key)
         if not seq:
             return None
-        return tuple(tuple((stock, 1) for stock in sorted(e[2])) for e in seq if e[2])
+        return tuple(tuple((stock, 1 if INTERNAL == "one" else e[2][stock]) for stock in sorted(e[2]))
+                     for e in seq if e[2])
 
 
 def fmt(snap, item_id):
@@ -403,10 +406,16 @@ def sha256(path):
 
 
 def main():
+    global INTERNAL, LAST_DAY
     ap = argparse.ArgumentParser()
     ap.add_argument("--xlsx", required=True)
     ap.add_argument("--out-dir", required=True)
+    # probe variants of the threshold choice (results-invariant/onlineretail-thresholds); not SC11's database
+    ap.add_argument("--internal", choices=("one", "units"), default="one",
+                    help="internal utility of an occurrence: one unit (SC11) or its net units (probe)")
+    ap.add_argument("--last-day", default=LAST_DAY.isoformat(), help="the last day replayed (probe)")
     a = ap.parse_args()
+    INTERNAL, LAST_DAY = a.internal, datetime.date.fromisoformat(a.last_day)
     counts = Counter()
     rows, raw_invoices = read_log(a.xlsx, counts)
     rows.sort(key=lambda r: (r[0], r[1], r[2]))
