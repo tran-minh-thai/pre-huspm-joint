@@ -10,6 +10,7 @@ ORII_cancel_lines,"6,086",results-invariant/onlineretail-build/2026-11-26/out/ON
 ORII_cancel_removing,"1,955",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
 ORII_cancel_lowering_only,"3,959",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
 ORII_cancel_unmatched,172,results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
+ORII_cancel_lines_noop,"4,131 of 6,086",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
 ORII_cancel_unmatched_before,"1,397",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
 ORII_dropped_no_customer,"235,287",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json
 ORII_dropped_stock_code_not_a_product,"3,673",results-invariant/onlineretail-build/2026-11-26/out/ONLINERETAIL_build.json

@@ -3,6 +3,8 @@ acceptance,exact-arithmetic-2026-11-26/measured-code-2026-11-11/acceptance-modif
 adversarial,exact-arithmetic-2026-11-26/adversarial,12c1f15cc,2026-11-27,0
 adversarial-tafeng,exact-arithmetic-2026-11-26/adversarial-tafeng,fe397546b,2026-11-27,0
 adversarial-tafeng-probe0.7,exact-arithmetic-2026-11-26/adversarial-tafeng-probe0.7,56c098c96,2026-11-27,0
+all-threshold-fuzz,all-threshold-fuzz,856b384b6,2026-12-02,0
+all-threshold-random,all-threshold-random,856b384b6,2026-12-02,0
 baseline-exhaustive,exact-arithmetic-2026-11-26/baseline-exhaustive,f85bd9de1,2026-12-01,0
 baseline-exhaustive-zero-to-one,exact-arithmetic-2026-11-26/baseline-exhaustive-zero-to-one,f85bd9de1,2026-12-01,0
 break-even-adversarial,exact-arithmetic-2026-11-26/break-even-adversarial,3998280ed,2026-11-27,0

@@ -1,0 +1,30 @@
+{
+  "streams": 131,
+  "units_after_first_rescan": 5000,
+  "units_phi_nonpositive": 0,
+  "streams_with_phi_nonpositive": 0,
+  "streams_without_a_rescan": 0,
+  "first_rescan_disagreements": [],
+  "by_scenario": {
+    "SC2": {
+      "units_after_first_rescan": 790,
+      "units_phi_nonpositive": 0
+    },
+    "SC5": {
+      "units_after_first_rescan": 2830,
+      "units_phi_nonpositive": 0
+    },
+    "SC6": {
+      "units_after_first_rescan": 469,
+      "units_phi_nonpositive": 0
+    },
+    "SC6B": {
+      "units_after_first_rescan": 470,
+      "units_phi_nonpositive": 0
+    },
+    "SC6D": {
+      "units_after_first_rescan": 441,
+      "units_phi_nonpositive": 0
+    }
+  }
+}

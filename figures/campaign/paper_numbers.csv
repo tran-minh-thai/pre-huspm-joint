@@ -3499,6 +3499,8 @@ offline_optimum_nodes_all_always_threshold_over_optimum_range,1.000 (C8T1S5I8N5K
 offline_optimum_nodes_all_fixed_lower_threshold_over_optimum_total,1.717,results-invariant/offline-optimum-nodes/2026-11-11/floor_policy.csv
 offline_optimum_nodes_all_fixed_lower_threshold_over_optimum_range,1.023 (FIFA) to 2.586 (C8T1S5I8N5K SC5_K=25_strat=EVEN),results-invariant/offline-optimum-nodes/2026-11-11/floor_policy.csv
 offline_optimum_nodes_all_method_above_always_threshold,31 of 131 (equal in 67),results-invariant/offline-optimum-nodes/2026-11-11/floor_policy.csv
+becost_units_phi_nonpositive,0 of 5000,results-invariant/becost-assumption/2026-12-02/summary.json
+becost_streams,131,results-invariant/becost-assumption/2026-12-02/summary.json
 SC2_BIBLE_break_even_window_1_over_window5,0.983,table_break_even_window_sensitivity.csv
 SC2_BIBLE_break_even_window_2_over_window5,0.993,table_break_even_window_sensitivity.csv
 SC2_BIBLE_break_even_window_3_over_window5,0.997,table_break_even_window_sensitivity.csv
@@ -4668,16 +4670,16 @@ SC7_block_index_C8T1S5I8N5K_direct_saves_s,0.55,table_SC7_block_index.csv
 SC7_block_index_C8T1S5I8N5K_sequences_read,6822900/64221200,table_SC7_block_index.csv
 SC7_block_size_nested_monotone,10/10,table_SC7_block_size.csv
 SC7_block_size_counts_equal,12/12,table_SC7_block_size.csv
-SC7_block_size_C8T1S5I8N5K_total_s_range,9.21 to 9.46,table_SC7_block_size.csv
+SC7_block_size_C8T1S5I8N5K_total_s_range,8.94 to 9.21,table_SC7_block_size.csv
 SC7_block_size_C8T1S5I8N5K_fixed_floor_SC2_mean_s,9.03,table_SC2_replicates.csv
 SC7_block_size_C8T1S5I8N5K_fixed_floor_SC2_std_s,0.05,table_SC2_replicates.csv
 SC7_block_size_C8T1S5I8N5K_fixed_floor_SC2_runs,5,table_SC2_replicates.csv
-SC7_block_size_C8T1S5I8N5K_above_fixed_floor_s_range,0.18 to 0.43,table_SC7_block_size.csv
-SC7_block_size_SIGN_total_s_range,9.86 to 9.99,table_SC7_block_size.csv
+SC7_block_size_C8T1S5I8N5K_above_fixed_floor_s_range,-0.09 to 0.18,table_SC7_block_size.csv
+SC7_block_size_SIGN_total_s_range,9.66 to 9.79,table_SC7_block_size.csv
 SC7_block_size_SIGN_fixed_floor_SC2_mean_s,9.69,table_SC2_replicates.csv
 SC7_block_size_SIGN_fixed_floor_SC2_std_s,0.04,table_SC2_replicates.csv
 SC7_block_size_SIGN_fixed_floor_SC2_runs,5,table_SC2_replicates.csv
-SC7_block_size_SIGN_above_fixed_floor_s_range,0.16 to 0.30,table_SC7_block_size.csv
+SC7_block_size_SIGN_above_fixed_floor_s_range,-0.03 to 0.10,table_SC7_block_size.csv
 SC7_block_size_SIGN_1_sequences_read,45562,table_SC7_block_size.csv
 SC7_block_size_SIGN_1_direct_ms,51,table_SC7_block_size.csv
 SC7_block_size_SIGN_5_sequences_read,147030,table_SC7_block_size.csv
@@ -4759,6 +4761,14 @@ verify_rescan_rule_acceptance_prehuspm_tracking_acceptance_status,finished,table
 verify_rescan_rule_acceptance_prehuspm_tracking_acceptance_runs,9,table_verification.csv
 verify_rescan_rule_acceptance_prehuspm_tracking_acceptance_operations,49,table_verification.csv
 verify_rescan_rule_acceptance_prehuspm_tracking_acceptance_mismatches,0,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_status,finished,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_runs,4,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_operations,170000,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_direct_delete,8874,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_direct_insert,3322,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_direct_modify,3051,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_mismatches,0,table_verification.csv
+verify_random_streams_mixedbudgetfuzz_all_threshold_fuzz_rule_joint_direct_total,15247,table_verification.csv
 verify_random_streams_mixedbudgetfuzz_break_even_fuzz_rule_joint_status,finished,table_verification.csv
 verify_random_streams_mixedbudgetfuzz_break_even_fuzz_rule_joint_runs,4,table_verification.csv
 verify_random_streams_mixedbudgetfuzz_break_even_fuzz_rule_joint_operations,170000,table_verification.csv
@@ -5639,6 +5649,20 @@ verify_direct_path_on_real_databases_adversarial_tafeng_probe0_7_operations_resc
 verify_direct_path_on_real_databases_adversarial_tafeng_probe0_7_operations_direct_at_uut,0,table_verification.csv
 verify_direct_path_on_real_databases_adversarial_tafeng_probe0_7_operations_stopped_by_heap,0,table_verification.csv
 verify_direct_path_on_real_databases_adversarial_tafeng_probe0_7_operations_direct_total,14,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_status,finished,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_heap_gb,24,table_verification_records.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_runs,9,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_operations,144,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_with_target,0,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_direct_delete,20,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_direct_insert,35,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_direct_modify,17,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_mismatches,0,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_rescans_at_uut,72,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_rescans_back_to_low,0,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_direct_at_uut,0,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_stopped_by_heap,0,table_verification.csv
+verify_direct_path_on_real_databases_all_threshold_random_operations_direct_total,72,table_verification.csv
 verify_direct_path_on_real_databases_break_even_adversarial_operations_status,finished,table_verification.csv
 verify_direct_path_on_real_databases_break_even_adversarial_operations_heap_gb,24,table_verification_records.csv
 verify_direct_path_on_real_databases_break_even_adversarial_operations_runs,9,table_verification.csv
@@ -8617,9 +8641,9 @@ altrule_to_loss_from_tie,13,table_alternative_rule.csv
 altrule_to_win_from_tie,13,table_alternative_rule.csv
 altrule_changed_list,"SC1_miner_at_threshold_vs_HUSP-ULL BIBLE 0.0181 tie to win (1.077, 1.061 to 1.094); SC1_miner_at_threshold_vs_HUSP-ULL BIBLE 0.022895 tie to win (1.031, 1.023 to 1.039); SC1_miner_at_threshold_vs_HUSP-ULL C8T1S5I8N5K 0.001132 win to tie (1.130, 0.873 to 1.453); SC1_miner_at_threshold_vs_HUSP-ULL TAFENG 0.005691 tie to loss (0.938, 0.915 to 0.962); SC1_method_vs_HUSP-ULL SIGN 0.049134 tie to loss (0.973, 0.963 to 0.981); SC1_method_vs_HUSP-ULL LEVIATHAN 0.01553 tie to loss (0.989, 0.980 to 0.997); SC1_method_vs_HUSP-ULL LEVIATHAN 0.01647 tie to loss (0.984, 0.969 to 0.997); SC1_method_vs_HUSP-ULL LEVIATHAN 0.017987 tie to win (1.012, 1.007 to 1.018); SC1_method_vs_HUSP-ULL FIFA 0.067073 tie to loss (0.929, 0.919 to 0.945); SC1_method_vs_HUSP-ULL FIFA 0.075436 tie to loss (0.965, 0.955 to 0.980); SC1_method_vs_HUSP-ULL BMS1 0.013597 tie to win (1.087, 1.043 to 1.141); SC1_method_vs_HUSP-ULL BMS1 0.015293 win to tie (1.109, 1.000 to 1.286); SC2_method_vs_IncUSP-Miner+ BIBLE tie to win (1.059, 1.051 to 1.068); SC2_method_vs_Remine-own-UUT LEVIATHAN tie to win (1.015, 1.003 to 1.027); SC2_method_vs_Remine-own-UUT-reuse C8T1S5I8N5K tie to loss (0.967, 0.962 to 0.973); SC2_method_vs_Remine-own-UUT-reuse SIGN tie to win (1.087, 1.072 to 1.104); mixed_pooled_stream_vs_Remine-UUT SC6 LEVIATHAN tie to win (1.023, 1.006 to 1.038); mixed_pooled_stream_vs_Remine-UUT SC6B SIGN tie to win (1.077, 1.043 to 1.112); mixed_pooled_stream_vs_Remine-UUT-reuse SC6 SIGN tie to win (1.080, 1.066 to 1.093); mixed_pooled_stream_vs_Remine-UUT-reuse SC6B SIGN tie to win (1.081, 1.046 to 1.113); mixed_pooled_stream_vs_Remine-UUT-reuse SC6B DUNNHUMBY tie to loss (0.939, 0.900 to 0.977); mixed_pooled_stream_vs_FixedFloor SC6D SIGN tie to loss (0.962, 0.939 to 0.988); mixed_pooled_stream_vs_FixedFloor SC6D TAFENG tie to loss (0.963, 0.926 to 0.990); mixed_joint_rule_vs_PIHUPMOD SC6D SIGN tie to loss (0.971, 0.947 to 0.991); mixed_joint_rule_vs_PIHUPMOD SC6D DUNNHUMBY tie to win (1.057, 1.015 to 1.098); mixed_joint_rule_vs_PIHUPMOD SC6B SIGN tie to loss (0.973, 0.953 to 0.990); mixed_joint_rule_vs_PIHUPMOD SC6B C8T1S5I8N5K tie to win (1.039, 1.004 to 1.075); LONG_DUNNHUMBY_method_vs_FixedFloor SC8 tie to loss (0.924, 0.918 to 0.929)",table_alternative_rule.csv
 altrule_families,11,table_alternative_rule.csv
-single_run_classified_comparisons,1,table_alternative_rule.csv
+single_run_classified_comparisons,2,table_alternative_rule.csv
 single_run_classified_min_factor,4.494,table_alternative_rule.csv
-single_run_classified_list,SC2_method_vs_IncUSP-Miner+ DUNNHUMBY win 4.494,table_alternative_rule.csv
+single_run_classified_list,SC2_method_vs_IncUSP-Miner+ DUNNHUMBY win 4.494; SC2_method_vs_published_and_remine_below DUNNHUMBY Pre-HUSPM-TSU win 43.632,table_alternative_rule.csv
 altrule_excluded_fewer_than_two_runs,1,table_alternative_rule.csv
 altrule_aa_compared,174,table_alternative_rule.csv
 altrule_aa_changed,32,table_alternative_rule.csv
@@ -8628,7 +8652,7 @@ altrule_aa_to_win,15,table_alternative_rule.csv
 altrule_aa_to_tie,2,table_alternative_rule.csv
 altrule_aa_to_loss_from_tie,15,table_alternative_rule.csv
 altrule_aa_to_win_from_tie,15,table_alternative_rule.csv
-single_run_classified_aa_comparisons,1,table_alternative_rule.csv
+single_run_classified_aa_comparisons,2,table_alternative_rule.csv
 aa_changed_comparisons,27,table_comparison_classes.csv
 aa_changed_by_direction,loss to tie 5; win to tie 22,table_comparison_classes.csv
 aa_changed_summary_families,"SC1_cold_method_vs_HUSP-ULL: win to tie 1; SC2_method_vs_Remine-own-UUT: win to tie 1; mixed_pooled_stream_vs_Remine-UUT-reuse: loss to tie 1, win to tie 1",table_comparison_classes.csv

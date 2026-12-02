@@ -1,0 +1,16 @@
+{
+  "command": "~/.venvs/pre-huspm-adaptive/bin/python analysis/becost_assumption.py --out results-invariant/becost-assumption/2026-12-02",
+  "path_substitutions": 1,
+  "build_dir": "build-at",
+  "git_commit": "856b384b6dd1587d093cb8ed9a8d850f183be5bf",
+  "tree": "clean",
+  "source_sha256": "7d2eac5966245fb1c174924391046ca5117d4c76204a344afd7d335288e7806e",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+  "machine": "ThaiTMs-MacBook-Pro.local",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-02T09:14:44",
+  "end": "2026-12-02T09:14:56",
+  "exit_code": 0
+}

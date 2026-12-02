@@ -10,6 +10,7 @@ rescan rule acceptance (RescanRuleAcceptanceTest),finished,,49,,,,0,,,,,,,,,,
 "rescan rule acceptance, plain-floor-acceptance",finished,9,49,,,,0,,,,,,,,,,
 "rescan rule acceptance, pre-tests-acceptance",finished,9,49,,,,0,,,,,,,,,,
 "rescan rule acceptance, prehuspm-tracking-acceptance",finished,9,49,,,,0,,,,,,,,,,
+"random streams (MixedBudgetFuzz), all-threshold-fuzz, rule joint",finished,4,170000,8874,3322,3051,0,,,,,,,,,,
 "random streams (MixedBudgetFuzz), break-even-fuzz, rule joint",finished,4,170000,18099,7326,6831,0,,,,,,,,,,
 "random streams (MixedBudgetFuzz), break-even-nodes-fuzz, rule joint",finished,4,170000,29586,11569,10828,0,,,,,,,,,,
 "random streams (MixedBudgetFuzz), floor-selection-fuzz, rule joint",finished,12,510000,121969,42501,40152,0,,,,,,,,,,
@@ -68,6 +69,7 @@ fault injection into the rescan floor selection,finished,,2,,,,,,,,,,2,,,,
 "direct path on real databases, adversarial operations",finished,9,144,34,54,33,0,,,124,,,,0,0,0,0
 "direct path on real databases, adversarial-tafeng operations",finished,1,16,4,8,4,0,,,0,,,,0,0,0,0
 "direct path on real databases, adversarial-tafeng-probe0.7 operations",finished,1,16,4,6,4,0,,,12,,,,0,0,0,0
+"direct path on real databases, all-threshold-random operations",finished,9,144,20,35,17,0,,,0,,,,72,0,0,0
 "direct path on real databases, break-even-adversarial operations",finished,9,144,25,52,28,0,,,128,,,,21,7,0,0
 "direct path on real databases, break-even-nodes-adversarial operations",finished,9,144,27,54,30,0,,,118,,,,13,8,0,0
 "direct path on real databases, break-even-nodes-random operations",finished,9,144,32,63,28,0,,,0,,,,7,7,0,0
