@@ -1,0 +1,16 @@
+{
+  "command": "java -Dadapt.floorRule=allThreshold -Xmx24g -Xss64m -cp build-at verify.DirectPathVerifier ALL --adversarial --ops 16 --out results/verify-joint/all-threshold-adversarial",
+  "path_substitutions": 0,
+  "build_dir": "build-at",
+  "git_commit": "856b384b6dd1587d093cb8ed9a8d850f183be5bf",
+  "tree": "src clean, other files modified",
+  "source_sha256": "7d2eac5966245fb1c174924391046ca5117d4c76204a344afd7d335288e7806e",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+  "machine": "ThaiTMs-MacBook-Pro.local",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-02T09:19:36",
+  "end": "2026-12-02T09:44:49",
+  "exit_code": 0
+}
