@@ -1145,6 +1145,7 @@ def fidelity_keys(put, summ, inc, src="table_PreHUSPM_fidelity.csv"):
 # ------------------------------------------------------------------------------ verification
 VERIFY_DIR = os.path.join(mf.DATA_DIR, "verify-joint")
 CAPTION_RUNS = []          # (key, account of the runs behind a table's means), filled as the tables are written
+SC2_RUNTIME_CELLS = []     # (part, database, arm) -> n, mean, min, max of the SC2 runtime table, filled by sc2_tex
 DATA_AVAILABILITY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_availability.json")
 
 
@@ -1964,6 +1965,13 @@ def sc2_tex(totals, region, reps=None):
     if not any((d, a) in T for d in order for a in lower[2:]):
         lower = []        # no finished arm of Remine-HUSP-ULL or Remine-HUSP-SP: the upper part alone
     every = upper + lower
+    # the statistics behind every cell of the runtime table, per part, at full precision: the bold of a
+    # part is checked against them on the manuscript (paper side, tools/check_bold.py)
+    # (column order of the table; n = 0 for a cell that did not finish, which takes no part in the bold)
+    SC2_RUNTIME_CELLS[:] = [dict(part=part_name, dataset=d, arm=a, n=st_.get("n", 0), mean=st_.get("mean", np.nan),
+                                 min=st_.get("min", np.nan), max=st_.get("max", np.nan))
+                            for part_name, arms in (("Incremental methods", upper), ("Remining after every operation", lower))
+                            for d in order for a in arms for st_ in [stat(d, a) or {}]]
     # The two parts are two tabulars over the text width, so that the four columns of the upper part
     # are wide enough for their headings on one line.
     flat = {P: "Pre-HUSPM-Joint", "Pre-HUSPM-SWUmax": "Pre-HUSPM-SWUmax", "Pre-HUSPM-TSU": "Pre-HUSPM-TSU",
@@ -4733,6 +4741,8 @@ def export_all(out_dir=None):
                     os.remove(iso_path)
                 print("[not written] table_SC2_rule_isolation.csv: no finished arm of " + ", ".join(ISOLATION_ARMS))
             open(os.path.join(out, "table_SC2_runtime.tex"), "w", encoding="utf-8").write(runtime_tex)
+            # full precision (not mf.write_csv, which rounds): a check compares means and run ranges
+            pd.DataFrame(SC2_RUNTIME_CELLS).to_csv(os.path.join(out, "table_SC2_runtime_cells.csv"), index=False)
             open(os.path.join(out, "table_SC2_rule.tex"), "w", encoding="utf-8").write(rule_tex)
             h = mf.rescan_hypothesis(region)
             put("SC2_prediction", h["verdict"], "table_SC2_operating_region.csv")
