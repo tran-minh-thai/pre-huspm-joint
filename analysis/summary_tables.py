@@ -155,8 +155,8 @@ def mixed_long(keys, d):
         problems.append(f"mixed_PIHUPMOD_time_over_joint_range is '{k('mixed_PIHUPMOD_time_over_joint_range')}', "
                         f"the table gives at most {hi:.3f}")
     tex = head + body + ["\\bottomrule\\end{tabular*}",
-                         "\\par\\smallskip Time of the proposed method over that of the arm, summed over the seeds; a "
-                         "value above 1.098 is slower, below 0.911 faster. PIHUP-MOD: the joint rule over the rule of PIHUP-MOD, both at "
+                         "\\par\\smallskip Time of the proposed method over that of the arm, summed over the seeds. "
+                         "PIHUP-MOD: the joint rule over the rule of PIHUP-MOD, both at "
                          "the fixed lower threshold. p99: 99th percentile operation time over that of Remine-UUT-R.",
                          "\\end{table}", ""]
     return "\n".join(tex), problems
