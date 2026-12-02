@@ -2023,7 +2023,8 @@ def sc2_tex(totals, region, reps=None):
     caption('Runtime (s) of the insertion streams over 100 increments', every, 'SC2_time_table_runs', bare=True)
     runtime_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
                              "\\caption{Runtime (s) of the insertion streams over 100 increments}\\label{tab:sc2_time}",
-                             "\\setlength{\\tabcolsep}{1.5pt}", "\\footnotesize",
+                             # 1.5 pt is 0.68 pt wider than the text with the class fonts (measured)
+                             "\\setlength{\\tabcolsep}{1pt}", "\\footnotesize",
                              f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * len(order)}@{{}}}}\\toprule",
                              "Method & " + " & ".join(order) + " \\\\\\midrule"]
                             + body + ["\\bottomrule\\end{tabular*}",
