@@ -1,0 +1,94 @@
+bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980  ~/My Drive/Researching/ThuVienDuLieu/01_BanLe_GioHang/online-retail/online_retail_II.xlsx
+=== build default 
+  "ONLINERETAIL_items.tsv": "cb6cebc8dc4822a02a98ea231a8b1d6b01ee7b88be0486d8200889c0867b3fe5"
+ }
+}
+aa289a0fee513da7b12db32546969beb22aaa63ccbed1ce0f16972e07ee487fe  ONLINERETAIL_seq.txt
+74167af8a5430561cc41076581d6f8af399408d676d8b8bafcae9c08ad57844a  ONLINERETAIL_eui.txt
+934b9480540d209aa857ac2be1997b2025500316be20604cb9793fb08c17ba32  ONLINERETAIL_final_seq.txt
+=== build units --internal units
+  "ONLINERETAIL_items.tsv": "cb6cebc8dc4822a02a98ea231a8b1d6b01ee7b88be0486d8200889c0867b3fe5"
+ }
+}
+997f146cab34a8dbf04aaec78a38c6ccbbc1304520046ab28239fe2dba3d9004  ONLINERETAIL_seq.txt
+74167af8a5430561cc41076581d6f8af399408d676d8b8bafcae9c08ad57844a  ONLINERETAIL_eui.txt
+4b13be4b2532a0a4f5ff70d21ddc3199d174382e67d59cf8d143b5501d5d7d83  ONLINERETAIL_final_seq.txt
+=== build november --last-day 2011-11-30
+  "ONLINERETAIL_items.tsv": "8fb77cd09638d5db8c8259365538597af9ef385b3f05e250a352553ca2169eea"
+ }
+}
+96a45699cadc9c26899338dd0e26a1065fdf63ea2a352a7d088aea7e76d3e238  ONLINERETAIL_seq.txt
+8e873b9749edeb7db0e379f8b439497aa3388cb07ee889b0a1b91daa8bd3a959  ONLINERETAIL_eui.txt
+85ea51fc684b2384dbbb0f73f87c63bd7355c3de785363651642fa3ccdb06203  ONLINERETAIL_final_seq.txt
+=== default build against onlineretail/ONLINERETAIL.sha256
+ONLINERETAIL_seq.txt: OK
+ONLINERETAIL_eui.txt: OK
+ONLINERETAIL_ops.txt: OK
+ONLINERETAIL_ops_nocancel.txt: OK
+ONLINERETAIL_ops_insertonly.txt: OK
+ONLINERETAIL_final_seq.txt: OK
+ONLINERETAIL_items.tsv: OK
+=== units: D_init, one unit replaced by the net units (lower threshold of 0.014 is 0.0112)
+budgets: 3,000,000,000 candidates, 180 s per probe, 900 s per level
+replayed database: D_init is ONLINERETAIL_seq.txt (12,444 sequences), the whole database ONLINERETAIL_final_seq.txt (12,453)
+
+=== ONLINERETAIL | D_init | |D|=12,444 | TSU=938,460,359 ===
+       uut     patterns         ms  status
+   0.01120      >budget     209174  abandoned:time
+   0.01200      >budget     184156  abandoned:time
+   0.01300         1776      21745  ok
+   0.01400            1       1835  ok
+   0.01500            1        256  ok
+
+-> <scratch>/units/out/thresholds-thaitms-macbook-pro.local.csv
+=== november: the state after 2011-11-30, one unit per occurrence
+budgets: 3,000,000,000 candidates, 180 s per probe, 900 s per level
+replayed database: D_init is ONLINERETAIL_seq.txt (12,444 sequences), the whole database ONLINERETAIL_final_seq.txt (12,376)
+
+=== ONLINERETAIL | full | |D|=12,376 | TSU=106,163,169 ===
+       uut     patterns         ms  status
+   0.00450      >budget     136074  abandoned:oom
+   0.00500      >budget      84842  abandoned:patternbudgetexceeded
+   0.00550      >budget     110401  abandoned:patternbudgetexceeded
+   0.00600      >budget     121485  abandoned:patternbudgetexceeded
+   0.00650      >budget      57531  abandoned:patternbudgetexceeded
+   0.00700      >budget      65950  abandoned:patternbudgetexceeded
+
+-> <scratch>/november/out/thresholds-thaitms-macbook-pro.local.csv
+=== default: the state after 2011-09-30 on the same grid (control)
+budgets: 3,000,000,000 candidates, 180 s per probe, 900 s per level
+replayed database: D_init is ONLINERETAIL_seq.txt (12,444 sequences), the whole database ONLINERETAIL_final_seq.txt (12,453)
+
+=== ONLINERETAIL | full | |D|=12,453 | TSU=107,848,727 ===
+       uut     patterns         ms  status
+   0.00450           10        743  ok
+   0.00500            7        474  ok
+   0.00550            3        338  ok
+   0.00600            1        279  ok
+   0.00650            1        249  ok
+   0.00700            1        213  ok
+
+-> <scratch>/default/out/thresholds-thaitms-macbook-pro.local.csv
+--- units
+dataset,scope,level,target_patterns,uut,patterns,probes,mine_ms,status
+ONLINERETAIL,D_init,grid,,0.011200,-1,1,209174,abandoned:time
+ONLINERETAIL,D_init,grid,,0.012000,-1,1,184156,abandoned:time
+ONLINERETAIL,D_init,grid,,0.013000,1776,1,21745,ok
+ONLINERETAIL,D_init,grid,,0.014000,1,1,1835,ok
+ONLINERETAIL,D_init,grid,,0.015000,1,1,256,ok
+--- november
+dataset,scope,level,target_patterns,uut,patterns,probes,mine_ms,status
+ONLINERETAIL,full,grid,,0.004500,-1,1,136074,abandoned:oom
+ONLINERETAIL,full,grid,,0.005000,-1,1,84842,abandoned:patternbudgetexceeded
+ONLINERETAIL,full,grid,,0.005500,-1,1,110401,abandoned:patternbudgetexceeded
+ONLINERETAIL,full,grid,,0.006000,-1,1,121485,abandoned:patternbudgetexceeded
+ONLINERETAIL,full,grid,,0.006500,-1,1,57531,abandoned:patternbudgetexceeded
+ONLINERETAIL,full,grid,,0.007000,-1,1,65950,abandoned:patternbudgetexceeded
+--- default
+dataset,scope,level,target_patterns,uut,patterns,probes,mine_ms,status
+ONLINERETAIL,full,grid,,0.004500,10,1,743,ok
+ONLINERETAIL,full,grid,,0.005000,7,1,474,ok
+ONLINERETAIL,full,grid,,0.005500,3,1,338,ok
+ONLINERETAIL,full,grid,,0.006000,1,1,279,ok
+ONLINERETAIL,full,grid,,0.006500,1,1,249,ok
+ONLINERETAIL,full,grid,,0.007000,1,1,213,ok
