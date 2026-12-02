@@ -705,7 +705,9 @@ def sc7_block_size():
     """Block-size sweep of the block index on the SC2 stream. Pre-HUSPM-Joint-rescan-rule is the default
     block size; Pre-HUSPM-Joint-bsz-<n> the others. Sequences read and time are summed over the
     increments that took the direct update; the rescan decisions do not read the index, so
-    every arm has the same set of such increments. counts_equal compares HUSP and pre-large
+    every arm has the same set of such increments; total_s is the time of the 100 increments, without
+    the initial mine (until 2026-12-02 it included it, unlike the stream times it was printed next to).
+    counts_equal compares HUSP and pre-large
     counts with the default arm row by row."""
     df = mf.load_scenario("SC7")
     if df is None:
@@ -736,7 +738,9 @@ def sc7_block_size():
                              same_direct_increments=set(direct["iteration"]) == ref_direct,
                              sequences_read=int(direct["blocks_read"].sum()),
                              direct_ms=float(direct["runtime_ms"].sum()),
-                             total_s=float(mf.ms_to_s(g["runtime_ms"]).sum()),
+                             # the 100 increments, without the initial mine, as the stream times of
+                             # sc7 (SC7_stream_*_s) and the SC2 replicates are summed
+                             total_s=float(mf.ms_to_s(inc["runtime_ms"]).sum()),
                              counts_equal=f"{sum(a == b for a, b in zip(sig, ref_sig))}/{len(ref_sig)}"))
     order = {d: i for i, d in enumerate(mf.ALL_DATASETS)}
     out = pd.DataFrame(rows)
@@ -3364,6 +3368,20 @@ def alternative_rule_keys(put, out):
                                               f"{x.ci_low:.3f} to {x.ci_high:.3f})" for x in changed.itertuples()), src)
     put("altrule_families", int(t["family"].nunique()), src)
     one = t[((t["runs_second"] == 1) | (t["runs_first"] == 1)) & t["cls"].isin(["win", "loss"])]
+    # The SC2 statement "faster than both Pre-HUSPM tests and remining below the threshold" classes each of
+    # its comparisons too (sc2_inference: interval above 1); those resting on one run of an arm count here,
+    # since the summary table prints that statement (until 2026-12-02 they were left out).
+    inf_path = os.path.join(out, "table_SC2_inference.csv")
+    if not os.path.exists(inf_path):
+        raise SystemExit(f"alternative_rule_keys: {inf_path} missing; sc2_inference writes it first")
+    inf = pd.read_csv(inf_path)
+    # IncUSP-Miner+ is left out: its comparisons are the family SC2_method_vs_IncUSP-Miner+ above
+    inf = inf[inf["competitor"].astype(str).str.lower().eq("true") & ~inf["arm"].isin([OWN_UUT, "IncUSP-Miner+"])
+              & ((inf["runs_arm"] == 1) | (inf["runs_method"] == 1)) & ((inf["ci_low"] > 1) | (inf["ci_high"] < 1))]
+    one = pd.concat([one, pd.DataFrame(dict(family="SC2_method_vs_published_and_remine_below", group=inf["dataset"] + " " + inf["arm"],
+                                            cls=np.where(inf["ci_low"] > 1, "win", "loss"), ratio=inf["ratio"],
+                                            runs_second=inf["runs_arm"], runs_first=inf["runs_method"]))],
+                    ignore_index=True)
     put("single_run_classified_comparisons", len(one), src)
     if len(one):
         f = np.maximum(one["ratio"], 1 / one["ratio"])
@@ -3389,7 +3407,10 @@ def alternative_rule_keys(put, out):
         for to in ("loss", "win"):
             put(f"altrule_aa_to_{to}_from_tie", int(((changed["alt_cls"] == to) & (changed["cls"] == "tie")).sum()), src)
         one = t2[((t2["runs_second"] == 1) | (t2["runs_first"] == 1)) & t2["cls"].isin(["win", "loss"])]
-        put("single_run_classified_aa_comparisons", len(one), src)
+        # plus the SC2 comparisons above; their ratios lie far outside the band (checked)
+        if len(inf) and not ((inf["ratio"] > r_aa) | (inf["ratio"] < 1 / r_aa)).all():
+            raise SystemExit("single-run SC2 comparison inside the A/A band")
+        put("single_run_classified_aa_comparisons", len(one) + len(inf), src)
     return t
 
 

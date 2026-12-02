@@ -16,9 +16,14 @@ Roles of the columns:
                     1 and 2, the median ratio of their sales values is 2.000. The unit price is
                     SALES_VALUE / QUANTITY, and an item's profit is the median of its unit prices.
 
-Dropped: lines of the commodity COUPON/MISC ITEMS (fuel and miscellaneous transactions; their
+Dropped: lines of the commodity COUPON/MISC ITEMS (most fuel and the miscellaneous transactions; their
 QUANTITY is not a number of units, the median for fuel is 10,005), lines with QUANTITY <= 0 or
 SALES_VALUE <= 0, and sequences with fewer than two elements.
+
+Kept: the commodity FUEL of the department KIOSK-GAS (unleaded gasoline, six products), which is not
+COUPON/MISC ITEMS: 1,788 lines with QUANTITY and SALES_VALUE > 0 (counted 2026-12-02), all at QUANTITY 1
+except six lines of two products recording 10,393 to 30,080. Their profit is the median unit price, so
+the utility of such a line stays close to its SALES_VALUE.
 """
 import argparse
 import csv
