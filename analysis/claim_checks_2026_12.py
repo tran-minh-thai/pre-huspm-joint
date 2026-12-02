@@ -55,7 +55,19 @@ def load_inputs():
     sc1["su"] = sc1["op_type"].str.extract(r"su=([0-9.]+)")[0]
     sc1 = [dict(su=r.su, arm=r.arm, finished=bool(r.finished), status=r.status, ms=float(r.runtime_ms))
            for r in sc1.itertuples()]
-    return dict(sc1=sc1, k=keys(), sc2rep=rows("table_SC2_replicates.csv"),
+    root = {}
+    with open(ROOT / "results" / "invariant-root-items" / "root_items.csv", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["ips"] == "once":
+                root[(r["scenario"], r["dataset"], round(float(r["su"]), 6), r["arm"])] = int(r["root_stopped"])
+    iub = []
+    for sc in ("SC1", "SC3"):
+        df = mf.load_scenario(sc, replicates=True, finished_only=True)
+        df = df[df["arm"].isin(["Pre-HUSPM-Joint", "Joint-miner@UUT"])].copy()
+        df["su"] = df["op_type"].str.extract(r"su=([0-9.]+)")[0].astype(float).round(6)
+        iub += [((sc, r.dataset, r.su, r.arm), int(r.pruned_iub)) for r in df.itertuples()
+                if (sc, r.dataset, r.su, r.arm) in root]
+    return dict(sc1=sc1, k=keys(), root=root, iub=iub, sc2rep=rows("table_SC2_replicates.csv"),
                 sc2iso=rows("table_SC2_rule_isolation.csv"),
                 by_op={"SC6": rows("table_SC6_by_op.csv"), "SC6D": rows("table_SC6D_by_op.csv"),
                        "SC6B": rows("table_SC6B_by_op.csv")},
@@ -257,7 +269,21 @@ def c12(I):
     return verdict("12 RQ4: the 9 mixed ties with Remine-UUT-R all rescan at least 90% of operations", ok, len(ties), det)
 
 
-CHECKS = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12]
+def c13(I):
+    """The node check stops only root items: the Java count of every stop (pruned_iub, all depths)
+    equals the root items stopped, computed from the definitions by analysis/root_items.py."""
+    n, bad = 0, []
+    for (k, v) in I["iub"]:
+        n += 1
+        if v != I["root"].get(k):
+            bad.append((k, v, I["root"].get(k)))
+    total = sum(v for _, v in I["iub"])
+    return verdict("13 Ablation: the node check stops only root items", not bad and total > 0, n,
+                   [f"runs whose node-check stops equal the root items stopped: {n - len(bad)} of {n}; "
+                    f"stops summed over the runs {total}"] + [f"differs: {b}" for b in bad[:5]])
+
+
+CHECKS = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13]
 
 
 # ---- value ranges -------------------------------------------------------------------------------
@@ -349,8 +375,11 @@ def self_test(I):
         for r in J["long"]:
             if (r["scenario"], r["dataset"], r["arm"]) == ("SC8P", "DUNNHUMBY", "Pre-HUSPM-Joint-fixed-threshold"):
                 r["paired_method_faster"] = "1.0"
+    def m13(J):
+        k, v = J["iub"][0]
+        J["iub"][0] = (k, v + 1)          # one child stopped by the node check
     caught = 0
-    for check, mutate in zip(CHECKS + [c7], (m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m7b)):
+    for check, mutate in zip(CHECKS + [c7], (m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m7b)):
         J = copy.deepcopy(I)
         mutate(J)
         print(f"--- self-test, {check.__name__} on changed input:")
