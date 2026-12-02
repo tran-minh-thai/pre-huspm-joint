@@ -1,0 +1,17 @@
+{
+ "command": [
+  "~/.venvs/pre-huspm-adaptive/bin/python analysis/claim_checks_2026_12.py > console.txt",
+  "~/.venvs/pre-huspm-adaptive/bin/python analysis/claim_checks_2026_12.py --self-test > self_test.txt"
+ ],
+ "git_commit": "5180de38e8af63f4b8c93957dc6cf2de69813776",
+ "tree": "clean",
+ "tool_sha256": "58253e63be423d4a233d7d66c08e759ef3bb0ea4961c005fdedfab0cc068b0f4",
+ "python": "3.14.6",
+ "machine": "development machine (the checks read stored records; nothing is timed)",
+ "date": "2026-12-02",
+ "exit_codes": {
+  "checks": 0,
+  "self_test": 0
+ },
+ "inputs": "figures/campaign/*.csv, paper_numbers*.csv, results/invariant-root-items/root_items.csv and the SC1, SC3 run records at this commit; datasets"
+}

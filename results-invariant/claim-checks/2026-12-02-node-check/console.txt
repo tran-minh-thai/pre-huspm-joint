@@ -1,0 +1,77 @@
+[HOLDS] 1 SC1 DUNNHUMBY: faster at all four thresholds, every run  (20 comparisons)
+      lowest threshold 0.001158: USpan OT, IncUSP-Miner+ OOM, Pre-HUSPM OOM
+      thresholds 0.001158, 0.001464, 0.002083, 0.002343; every proposed run faster than every finished run of each baseline
+[HOLDS] 2 SC2: Pre-HUSPM-SWUmax several times the same test on the proposed miner, DUNNHUMBY  (1 comparisons)
+      5635.94 s / 797.839 s = 7.06; the other seven at most 4.00
+[HOLDS] 3 SC2: on SIGN, FIFA and TAFENG every selection run slower than the fixed lower threshold  (3 comparisons)
+      SIGN: fastest selection run 9.821 s vs slowest fixed run 9.761 s
+      FIFA: fastest selection run 181.009 s vs slowest fixed run 178.993 s
+      TAFENG: fastest selection run 6.114 s vs slowest fixed run 6.014 s
+[HOLDS] 4 SC6: every operation rescans on SIGN, LEVIATHAN, C8T1S5I8N5K, DUNNHUMBY  (4 comparisons)
+      C8T1S5I8N5K: 100 of 100 operations rescan
+      DUNNHUMBY: 100 of 100 operations rescan
+      LEVIATHAN: 100 of 100 operations rescan
+      SIGN: 100 of 100 operations rescan
+      TAFENG: 70 of 100 operations rescan
+[HOLDS] 5 mixed: the three 'all' sentences  (12 comparisons)
+      vs Remine-UUT, modifications: wins ['SC6 TAFENG', 'SC6B TAFENG', 'SC6D TAFENG']; losses ['SC6D C8T1S5I8N5K', 'SC6D DUNNHUMBY', 'SC6D LEVIATHAN']
+      vs Remine-UUT-R: insertion losses ['SC6D DUNNHUMBY', 'SC6D LEVIATHAN']; modification losses ['SC6B DUNNHUMBY', 'SC6D C8T1S5I8N5K', 'SC6D DUNNHUMBY', 'SC6D LEVIATHAN']; outside SC6-D: ['SC6B DUNNHUMBY']
+      in SC6-D every insertion and modification rescans on the losing databases: True
+[HOLDS] 6 mixed: the fixed lower threshold is faster exactly in SC6/SC6-B TAFENG, SC6-D LEVIATHAN/DUNNHUMBY  (4 comparisons)
+      losses {'SC6 TAFENG': 0.866, 'SC6D LEVIATHAN': 0.834, 'SC6D DUNNHUMBY': 0.883, 'SC6B TAFENG': 0.855}
+[HOLDS] 7 long streams: SC8 and SC8P every run slower; slower than w=5 on SC8, SC10; rebuild faster nowhere  (12 comparisons)
+      SC8 vs fixed lower threshold: 0.0 of 3.0 same-session pairs with the proposed method faster, ratios 1.077 to 1.089
+      SC8P vs fixed lower threshold: 0.0 of 3.0 same-session pairs with the proposed method faster, ratios 1.052 to 1.145
+      proposed / window rule w=5: {'SC8': 1.136, 'SC8P': 1.04, 'SC9': 1.006, 'SC10': 1.139, 'SC10H': 1.095}
+      proposed / index rebuild on SC9 (above 1: rebuild faster): {'SIGN': 1.004, 'LEVIATHAN': 0.976, 'C8T1S5I8N5K': 0.899, 'TAFENG': 0.857, 'DUNNHUMBY': 1.01}
+[HOLDS] 8 long streams: absorption far above break-even on SC8  (4 comparisons)
+      C8T1S5I8N5K: mean absorption 7.738, rho-1 1.256, ratio 6.2
+      LEVIATHAN: mean absorption 3.593, rho-1 0.683, ratio 5.3
+      SIGN: mean absorption 5.416, rho-1 0.756, ratio 7.2
+      TAFENG: mean absorption 12.485, rho-1 0.279, ratio 44.7
+[HOLDS] 9 SC4 C8T1S5I8N5K: Pre-HUSPM OOM at 0.5, both at 0.3  (4 comparisons)
+      {('0.3', 'Pre-HUSPM'): 'OOM', ('0.3', 'Pre-HUSPM-Joint'): 'OOM', ('0.5', 'Pre-HUSPM'): 'OOM', ('0.5', 'Pre-HUSPM-Joint'): 'OK', ('0.7', 'Pre-HUSPM'): 'OK', ('0.7', 'Pre-HUSPM-Joint'): 'OK', ('0.9', 'Pre-HUSPM'): 'OK', ('0.9', 'Pre-HUSPM-Joint'): 'OK'}
+[HOLDS] 10 SC2: best window w=1 on SIGN and C8T1S5I8N5K, 5 or 10 on TAFENG  (3 comparisons)
+      BIBLE: w=3 (51.714 s)
+      C8T1S5I8N5K: w=1 (6.937 s)
+      DUNNHUMBY: w=2 (123.603 s)
+      FIFA: w=2 (175.365 s)
+      KOSARAK: w=3 (277.533 s)
+      LEVIATHAN: w=1 (26.992 s)
+      SIGN: w=1 (8.886 s)
+      TAFENG: w=5 (5.919 s)
+[HOLDS] 11 SC6, SC6-D: every rescanning deletion follows a mine at the threshold  (187 comparisons)
+      rescanning deletions of the proposed method, all after a mine at the threshold: 187
+      deletions rescanned by the fixed lower threshold: ['SC6 C8T1S5I8N5K: 1']
+[HOLDS] 12 RQ4: the 9 mixed ties with Remine-UUT-R all rescan at least 90% of operations  (9 comparisons)
+      SC6 SIGN (1.080): 100 of 100 rescan
+      SC6 LEVIATHAN (0.989): 100 of 100 rescan
+      SC6 C8T1S5I8N5K (0.983): 100 of 100 rescan
+      SC6 DUNNHUMBY (0.972): 100 of 100 rescan
+      SC6D SIGN (1.089): 92 of 100 rescan
+      SC6D C8T1S5I8N5K (0.911): 93 of 100 rescan
+      SC6B SIGN (1.081): 100 of 100 rescan
+      SC6B LEVIATHAN (0.989): 100 of 100 rescan
+      SC6B DUNNHUMBY (0.939): 100 of 100 rescan
+      long SC8 DUNNHUMBY: proposed / Remine-UUT-R 0.919 (tie), 1249 of 1500 rescan
+      long SC8P DUNNHUMBY: proposed / Remine-UUT-R 0.607 (not a tie), 844 of 1500 rescan
+      long SC9 DUNNHUMBY: proposed / Remine-UUT-R 0.514 (not a tie), 666 of 1500 rescan
+      long SC10 DUNNHUMBY: proposed / Remine-UUT-R 0.969 (tie), 1285 of 1500 rescan
+      long SC10H DUNNHUMBY: proposed / Remine-UUT-R 0.837 (not a tie), 1174 of 1500 rescan
+[HOLDS] 13 Ablation: the node check stops only root items  (288 comparisons)
+      runs whose node-check stops equal the root items stopped: 288 of 288; stops summed over the runs 408579
+
+value ranges (analysis/utility_ranges.scan, the _seq.txt of each database):
+  SIGN: external utility 1 to 132 over 267 items, 0 nonpositive; quantity 1 to 10 over 37958 occurrences, 0 nonpositive; items without a profit 0
+  LEVIATHAN: external utility 1 to 540 over 9025 items, 0 nonpositive; quantity 1 to 10 over 197251 occurrences, 0 nonpositive; items without a profit 0
+  FIFA: external utility 1 to 429 over 2990 items, 0 nonpositive; quantity 1 to 10 over 741092 occurrences, 0 nonpositive; items without a profit 0
+  BIBLE: external utility 1 to 466 over 13905 items, 0 nonpositive; quantity 1 to 10 over 787066 occurrences, 0 nonpositive; items without a profit 0
+  BMS1: external utility 1 to 189 over 497 items, 0 nonpositive; quantity 1 to 10 over 149638 occurrences, 0 nonpositive; items without a profit 0
+  KOSARAK: external utility 1 to 485 over 41270 items, 0 nonpositive; quantity 1 to 10 over 8019015 occurrences, 0 nonpositive; items without a profit 0
+  C8T1S5I8N5K: external utility 1 to 725 over 68240 items, 0 nonpositive; quantity 1 to 10 over 887332 occurrences, 0 nonpositive; items without a profit 0
+  TAFENG: external utility 4 to 8990 over 23812 items, 0 nonpositive; quantity 1 to 1200 over 812710 occurrences, 0 nonpositive; items without a profit 0
+  DUNNHUMBY: external utility 0.0023 to 499.99 over 91779 items, 0 nonpositive; quantity 1 to 30080 over 2431004 occurrences, 0 nonpositive; items without a profit 0
+  ONLINERETAIL (_seq.txt and _ops.txt): external utility 0.04 to 295 over 4497 items, 0 nonpositive; quantity 1 to 1 over 804243 occurrences; items without a profit 0
+  DUNNHUMBY quantities above 100: 6 occurrences of items 5341 (profit 0.0023, 4 occurrences), 54603 (profit 0.0026, 2 occurrences)
+
+13 of 13 sentences hold; value ranges all positive
