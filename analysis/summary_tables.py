@@ -151,18 +151,37 @@ def mark_faster_arm(cells, row, r, unrounded=None):
             cells[i] = bold(cells[i])
 
 
+def proposed_time(time, cells, row):
+    """The proposal's time of a row, in bold when no arm of Remine to w=5 is faster beyond the tie band."""
+    if any(c.startswith("\\textbf") for c in cells[:5]):
+        return time
+    BOLD.append(f"table_mixed_long: {row} Pre-HUSPM-Joint (s) {time}")
+    return bold(time)
+
+
 def mixed_long(keys, d, band_r=None):
     k = lambda name: keys[name] if name in keys else sys.exit(f"table_mixed_long: key {name} missing")
     problems = []
+    two = lambda a, b: f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
+    shown = []
+
+    def setting(sc):
+        """The name of a setting on the first row of its rows only."""
+        name = experiment_labels.short(sc)
+        if shown and shown[-1] == name:
+            return ""
+        shown.append(name)
+        return name
     tc = {(r["scenario"], r["dataset"]): r for r in rows_of(os.path.join(d, "table_total_counter.csv"))}
     pihup = {}
     head = ["\\begin{table}[pos=htbp]\\centering",
-            "\\caption{Time ratios on the mixed streams}\\label{tab:mixed}",
+            "\\caption{Runtime and time ratios on the mixed streams}\\label{tab:mixed}",
             "\\footnotesize",
             "\\setlength{\\tabcolsep}{3pt}",
-            "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrr@{}}\\toprule",
-            "Setting & Database & Remine & Remine-UUT & Remine-UUT-R & Fixed & $w=5$ & PIHUP-MOD & p99 \\\\\\midrule",
-            "\\multicolumn{9}{@{}l}{\\textit{Short streams (20 operations, 5 seeds)}} \\\\"]
+            "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrrr@{}}\\toprule",
+            f"Setting & Database & {two('Pre-HUSPM-', 'Joint (s)')} & Remine & {two('Remine-', 'UUT')} & "
+            f"{two('Remine-', 'UUT-R')} & Fixed & $w=5$ & {two('PIHUP-', 'MOD')} & p99 \\\\\\midrule",
+            "\\multicolumn{10}{@{}l}{\\textit{Short streams (20 operations, 5 seeds)}} \\\\"]
     body = []
     for sc, label in MIXED_SCS:
         for db in MIXED_DBS:
@@ -177,9 +196,10 @@ def mixed_long(keys, d, band_r=None):
                      first(k(arm("FixedFloor"))), first(keys[w5]) if w5 in keys else DASH,
                      f"{pihup[(sc, db)]:.3f}", DASH]
             mark_faster_arm(cells, f"{experiment_labels.short(sc)} {db}", band_r, unrounded={5: pihup[(sc, db)]})
-            body.append(f"{experiment_labels.short(sc)} & {db} & " + " & ".join(cells) + " \\\\")
+            t = proposed_time(k(f"{sc}_{db}_stream_proposal_s_total"), cells, f"{experiment_labels.short(sc)} {db}")
+            body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(cells) + " \\\\")
     body.append("\\midrule")
-    body.append("\\multicolumn{9}{@{}l}{\\textit{Long streams (500 operations, 3 seeds)}} \\\\")
+    body.append("\\multicolumn{10}{@{}l}{\\textit{Long streams (500 operations, 3 seeds)}} \\\\")
     lat = {}
     for r in rows_of(os.path.join(d, "table_long_streams.csv")):
         if r["arm"] in ("Pre-HUSPM-Joint", "Remine-own-UUT-reuse") and r["latency_ms_p99"]:
@@ -199,7 +219,8 @@ def mixed_long(keys, d, band_r=None):
                      first(k(base + "FixedFloor_method_over_arm_pooled")), first(k(base + "Window5_method_over_arm_pooled")),
                      DASH, f"{p99[(sc, db)]:.3f}"]
             mark_faster_arm(cells, f"{experiment_labels.short(sc)} {db}", band_r)
-            body.append(f"{experiment_labels.short(sc)} & {db} & " + " & ".join(cells) + " \\\\")
+            t = proposed_time(k(base + "Method_stream_s_total"), cells, f"{experiment_labels.short(sc)} {db}")
+            body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(cells) + " \\\\")
     if len(p99) != 24:
         problems.append(f"{len(p99)} long streams, not 24")
     # the cells without a key of their own, against the keys that summarise them
@@ -212,9 +233,10 @@ def mixed_long(keys, d, band_r=None):
         problems.append(f"mixed_PIHUPMOD_time_over_joint_range is '{k('mixed_PIHUPMOD_time_over_joint_range')}', "
                         f"the table gives at most {hi:.3f}")
     tex = head + body + ["\\bottomrule\\end{tabular*}",
-                         "\\par\\smallskip Time of the proposed method over that of the arm, summed over the seeds. "
-                         "PIHUP-MOD: the joint rule over the rule of PIHUP-MOD, both at "
-                         "the fixed lower threshold. p99: 99th percentile operation time over that of Remine-UUT-R.",
+                         "\\par\\smallskip\\raggedright Pre-HUSPM-Joint: runtime summed over the seeds; Remine to $w=5$: "
+                         "its time over that of the arm, with Fixed the fixed lower threshold and $w=5$ the window rule; "
+                         "PIHUP-MOD: the joint rule over the rule of PIHUP-MOD at the fixed lower threshold; "
+                         "p99: 99th percentile operation time over that of Remine-UUT-R.",
                          "\\end{table}", ""]
     return "\n".join(tex), problems
 

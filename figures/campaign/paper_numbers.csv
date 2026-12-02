@@ -1,4 +1,18 @@
 key,value,source
+threshold_probe_candidate_budget,"3,000,000,000",src/experiments/ThresholdScan.java
+threshold_probe_time_limit_s,180,src/experiments/ThresholdScan.java
+threshold_probe_acceptance_pct,10,src/experiments/ThresholdScan.java
+threshold_probe_trajectory_min_pct,20,src/experiments/ThresholdScan.java
+DB_SIGN_threshold_target_patterns,"3,030; 641; 152; 83",src/experiments/ThresholdScan.java
+DB_LEVIATHAN_threshold_target_patterns,146; 113; 89; 66,src/experiments/ThresholdScan.java
+DB_FIFA_threshold_target_patterns,41; 18; 5; 1,src/experiments/ThresholdScan.java
+DB_BIBLE_threshold_target_patterns,343; 177; 103; 56,src/experiments/ThresholdScan.java
+DB_BMS1_threshold_target_patterns,23; 20; 17; 15,src/experiments/ThresholdScan.java
+DB_KOSARAK_threshold_target_patterns,12; 9; 7; 5,src/experiments/ThresholdScan.java
+DB_C8T1S5I8N5K_threshold_target_patterns,"6,337; 4,894; 3,695; 2,741",src/experiments/ThresholdScan.java
+DB_TAFENG_threshold_target_patterns,10; 6; 5; 4,src/experiments/ThresholdScan.java
+DB_DUNNHUMBY_threshold_target_patterns,30; 18; 10; 5,src/experiments/ThresholdScan.java
+DB_ONLINERETAIL_threshold_target_patterns,8; 5; 3; 1,src/experiments/ThresholdScan.java
 SC1_all_proposal_fastest,9/36,table_static_summary.csv
 SC1_all_proposal_fastest_separated,7/36,table_static_summary.csv
 SC1_all_ties_with_fastest_baseline,7/36,table_static_summary.csv
@@ -1800,6 +1814,36 @@ mixed_DUNNHUMBY_proposal_share_of_remine_uut_range_pct,68.9 to 101.2,table_SC6_s
 mixed_LEVIATHAN_proposal_share_of_remine_uut_range_pct,84.0 to 99.2,table_SC6_shares.csv
 mixed_SIGN_proposal_share_of_remine_uut_range_pct,90.4 to 92.8,table_SC6_shares.csv
 mixed_TAFENG_proposal_share_of_remine_uut_range_pct,36.1 to 63.3,table_SC6_shares.csv
+SC6_SIGN_stream_proposal_s_total,7.14,table_SC6_pooled.csv
+SC6_SIGN_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6_LEVIATHAN_stream_proposal_s_total,17.7,table_SC6_pooled.csv
+SC6_LEVIATHAN_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6_C8T1S5I8N5K_stream_proposal_s_total,6.55,table_SC6_pooled.csv
+SC6_C8T1S5I8N5K_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6_TAFENG_stream_proposal_s_total,6.95,table_SC6_pooled.csv
+SC6_TAFENG_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6_DUNNHUMBY_stream_proposal_s_total,84.2,table_SC6_pooled.csv
+SC6_DUNNHUMBY_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6D_SIGN_stream_proposal_s_total,6.44,table_SC6_pooled.csv
+SC6D_SIGN_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6D_LEVIATHAN_stream_proposal_s_total,13.7,table_SC6_pooled.csv
+SC6D_LEVIATHAN_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6D_C8T1S5I8N5K_stream_proposal_s_total,7.20,table_SC6_pooled.csv
+SC6D_C8T1S5I8N5K_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6D_TAFENG_stream_proposal_s_total,4.14,table_SC6_pooled.csv
+SC6D_TAFENG_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6D_DUNNHUMBY_stream_proposal_s_total,54.4,table_SC6_pooled.csv
+SC6D_DUNNHUMBY_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6B_SIGN_stream_proposal_s_total,6.87,table_SC6_pooled.csv
+SC6B_SIGN_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6B_LEVIATHAN_stream_proposal_s_total,16.3,table_SC6_pooled.csv
+SC6B_LEVIATHAN_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6B_C8T1S5I8N5K_stream_proposal_s_total,6.36,table_SC6_pooled.csv
+SC6B_C8T1S5I8N5K_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6B_TAFENG_stream_proposal_s_total,6.63,table_SC6_pooled.csv
+SC6B_TAFENG_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
+SC6B_DUNNHUMBY_stream_proposal_s_total,77.9,table_SC6_pooled.csv
+SC6B_DUNNHUMBY_stream_proposal_s_total_seeds,5,table_SC6_pooled.csv
 SC6_SIGN_stream_pooled_proposal_over_Remine,0.523,table_SC6_pooled.csv
 SC6_SIGN_stream_pooled_proposal_over_Remine_seeds,5,table_SC6_pooled.csv
 SC6_SIGN_stream_pooled_proposal_over_Remine_seed_range,0.502 to 0.530,table_SC6_pooled.csv
@@ -7436,6 +7480,7 @@ DB_SIGN_avg_length,52.00,table_datasets.csv
 DB_SIGN_elements_per_sequence,52.00,table_datasets.csv
 DB_SIGN_items_per_element,1.00,table_datasets.csv
 DB_SIGN_total_utility,"1,796,483",table_datasets.csv
+DB_SIGN_sequences_after_dinit,500,table_datasets.csv
 DB_LEVIATHAN_sequences,"5,834",table_datasets.csv
 DB_LEVIATHAN_items,"9,025",table_datasets.csv
 DB_LEVIATHAN_max_item_id,"9,493",table_datasets.csv
@@ -7443,6 +7488,7 @@ DB_LEVIATHAN_avg_length,33.81,table_datasets.csv
 DB_LEVIATHAN_elements_per_sequence,33.81,table_datasets.csv
 DB_LEVIATHAN_items_per_element,1.00,table_datasets.csv
 DB_LEVIATHAN_total_utility,"10,502,159",table_datasets.csv
+DB_LEVIATHAN_sequences_after_dinit,"3,000",table_datasets.csv
 DB_FIFA_sequences,"20,450",table_datasets.csv
 DB_FIFA_items,"2,990",table_datasets.csv
 DB_FIFA_max_item_id,"3,462",table_datasets.csv
@@ -7450,6 +7496,7 @@ DB_FIFA_avg_length,36.24,table_datasets.csv
 DB_FIFA_elements_per_sequence,36.24,table_datasets.csv
 DB_FIFA_items_per_element,1.00,table_datasets.csv
 DB_FIFA_total_utility,"42,781,841",table_datasets.csv
+DB_FIFA_sequences_after_dinit,"10,000",table_datasets.csv
 DB_BIBLE_sequences,"36,369",table_datasets.csv
 DB_BIBLE_items,"13,905",table_datasets.csv
 DB_BIBLE_max_item_id,"14,575",table_datasets.csv
@@ -7457,6 +7504,7 @@ DB_BIBLE_avg_length,21.64,table_datasets.csv
 DB_BIBLE_elements_per_sequence,21.64,table_datasets.csv
 DB_BIBLE_items_per_element,1.00,table_datasets.csv
 DB_BIBLE_total_utility,"35,550,162",table_datasets.csv
+DB_BIBLE_sequences_after_dinit,"15,000",table_datasets.csv
 DB_BMS1_sequences,"59,601",table_datasets.csv
 DB_BMS1_items,497,table_datasets.csv
 DB_BMS1_max_item_id,"60,977",table_datasets.csv
@@ -7464,6 +7512,7 @@ DB_BMS1_avg_length,2.51,table_datasets.csv
 DB_BMS1_elements_per_sequence,2.51,table_datasets.csv
 DB_BMS1_items_per_element,1.00,table_datasets.csv
 DB_BMS1_total_utility,"7,229,030",table_datasets.csv
+DB_BMS1_sequences_after_dinit,"20,000",table_datasets.csv
 DB_KOSARAK_sequences,"990,002",table_datasets.csv
 DB_KOSARAK_items,"41,270",table_datasets.csv
 DB_KOSARAK_max_item_id,"41,270",table_datasets.csv
@@ -7471,6 +7520,7 @@ DB_KOSARAK_avg_length,8.10,table_datasets.csv
 DB_KOSARAK_elements_per_sequence,8.10,table_datasets.csv
 DB_KOSARAK_items_per_element,1.00,table_datasets.csv
 DB_KOSARAK_total_utility,"385,921,994",table_datasets.csv
+DB_KOSARAK_sequences_after_dinit,"900,000",table_datasets.csv
 DB_C8T1S5I8N5K_sequences,"47,132",table_datasets.csv
 DB_C8T1S5I8N5K_items,"68,240",table_datasets.csv
 DB_C8T1S5I8N5K_max_item_id,"4,999,999",table_datasets.csv
@@ -7478,6 +7528,7 @@ DB_C8T1S5I8N5K_avg_length,18.83,table_datasets.csv
 DB_C8T1S5I8N5K_elements_per_sequence,2.36,table_datasets.csv
 DB_C8T1S5I8N5K_items_per_element,7.97,table_datasets.csv
 DB_C8T1S5I8N5K_total_utility,"47,416,411",table_datasets.csv
+DB_C8T1S5I8N5K_sequences_after_dinit,"19,999",table_datasets.csv
 DB_TAFENG_sequences,"60,665",table_datasets.csv
 DB_TAFENG_items,"23,789",table_datasets.csv
 DB_TAFENG_max_item_id,"23,812",table_datasets.csv
@@ -7485,6 +7536,7 @@ DB_TAFENG_avg_length,13.40,table_datasets.csv
 DB_TAFENG_elements_per_sequence,13.40,table_datasets.csv
 DB_TAFENG_items_per_element,1.00,table_datasets.csv
 DB_TAFENG_total_utility,"106,639,001",table_datasets.csv
+DB_TAFENG_sequences_after_dinit,"20,000",table_datasets.csv
 DB_DUNNHUMBY_sequences,"38,790",table_datasets.csv
 DB_DUNNHUMBY_items,"89,038",table_datasets.csv
 DB_DUNNHUMBY_max_item_id,"91,778",table_datasets.csv
@@ -7492,6 +7544,7 @@ DB_DUNNHUMBY_avg_length,62.67,table_datasets.csv
 DB_DUNNHUMBY_elements_per_sequence,6.28,table_datasets.csv
 DB_DUNNHUMBY_items_per_element,9.98,table_datasets.csv
 DB_DUNNHUMBY_total_utility,"7,062,219",table_datasets.csv
+DB_DUNNHUMBY_sequences_after_dinit,"20,000",table_datasets.csv
 DB_ONLINERETAIL_sequences,"12,453",table_datasets.csv
 DB_ONLINERETAIL_items,"3,732",table_datasets.csv
 DB_ONLINERETAIL_max_item_id,"4,497",table_datasets.csv
@@ -7499,6 +7552,7 @@ DB_ONLINERETAIL_avg_length,29.15,table_datasets.csv
 DB_ONLINERETAIL_elements_per_sequence,1.42,table_datasets.csv
 DB_ONLINERETAIL_items_per_element,20.59,table_datasets.csv
 DB_ONLINERETAIL_total_utility,"1,078,487",table_datasets.csv
+DB_ONLINERETAIL_sequences_after_dinit,9,table_datasets.csv
 dataset_assembly_status,finished,invariant-dataset-assembly/assembly.csv
 dataset_assembly_databases,7,invariant-dataset-assembly/assembly.csv
 dataset_assembly_spmf_files_matching,7/7,invariant-dataset-assembly/assembly.csv
@@ -7556,6 +7610,7 @@ noise_SC2_state_after_last_increment_max,0.0800,table_noise.csv
 noise_SC2_state_after_last_increment_max_pct,8.0,table_noise.csv
 noise_SC2_state_after_last_increment_algorithms,"IncUSP-Miner+, Pre-HUSPM-Joint-fixed-threshold, Pre-HUSPM-SWUmax, Pre-HUSPM-TSU, Remine-from-scratch",table_noise.csv
 noise_SC2_state_after_last_increment_databases,"SIGN, TAFENG, DUNNHUMBY",table_noise.csv
+SC2_time_table_max_relative_sd_pct,6.6,table_SC2_replicates.csv
 SC2_time_table_runs,"mean and standard deviation of five runs, except IncUSP-Miner$^{+}$ on DUNNHUMBY (one); Pre-HUSPM-TSU on DUNNHUMBY (one)",table_SC2_replicates.csv
 SC2_time_table_runs_common,5,table_SC2_replicates.csv
 SC2_time_table_runs_Pre-HUSPM-TSU_DUNNHUMBY,1,table_SC2_replicates.csv

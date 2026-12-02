@@ -1,6 +1,7 @@
 key,value,source
 LONG_SC8_SIGN_Method_seeds,3,table_long_streams.csv
 LONG_SC8_SIGN_Method_stream_s,10.81 (10.56 to 10.99),table_long_streams.csv
+LONG_SC8_SIGN_Method_stream_s_total,32.4,table_long_streams.csv
 LONG_SC8_SIGN_Method_latency_ms_median,0.606,table_long_streams.csv
 LONG_SC8_SIGN_Method_latency_ms_p95,137.758,table_long_streams.csv
 LONG_SC8_SIGN_Method_latency_ms_p99,150.890,table_long_streams.csv
@@ -92,6 +93,7 @@ LONG_SC8_SIGN_Remine-UUT-reuse_deletion_s_per_seed,6.15,table_long_streams.csv
 LONG_SC8_SIGN_Remine-UUT-reuse_modification_s_per_seed,6.10,table_long_streams.csv
 LONG_SC8_LEVIATHAN_Method_seeds,3,table_long_streams.csv
 LONG_SC8_LEVIATHAN_Method_stream_s,28.49 (27.97 to 29.06),table_long_streams.csv
+LONG_SC8_LEVIATHAN_Method_stream_s_total,85.5,table_long_streams.csv
 LONG_SC8_LEVIATHAN_Method_latency_ms_median,0.693,table_long_streams.csv
 LONG_SC8_LEVIATHAN_Method_latency_ms_p95,281.734,table_long_streams.csv
 LONG_SC8_LEVIATHAN_Method_latency_ms_p99,299.670,table_long_streams.csv
@@ -183,6 +185,7 @@ LONG_SC8_LEVIATHAN_Remine-UUT-reuse_deletion_s_per_seed,13.87,table_long_streams
 LONG_SC8_LEVIATHAN_Remine-UUT-reuse_modification_s_per_seed,14.08,table_long_streams.csv
 LONG_SC8_C8T1S5I8N5K_Method_seeds,3,table_long_streams.csv
 LONG_SC8_C8T1S5I8N5K_Method_stream_s,6.82 (6.61 to 7.05),table_long_streams.csv
+LONG_SC8_C8T1S5I8N5K_Method_stream_s_total,20.5,table_long_streams.csv
 LONG_SC8_C8T1S5I8N5K_Method_latency_ms_median,2.065,table_long_streams.csv
 LONG_SC8_C8T1S5I8N5K_Method_latency_ms_p95,95.560,table_long_streams.csv
 LONG_SC8_C8T1S5I8N5K_Method_latency_ms_p99,103.611,table_long_streams.csv
@@ -274,6 +277,7 @@ LONG_SC8_C8T1S5I8N5K_Remine-UUT-reuse_deletion_s_per_seed,4.25,table_long_stream
 LONG_SC8_C8T1S5I8N5K_Remine-UUT-reuse_modification_s_per_seed,4.27,table_long_streams.csv
 LONG_SC8_TAFENG_Method_seeds,3,table_long_streams.csv
 LONG_SC8_TAFENG_Method_stream_s,3.82 (3.75 to 3.92),table_long_streams.csv
+LONG_SC8_TAFENG_Method_stream_s_total,11.5,table_long_streams.csv
 LONG_SC8_TAFENG_Method_latency_ms_median,0.586,table_long_streams.csv
 LONG_SC8_TAFENG_Method_latency_ms_p95,93.097,table_long_streams.csv
 LONG_SC8_TAFENG_Method_latency_ms_p99,99.033,table_long_streams.csv
@@ -367,6 +371,7 @@ LONG_SC8_DUNNHUMBY_Method_seeds,3,table_long_streams.csv
 LONG_SC8_DUNNHUMBY_Method_runs,5,table_long_streams.csv
 LONG_SC8_DUNNHUMBY_Method_stream_s_runs,1211.95 to 1433.81,table_long_streams.csv
 LONG_SC8_DUNNHUMBY_Method_stream_s,442.85 (431.16 to 454.67),table_long_streams.csv
+LONG_SC8_DUNNHUMBY_Method_stream_s_total,"1,329",table_long_streams.csv
 LONG_SC8_DUNNHUMBY_Method_latency_ms_median,1019.571,table_long_streams.csv
 LONG_SC8_DUNNHUMBY_Method_latency_ms_p95,1330.194,table_long_streams.csv
 LONG_SC8_DUNNHUMBY_Method_latency_ms_p99,1341.851,table_long_streams.csv
@@ -483,6 +488,7 @@ LONG_SC8_DUNNHUMBY_Remine-UUT-reuse_deletion_s_per_seed,72.58,table_long_streams
 LONG_SC8_DUNNHUMBY_Remine-UUT-reuse_modification_s_per_seed,72.01,table_long_streams.csv
 LONG_SC8P_SIGN_Method_seeds,3,table_long_streams.csv
 LONG_SC8P_SIGN_Method_stream_s,8.05 (7.92 to 8.16),table_long_streams.csv
+LONG_SC8P_SIGN_Method_stream_s_total,24.2,table_long_streams.csv
 LONG_SC8P_SIGN_Method_latency_ms_median,0.572,table_long_streams.csv
 LONG_SC8P_SIGN_Method_latency_ms_p95,137.942,table_long_streams.csv
 LONG_SC8P_SIGN_Method_latency_ms_p99,154.687,table_long_streams.csv
@@ -574,6 +580,7 @@ LONG_SC8P_SIGN_Remine-UUT-reuse_deletion_s_per_seed,16.37,table_long_streams.csv
 LONG_SC8P_SIGN_Remine-UUT-reuse_modification_s_per_seed,3.92,table_long_streams.csv
 LONG_SC8P_LEVIATHAN_Method_seeds,3,table_long_streams.csv
 LONG_SC8P_LEVIATHAN_Method_stream_s,19.43 (19.36 to 19.56),table_long_streams.csv
+LONG_SC8P_LEVIATHAN_Method_stream_s_total,58.3,table_long_streams.csv
 LONG_SC8P_LEVIATHAN_Method_latency_ms_median,0.619,table_long_streams.csv
 LONG_SC8P_LEVIATHAN_Method_latency_ms_p95,259.236,table_long_streams.csv
 LONG_SC8P_LEVIATHAN_Method_latency_ms_p99,274.832,table_long_streams.csv
@@ -665,6 +672,7 @@ LONG_SC8P_LEVIATHAN_Remine-UUT-reuse_deletion_s_per_seed,40.94,table_long_stream
 LONG_SC8P_LEVIATHAN_Remine-UUT-reuse_modification_s_per_seed,8.86,table_long_streams.csv
 LONG_SC8P_C8T1S5I8N5K_Method_seeds,3,table_long_streams.csv
 LONG_SC8P_C8T1S5I8N5K_Method_stream_s,5.06 (4.73 to 5.44),table_long_streams.csv
+LONG_SC8P_C8T1S5I8N5K_Method_stream_s_total,15.2,table_long_streams.csv
 LONG_SC8P_C8T1S5I8N5K_Method_latency_ms_median,3.580,table_long_streams.csv
 LONG_SC8P_C8T1S5I8N5K_Method_latency_ms_p95,91.350,table_long_streams.csv
 LONG_SC8P_C8T1S5I8N5K_Method_latency_ms_p99,97.489,table_long_streams.csv
@@ -756,6 +764,7 @@ LONG_SC8P_C8T1S5I8N5K_Remine-UUT-reuse_deletion_s_per_seed,10.33,table_long_stre
 LONG_SC8P_C8T1S5I8N5K_Remine-UUT-reuse_modification_s_per_seed,2.47,table_long_streams.csv
 LONG_SC8P_TAFENG_Method_seeds,3,table_long_streams.csv
 LONG_SC8P_TAFENG_Method_stream_s,2.94 (2.81 to 3.17),table_long_streams.csv
+LONG_SC8P_TAFENG_Method_stream_s_total,8.81,table_long_streams.csv
 LONG_SC8P_TAFENG_Method_latency_ms_median,0.541,table_long_streams.csv
 LONG_SC8P_TAFENG_Method_latency_ms_p95,90.189,table_long_streams.csv
 LONG_SC8P_TAFENG_Method_latency_ms_p99,97.322,table_long_streams.csv
@@ -849,6 +858,7 @@ LONG_SC8P_DUNNHUMBY_Method_seeds,3,table_long_streams.csv
 LONG_SC8P_DUNNHUMBY_Method_runs,5,table_long_streams.csv
 LONG_SC8P_DUNNHUMBY_Method_stream_s_runs,753.06 to 866.59,table_long_streams.csv
 LONG_SC8P_DUNNHUMBY_Method_stream_s,265.60 (259.43 to 273.20),table_long_streams.csv
+LONG_SC8P_DUNNHUMBY_Method_stream_s_total,797,table_long_streams.csv
 LONG_SC8P_DUNNHUMBY_Method_latency_ms_median,818.801,table_long_streams.csv
 LONG_SC8P_DUNNHUMBY_Method_latency_ms_p95,1095.732,table_long_streams.csv
 LONG_SC8P_DUNNHUMBY_Method_latency_ms_p99,1145.082,table_long_streams.csv
@@ -965,6 +975,7 @@ LONG_SC8P_DUNNHUMBY_Remine-UUT-reuse_deletion_s_per_seed,198.46,table_long_strea
 LONG_SC8P_DUNNHUMBY_Remine-UUT-reuse_modification_s_per_seed,43.88,table_long_streams.csv
 LONG_SC9_SIGN_Method_seeds,3,table_long_streams.csv
 LONG_SC9_SIGN_Method_stream_s,7.31 (7.15 to 7.39),table_long_streams.csv
+LONG_SC9_SIGN_Method_stream_s_total,21.9,table_long_streams.csv
 LONG_SC9_SIGN_Method_latency_ms_median,0.574,table_long_streams.csv
 LONG_SC9_SIGN_Method_latency_ms_p95,103.390,table_long_streams.csv
 LONG_SC9_SIGN_Method_latency_ms_p99,119.929,table_long_streams.csv
@@ -1075,6 +1086,7 @@ LONG_SC9_SIGN_IndexRebuild_rescans_at_uut,3.0,table_long_streams.csv
 LONG_SC9_SIGN_IndexRebuild_rescans_at_lut_min,204.0,table_long_streams.csv
 LONG_SC9_LEVIATHAN_Method_seeds,3,table_long_streams.csv
 LONG_SC9_LEVIATHAN_Method_stream_s,16.56 (16.14 to 17.07),table_long_streams.csv
+LONG_SC9_LEVIATHAN_Method_stream_s_total,49.7,table_long_streams.csv
 LONG_SC9_LEVIATHAN_Method_latency_ms_median,0.590,table_long_streams.csv
 LONG_SC9_LEVIATHAN_Method_latency_ms_p95,224.868,table_long_streams.csv
 LONG_SC9_LEVIATHAN_Method_latency_ms_p99,244.172,table_long_streams.csv
@@ -1185,6 +1197,7 @@ LONG_SC9_LEVIATHAN_IndexRebuild_rescans_at_uut,3.0,table_long_streams.csv
 LONG_SC9_LEVIATHAN_IndexRebuild_rescans_at_lut_min,216.0,table_long_streams.csv
 LONG_SC9_C8T1S5I8N5K_Method_seeds,3,table_long_streams.csv
 LONG_SC9_C8T1S5I8N5K_Method_stream_s,4.51 (4.42 to 4.66),table_long_streams.csv
+LONG_SC9_C8T1S5I8N5K_Method_stream_s_total,13.5,table_long_streams.csv
 LONG_SC9_C8T1S5I8N5K_Method_latency_ms_median,3.643,table_long_streams.csv
 LONG_SC9_C8T1S5I8N5K_Method_latency_ms_p95,84.979,table_long_streams.csv
 LONG_SC9_C8T1S5I8N5K_Method_latency_ms_p99,92.470,table_long_streams.csv
@@ -1295,6 +1308,7 @@ LONG_SC9_C8T1S5I8N5K_IndexRebuild_rescans_at_uut,3.0,table_long_streams.csv
 LONG_SC9_C8T1S5I8N5K_IndexRebuild_rescans_at_lut_min,102.0,table_long_streams.csv
 LONG_SC9_TAFENG_Method_seeds,3,table_long_streams.csv
 LONG_SC9_TAFENG_Method_stream_s,2.66 (2.60 to 2.77),table_long_streams.csv
+LONG_SC9_TAFENG_Method_stream_s_total,7.98,table_long_streams.csv
 LONG_SC9_TAFENG_Method_latency_ms_median,0.539,table_long_streams.csv
 LONG_SC9_TAFENG_Method_latency_ms_p95,87.899,table_long_streams.csv
 LONG_SC9_TAFENG_Method_latency_ms_p99,92.053,table_long_streams.csv
@@ -1407,6 +1421,7 @@ LONG_SC9_DUNNHUMBY_Method_seeds,3,table_long_streams.csv
 LONG_SC9_DUNNHUMBY_Method_runs,5,table_long_streams.csv
 LONG_SC9_DUNNHUMBY_Method_stream_s_runs,591.03 to 697.63,table_long_streams.csv
 LONG_SC9_DUNNHUMBY_Method_stream_s,205.91 (204.87 to 206.62),table_long_streams.csv
+LONG_SC9_DUNNHUMBY_Method_stream_s_total,618,table_long_streams.csv
 LONG_SC9_DUNNHUMBY_Method_latency_ms_median,0.706,table_long_streams.csv
 LONG_SC9_DUNNHUMBY_Method_latency_ms_p95,946.973,table_long_streams.csv
 LONG_SC9_DUNNHUMBY_Method_latency_ms_p99,957.597,table_long_streams.csv
@@ -1542,6 +1557,7 @@ LONG_SC9_DUNNHUMBY_IndexRebuild_rescans_at_uut,6.0,table_long_streams.csv
 LONG_SC9_DUNNHUMBY_IndexRebuild_rescans_at_lut_min,660.0,table_long_streams.csv
 LONG_SC10_SIGN_Method_seeds,3,table_long_streams.csv
 LONG_SC10_SIGN_Method_stream_s,11.28 (10.85 to 11.72),table_long_streams.csv
+LONG_SC10_SIGN_Method_stream_s_total,33.9,table_long_streams.csv
 LONG_SC10_SIGN_Method_latency_ms_median,0.690,table_long_streams.csv
 LONG_SC10_SIGN_Method_latency_ms_p95,145.447,table_long_streams.csv
 LONG_SC10_SIGN_Method_latency_ms_p99,152.578,table_long_streams.csv
@@ -1648,6 +1664,7 @@ LONG_SC10_SIGN_Remine-UUT-reuse_deletion_s_per_seed,6.45,table_long_streams.csv
 LONG_SC10_SIGN_Remine-UUT-reuse_modification_s_per_seed,6.47,table_long_streams.csv
 LONG_SC10_LEVIATHAN_Method_seeds,3,table_long_streams.csv
 LONG_SC10_LEVIATHAN_Method_stream_s,29.18 (28.64 to 29.89),table_long_streams.csv
+LONG_SC10_LEVIATHAN_Method_stream_s_total,87.5,table_long_streams.csv
 LONG_SC10_LEVIATHAN_Method_latency_ms_median,0.700,table_long_streams.csv
 LONG_SC10_LEVIATHAN_Method_latency_ms_p95,288.527,table_long_streams.csv
 LONG_SC10_LEVIATHAN_Method_latency_ms_p99,299.013,table_long_streams.csv
@@ -1754,6 +1771,7 @@ LONG_SC10_LEVIATHAN_Remine-UUT-reuse_deletion_s_per_seed,13.68,table_long_stream
 LONG_SC10_LEVIATHAN_Remine-UUT-reuse_modification_s_per_seed,13.85,table_long_streams.csv
 LONG_SC10_C8T1S5I8N5K_Method_seeds,3,table_long_streams.csv
 LONG_SC10_C8T1S5I8N5K_Method_stream_s,7.18 (6.93 to 7.43),table_long_streams.csv
+LONG_SC10_C8T1S5I8N5K_Method_stream_s_total,21.6,table_long_streams.csv
 LONG_SC10_C8T1S5I8N5K_Method_latency_ms_median,2.889,table_long_streams.csv
 LONG_SC10_C8T1S5I8N5K_Method_latency_ms_p95,94.919,table_long_streams.csv
 LONG_SC10_C8T1S5I8N5K_Method_latency_ms_p99,99.946,table_long_streams.csv
@@ -1860,6 +1878,7 @@ LONG_SC10_C8T1S5I8N5K_Remine-UUT-reuse_deletion_s_per_seed,4.04,table_long_strea
 LONG_SC10_C8T1S5I8N5K_Remine-UUT-reuse_modification_s_per_seed,4.05,table_long_streams.csv
 LONG_SC10_TAFENG_Method_seeds,3,table_long_streams.csv
 LONG_SC10_TAFENG_Method_stream_s,3.94 (3.71 to 4.11),table_long_streams.csv
+LONG_SC10_TAFENG_Method_stream_s_total,11.8,table_long_streams.csv
 LONG_SC10_TAFENG_Method_latency_ms_median,0.620,table_long_streams.csv
 LONG_SC10_TAFENG_Method_latency_ms_p95,92.641,table_long_streams.csv
 LONG_SC10_TAFENG_Method_latency_ms_p99,98.400,table_long_streams.csv
@@ -1968,6 +1987,7 @@ LONG_SC10_DUNNHUMBY_Method_seeds,3,table_long_streams.csv
 LONG_SC10_DUNNHUMBY_Method_runs,5,table_long_streams.csv
 LONG_SC10_DUNNHUMBY_Method_stream_s_runs,1228.99 to 1375.02,table_long_streams.csv
 LONG_SC10_DUNNHUMBY_Method_stream_s,445.49 (443.85 to 447.12),table_long_streams.csv
+LONG_SC10_DUNNHUMBY_Method_stream_s_total,"1,336",table_long_streams.csv
 LONG_SC10_DUNNHUMBY_Method_latency_ms_median,999.876,table_long_streams.csv
 LONG_SC10_DUNNHUMBY_Method_latency_ms_p95,1320.367,table_long_streams.csv
 LONG_SC10_DUNNHUMBY_Method_latency_ms_p99,1367.941,table_long_streams.csv
@@ -2084,6 +2104,7 @@ LONG_SC10_DUNNHUMBY_Remine-UUT-reuse_deletion_s_per_seed,68.43,table_long_stream
 LONG_SC10_DUNNHUMBY_Remine-UUT-reuse_modification_s_per_seed,67.91,table_long_streams.csv
 LONG_SC10H_LEVIATHAN_Method_seeds,3,table_long_streams.csv
 LONG_SC10H_LEVIATHAN_Method_stream_s,34.51 (34.40 to 34.65),table_long_streams.csv
+LONG_SC10H_LEVIATHAN_Method_stream_s_total,104,table_long_streams.csv
 LONG_SC10H_LEVIATHAN_Method_latency_ms_median,0.655,table_long_streams.csv
 LONG_SC10H_LEVIATHAN_Method_latency_ms_p95,356.278,table_long_streams.csv
 LONG_SC10H_LEVIATHAN_Method_latency_ms_p99,383.076,table_long_streams.csv
@@ -2175,6 +2196,7 @@ LONG_SC10H_LEVIATHAN_Remine-UUT-reuse_deletion_s_per_seed,16.21,table_long_strea
 LONG_SC10H_LEVIATHAN_Remine-UUT-reuse_modification_s_per_seed,16.51,table_long_streams.csv
 LONG_SC10H_C8T1S5I8N5K_Method_seeds,3,table_long_streams.csv
 LONG_SC10H_C8T1S5I8N5K_Method_stream_s,8.15 (7.74 to 8.48),table_long_streams.csv
+LONG_SC10H_C8T1S5I8N5K_Method_stream_s_total,24.5,table_long_streams.csv
 LONG_SC10H_C8T1S5I8N5K_Method_latency_ms_median,2.343,table_long_streams.csv
 LONG_SC10H_C8T1S5I8N5K_Method_latency_ms_p95,101.684,table_long_streams.csv
 LONG_SC10H_C8T1S5I8N5K_Method_latency_ms_p99,109.415,table_long_streams.csv
@@ -2266,6 +2288,7 @@ LONG_SC10H_C8T1S5I8N5K_Remine-UUT-reuse_deletion_s_per_seed,3.73,table_long_stre
 LONG_SC10H_C8T1S5I8N5K_Remine-UUT-reuse_modification_s_per_seed,3.77,table_long_streams.csv
 LONG_SC10H_TAFENG_Method_seeds,3,table_long_streams.csv
 LONG_SC10H_TAFENG_Method_stream_s,5.11 (4.97 to 5.36),table_long_streams.csv
+LONG_SC10H_TAFENG_Method_stream_s_total,15.3,table_long_streams.csv
 LONG_SC10H_TAFENG_Method_latency_ms_median,0.591,table_long_streams.csv
 LONG_SC10H_TAFENG_Method_latency_ms_p95,100.641,table_long_streams.csv
 LONG_SC10H_TAFENG_Method_latency_ms_p99,112.416,table_long_streams.csv
@@ -2359,6 +2382,7 @@ LONG_SC10H_DUNNHUMBY_Method_seeds,3,table_long_streams.csv
 LONG_SC10H_DUNNHUMBY_Method_runs,5,table_long_streams.csv
 LONG_SC10H_DUNNHUMBY_Method_stream_s_runs,1293.45 to 1480.30,table_long_streams.csv
 LONG_SC10H_DUNNHUMBY_Method_stream_s,451.78 (446.70 to 461.53),table_long_streams.csv
+LONG_SC10H_DUNNHUMBY_Method_stream_s_total,"1,355",table_long_streams.csv
 LONG_SC10H_DUNNHUMBY_Method_latency_ms_median,1047.237,table_long_streams.csv
 LONG_SC10H_DUNNHUMBY_Method_latency_ms_p95,1493.155,table_long_streams.csv
 LONG_SC10H_DUNNHUMBY_Method_latency_ms_p99,1550.615,table_long_streams.csv
