@@ -7,19 +7,18 @@
 Run after make_figures.main_all(), scenario_tables.export_all() and analysis/long_streams.py, whose
 outputs it reads from --dir:
     paper_numbers.csv, paper_numbers_long.csv   the keys (one value each, as printed)
-    table_SC7_static.csv                        explored nodes of one mine (explored_bound), with and without IPS
     table_long_streams.csv                      per-operation latency of the long streams
     table_total_counter.csv                     the joint rule and the rule of PIHUP-MOD, one session
 
 Writes into --dir:
     table_SC2_parts.tex   SC2, one row per database: the arms that change one part of the method at the
-                          fixed lower threshold (rescan test, tracking, miner, discard floor), the threshold
-                          selection, and the miner without IPS on one mine of the whole database
+                          fixed lower threshold (rescan test, tracking, miner, discard floor) and the threshold
+                          selection
     table_mixed_long.tex  the time of the method over that of each arm: the mixed scenarios (summed over
                           the seeds) and the long streams
 
 Every cell that the text once printed as a key is read from that key, so the table and the key cannot
-differ. The cells without a key of their own (explored nodes without IPS, the 99th percentile ratio, the
+differ. The cells without a key of their own (the 99th percentile ratio, the
 PIHUP-MOD column) are computed here and checked against the keys that summarise them (range, count).
 A key that is missing stops the run: a cell is never left out silently.
 """
@@ -29,11 +28,14 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import experiment_labels  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SC2_DBS = ["SIGN", "LEVIATHAN", "FIFA", "BIBLE", "KOSARAK", "C8T1S5I8N5K", "TAFENG", "DUNNHUMBY"]
 MIXED_DBS = ["SIGN", "LEVIATHAN", "C8T1S5I8N5K", "TAFENG", "DUNNHUMBY"]
-MIXED_SCS = [("SC6", "SC6"), ("SC6D", "SC6-D"), ("SC6B", "SC6-B")]
+MIXED_SCS = [("SC6", "SC6"), ("SC6D", "SC6D"), ("SC6B", "SC6B")]
 LONG_SCS = ["SC8", "SC8P", "SC9", "SC10", "SC10H"]
 DASH = "--"
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
@@ -65,14 +67,8 @@ def rows_of(path):
 
 def sc2_parts(keys, d):
     k = lambda name: keys[name] if name in keys else sys.exit(f"table_SC2_parts: key {name} missing")
-    static = {(r["dataset"], r["variant"]): r for r in rows_of(os.path.join(d, "table_SC7_static.csv"))}
-    nodes = {}
     lines, problems = [], []
     for db in SC2_DBS:
-        full, noips = static.get((db, "Full")), static.get((db, "-IPS"))
-        if full is None or noips is None:
-            sys.exit(f"table_SC2_parts: SC7 has no Full or -IPS row for {db}; the No IPS columns need all eight")
-        nodes[db] = float(noips["explored_bound"]) / float(full["explored_bound"])   # the one node convention of the paper
         direct = f"SC2_floor_min_floor_over_max_floor_{db}_tracked_direct"
         cells = [first(k(f"SC2_isolation_rule_Joint-miner+TSU_over_fixed_floor_{db}")),
                  first(k(f"SC2_isolation_rule_Joint-miner+SWUmax_over_fixed_floor_{db}")),
@@ -82,28 +78,20 @@ def sc2_parts(keys, d):
                  # no increment of the stream takes the direct branch: the floor never acts
                  first(keys[direct]) if direct in keys else DASH,
                  first(keys[f"SC2_floor_plain_floor_over_max_floor_{db}_tracked_direct"]) if direct in keys else DASH,
-                 first(k(f"SC2_FloorSelect_{db}_over_fixed_floor")),
-                 f"{nodes[db]:.2f}",
-                 first(k(f"SC7_IPS_over_full_{db}"))]
+                 first(k(f"SC2_FloorSelect_{db}_over_fixed_floor"))]
         lines.append(f"{db} & " + " & ".join(cells) + " \\\\")
-    # the explored-node ratios have only their range as keys
-    lo, hi = min(nodes, key=nodes.get), max(nodes, key=nodes.get)
-    for name, db in (("SC7_no_IPS_explored_over_full_min", lo), ("SC7_no_IPS_explored_over_full_max", hi)):
-        if k(name) != f"{nodes[db]:.2f} ({db})":
-            problems.append(f"{name} is '{k(name)}', the table gives {nodes[db]:.2f} ({db})")
     tex = ["\\begin{table}[pos=htbp]\\centering",
-           "\\caption{Single-change arms on SC2 and the miner without IPS}\\label{tab:sc2_parts}",
+           "\\caption{Single-change arms on the insertion streams}\\label{tab:sc2_parts}",
            "\\footnotesize",
            "\\setlength{\\tabcolsep}{2pt}",
-           "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrrr@{}}\\toprule",
+           "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrr@{}}\\toprule",
            " & \\multicolumn{2}{c}{Rule} & \\multicolumn{2}{c}{Tracking} & Miner & \\multicolumn{2}{c}{Floor} & "
-           "Selection & \\multicolumn{2}{c@{}}{No IPS} \\\\",
-           "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-6}\\cmidrule(lr){7-8}\\cmidrule(lr){9-9}\\cmidrule(l){10-11}",
-           "Database & TSU & SWUmax & Tracked & Time & Time & min & $L_{\\mathrm{ref}}$ & Time & Nodes & Time \\\\\\midrule"]
+           "Selection \\\\",
+           "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-6}\\cmidrule(lr){7-8}\\cmidrule(l){9-9}",
+           "Database & TSU & SWUmax & Tracked & Time & Time & min & $L_{\\mathrm{ref}}$ & Time \\\\\\midrule"]
     tex += lines + ["\\bottomrule\\end{tabular*}",
                     "\\par\\smallskip Ratios over the fixed lower threshold, except Miner (over the same test and "
-                    "tracking on the proposed miner) and No IPS (over the miner with IPS, one mine of the whole "
-                    "database). Floor: tracked patterns on increments taken directly.",
+                    "tracking on the proposed miner). Floor: tracked patterns on increments taken directly.",
                     "\\end{table}", ""]
     return "\n".join(tex), problems
 
@@ -114,12 +102,12 @@ def mixed_long(keys, d):
     tc = {(r["scenario"], r["dataset"]): r for r in rows_of(os.path.join(d, "table_total_counter.csv"))}
     pihup = {}
     head = ["\\begin{table}[pos=htbp]\\centering",
-            "\\caption{Time ratios in the mixed scenarios and on the long streams}\\label{tab:mixed}",
+            "\\caption{Time ratios on the mixed streams}\\label{tab:mixed}",
             "\\footnotesize",
             "\\setlength{\\tabcolsep}{3pt}",
             "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrr@{}}\\toprule",
-            "Stream & Database & Remine & Remine-UUT & Remine-UUT-R & Fixed & $w=5$ & PIHUP-MOD & p99 \\\\\\midrule",
-            "\\multicolumn{9}{@{}l}{\\textit{Mixed scenarios, summed over five seeds}} \\\\"]
+            "Setting & Database & Remine & Remine-UUT & Remine-UUT-R & Fixed & $w=5$ & PIHUP-MOD & p99 \\\\\\midrule",
+            "\\multicolumn{9}{@{}l}{\\textit{Short streams (20 operations, 5 seeds)}} \\\\"]
     body = []
     for sc, label in MIXED_SCS:
         for db in MIXED_DBS:
@@ -133,9 +121,9 @@ def mixed_long(keys, d):
             cells = [first(k(arm("Remine"))), first(k(arm("Remine-UUT"))), first(k(arm("Remine-UUT-reuse"))),
                      first(k(arm("FixedFloor"))), first(keys[w5]) if w5 in keys else DASH,
                      f"{pihup[(sc, db)]:.3f}", DASH]
-            body.append(f"{label} & {db} & " + " & ".join(cells) + " \\\\")
+            body.append(f"{experiment_labels.short(sc)} & {db} & " + " & ".join(cells) + " \\\\")
     body.append("\\midrule")
-    body.append("\\multicolumn{9}{@{}l}{\\textit{Long streams, summed over three seeds}} \\\\")
+    body.append("\\multicolumn{9}{@{}l}{\\textit{Long streams (500 operations, 3 seeds)}} \\\\")
     lat = {}
     for r in rows_of(os.path.join(d, "table_long_streams.csv")):
         if r["arm"] in ("Pre-HUSPM-Joint", "Remine-own-UUT-reuse") and r["latency_ms_p99"]:
@@ -154,7 +142,7 @@ def mixed_long(keys, d):
                      first(k(base + "Remine-UUT-reuse_method_over_arm_pooled")),
                      first(k(base + "FixedFloor_method_over_arm_pooled")), first(k(base + "Window5_method_over_arm_pooled")),
                      DASH, f"{p99[(sc, db)]:.3f}"]
-            body.append(f"{sc} & {db} & " + " & ".join(cells) + " \\\\")
+            body.append(f"{experiment_labels.short(sc)} & {db} & " + " & ".join(cells) + " \\\\")
     if len(p99) != 24:
         problems.append(f"{len(p99)} long streams, not 24")
     # the cells without a key of their own, against the keys that summarise them
@@ -167,8 +155,8 @@ def mixed_long(keys, d):
         problems.append(f"mixed_PIHUPMOD_time_over_joint_range is '{k('mixed_PIHUPMOD_time_over_joint_range')}', "
                         f"the table gives at most {hi:.3f}")
     tex = head + body + ["\\bottomrule\\end{tabular*}",
-                         "\\par\\smallskip Time of the proposed method over that of the arm; a value above 1.098 is "
-                         "slower, below 0.911 faster. PIHUP-MOD: the joint rule over the rule of PIHUP-MOD, both at "
+                         "\\par\\smallskip Time of the proposed method over that of the arm, summed over the seeds; a "
+                         "value above 1.098 is slower, below 0.911 faster. PIHUP-MOD: the joint rule over the rule of PIHUP-MOD, both at "
                          "the fixed lower threshold. p99: 99th percentile operation time over that of Remine-UUT-R.",
                          "\\end{table}", ""]
     return "\n".join(tex), problems

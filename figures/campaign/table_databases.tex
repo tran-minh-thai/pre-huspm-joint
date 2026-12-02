@@ -1,7 +1,7 @@
 \begin{table}[pos=htbp]\centering
 \setlength{\tabcolsep}{1.5pt}
 \footnotesize
-\caption{Databases and the thresholds of SC1 and SC3}\label{tab:datasets}
+\caption{Databases and the thresholds of the single mines}\label{tab:datasets}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrrrr@{}}\toprule
  & & & & & & & & \multicolumn{4}{c@{}}{$\UUT$ (\%)} \\\cmidrule(l){9-12}
 Database & $|D|$ & $|I|$ & \begin{tabular}[b]{@{}r@{}}Elem./\\seq.\end{tabular} & \begin{tabular}[b]{@{}r@{}}Items/\\seq.\end{tabular} & \begin{tabular}[b]{@{}r@{}}Items/\\elem.\end{tabular} & $\TU(D)$ & $|D_{\mathrm{init}}|$ & & default & & \\\midrule
@@ -16,5 +16,5 @@ TAFENG$^{\ast}$ & 60,665 & 23,789 & 13.40 & 13.40 & 1.00 & 106,639,001 & 40,665 
 DUNNHUMBY$^{\ast}$ & 38,790 & 89,038 & 6.28 & 62.67 & 9.98 & 7,062,219 & 18,790 & 0.1158 & 0.1464 & 0.2083 & 0.2343 \\
 ONLINERETAIL$^{\dagger}$ & 12,453 & 3,732 & 1.42 & 29.15 & 20.59 & 1,078,487 & 12,444 & 0.4880 & 0.5490 & 0.6180 & 1.250 \\\bottomrule
 \end{tabular*}
-\par\smallskip $^{\ast}$\,measured utilities; others generated (seed 42).\\ $^{\dagger}$\,measured prices, quantities 1; SC11 only, $|D|$ after its last day.\\ $\UUT$: thresholds of SC1 and SC3; the other scenarios use the default.
+\par\smallskip $^{\ast}$\,measured utilities; others generated (seed 42).\\ $^{\dagger}$\,measured prices, quantities 1; retail log only, $|D|$ after its last day.\\ $\UUT$: thresholds of the single mines; the streams use the default.
 \end{table}

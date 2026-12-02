@@ -1980,7 +1980,7 @@ def sc2_tex(totals, region, reps=None):
     if lower:
         body += ["\\par\\medskip"] + part("Remining after every operation", lower, label)
     runtime_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
-                             f"\\caption{{{caption('Runtime (s) of SC2 over 100 increments', every, 'SC2_time_table_runs', bare=True)}}}\\label{{tab:sc2_time}}",
+                             f"\\caption{{{caption('Runtime (s) of the insertion streams over 100 increments', every, 'SC2_time_table_runs', bare=True)}}}\\label{{tab:sc2_time}}",
                              "\\setlength{\\tabcolsep}{2pt}", "\\footnotesize"]
                             + body + ["\\end{table}", ""])
     def rescans(d):
@@ -1997,7 +1997,7 @@ def sc2_tex(totals, region, reps=None):
             f"{100 * op.loc[d, 'ratio_median']:.0f} & {int(op.loc[d, 'within_budget'])} & {rescans(d)} \\\\"
             for d in order]
     rule_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
-                          "\\caption{Rescan rule in SC2}\\label{tab:sc2_rule}",
+                          "\\caption{Rescan rule on the insertion streams}\\label{tab:sc2_rule}",
                           # ten columns: at 4pt the table is 7pt wider than the text (measured)
                           "\\setlength{\\tabcolsep}{3pt}",
                           "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrr}\\toprule",
@@ -3864,7 +3864,7 @@ def datasets_table(put, out):
                      f"the second of the four thresholds {sweep}")
     two = lambda a, b: f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
     lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{1.5pt}", "\\footnotesize",
-             "\\caption{Databases and the thresholds of SC1 and SC3}\\label{tab:datasets}",
+             "\\caption{Databases and the thresholds of the single mines}\\label{tab:datasets}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrrrr@{}}\\toprule",
              " & & & & & & & & \\multicolumn{4}{c@{}}{$\\UUT$ (\\%)} \\\\\\cmidrule(l){9-12}",
              f"Database & $|D|$ & $|I|$ & {two('Elem./', 'seq.')} & {two('Items/', 'seq.')} & "
@@ -3886,11 +3886,11 @@ def datasets_table(put, out):
     lines[-1] = lines[-1] + "\\bottomrule"
     lines += ["\\end{tabular*}",
               "\\par\\smallskip $^{\\ast}$\\,measured utilities; others generated (seed 42)."
-              + ("\\\\ $^{\\dagger}$\\,measured prices, quantities 1; SC11 only, $|D|$ after its last day."
+              + ("\\\\ $^{\\dagger}$\\,measured prices, quantities 1; retail log only, $|D|$ after its last day."
                  if (t["utilities"] == "replayed").any() else "")
               # SC1 and SC3 sweep the four thresholds; every other scenario mines at the default
               # (AutomatedExperimentRunner: ds.suSweep in SC1 and SC3 only, ds.defaultSu elsewhere)
-              + "\\\\ $\\UUT$: thresholds of SC1 and SC3; the other scenarios use the default.",
+              + "\\\\ $\\UUT$: thresholds of the single mines; the streams use the default.",
               "\\end{table}", ""]
     open(os.path.join(out, "table_databases.tex"), "w", encoding="utf-8").write("\n".join(lines))
     for old in ("table_datasets.tex", "table_thresholds.tex"):   # merged into table_databases.tex
