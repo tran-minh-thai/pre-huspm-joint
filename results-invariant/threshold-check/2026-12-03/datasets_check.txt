@@ -1,0 +1,14 @@
+BIBLE_eui.txt: OK
+BIBLE_seq.txt: OK
+BMS1_eui.txt: OK
+BMS1_seq.txt: OK
+C8T1S5I8N5K_eui.txt: OK
+C8T1S5I8N5K_seq.txt: OK
+FIFA_eui.txt: OK
+FIFA_seq.txt: OK
+KOSARAK_eui.txt: OK
+KOSARAK_seq.txt: OK
+LEVIATHAN_eui.txt: OK
+LEVIATHAN_seq.txt: OK
+SIGN_eui.txt: OK
+SIGN_seq.txt: OK

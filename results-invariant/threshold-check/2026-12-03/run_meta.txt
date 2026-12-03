@@ -1,0 +1,7 @@
+command: java -Xmx24g -Xss64m -cp build experiments.ThresholdCheck <DATABASE>, one JVM per database
+commit: 8087224ca6ab97392bef78fe14c7fa008affc46f tree: clean (the one untracked path is this record)
+java: OpenJDK Runtime Environment Temurin-25.0.4.1+1 (build 25.0.4.1+1-LTS)
+host: development machine (MacBook), Apple M5, 32 GB
+data: datasets/ checked against datasets.sha256
+started: 2026-12-03 07:01:27
+finished: 2026-12-03 07:10:23
