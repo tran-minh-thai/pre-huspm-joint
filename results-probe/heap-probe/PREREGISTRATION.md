@@ -98,3 +98,18 @@ Changing the JVM flags changes the measurement environment of the paper, so ever
 that is compared with another would have to be re-measured under configuration B, every arm. The
 machine time of that re-measurement is estimated after the probe; nothing is re-measured before the
 author decides.
+
+## Addendum, 2026-12-03 (before the run)
+
+The author confirmed the two points above. Added before any session of the probe ran; the text
+above is unchanged.
+
+1. **Spread of the stream cell**: within each session, the slowest of the five streams of a
+   configuration over the fastest, at most 1.098, as proposed in point 1.
+2. **Configuration A without the phenomenon**: if configuration A shows neither the spread nor the
+   session shift (no cell of A exceeds a limit), the probe is reported as **inconclusive**, not as a
+   confirmed hypothesis. A cell of B that exceeds a limit still makes the hypothesis fail, as the
+   criteria above state.
+
+`analysis/heap_probe.py` prints the verdict under both readings: the registered rule (HOLDS or
+FAILS) and the rule with this addendum (HOLDS, FAILS or INCONCLUSIVE).

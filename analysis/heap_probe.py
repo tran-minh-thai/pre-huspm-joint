@@ -9,8 +9,9 @@ and prints, per cell (static, stream) and heap configuration (A, B):
            configuration; stream: over the JVMs' stream times)
   gc       collections and their time per mine (static) or per stream
 The hypothesis holds when, in configuration B, both cells meet both limits; it fails when a cell of
-B exceeds one. Separately it says whether configuration A showed the spread at all: if not, the
-phenomenon did not occur during the probe and a pass of B says nothing about the heap.
+B exceeds one. It also says whether configuration A showed the spread at all: if not, the
+phenomenon did not occur during the probe, and a pass of B is reported as INCONCLUSIVE rather than
+as a confirmed hypothesis (addendum of 2026-12-03 to the registration).
 
 Stops, without a verdict, when a session is missing, a JVM did not finish, or two runs of a cell do
 not return the same counters (then they did not run the same mine).
@@ -171,13 +172,23 @@ def analyse(root, mines=5, out=print):
                             if cell == "stream" else ""))
     holds = all(res[(c, "B")]["ok_spread"] and res[(c, "B")]["ok_session"] for c in CELLS)
     reproduced = not all(res[(c, "A")]["ok_spread"] and res[(c, "A")]["ok_session"] for c in CELLS)
+    verdict = verdict_of(holds, reproduced)
     for l in lines:
         out(l)
     out(f"verdict (registered rule, configuration B): hypothesis {'HOLDS' if holds else 'FAILS'}")
+    out(f"verdict with the addendum of 2026-12-03: {verdict}")
     out(f"configuration A showed the spread or the session shift: {'yes' if reproduced else 'NO - the phenomenon did not occur, so a pass of B says nothing about the heap'}")
     if any(r["borderline"] for r in res.values()):
         out("note: at least one value lies between the registered limits and the unrounded band; see the lines marked borderline")
     return holds, reproduced, res
+
+
+def verdict_of(holds, reproduced):
+    """FAILS when a cell of B exceeds a limit (registered rule); when B passes, HOLDS only if
+    configuration A showed the spread or the session shift, INCONCLUSIVE otherwise (addendum)."""
+    if not holds:
+        return "FAILS"
+    return "HOLDS" if reproduced else "INCONCLUSIVE"
 
 
 # ---------------------------------------------------------------------- self-test
@@ -218,7 +229,7 @@ def _case(name, expect, **kw):
         _write_tree(root, **kw)
         try:
             holds, reproduced, _ = analyse(root, out=lambda *_: None)
-            got = ("holds" if holds else "fails", "reproduced" if reproduced else "not reproduced")
+            got = (verdict_of(holds, reproduced).lower(), "reproduced" if reproduced else "not reproduced")
         except Stop as e:
             got = ("stop", str(e).split(":")[0])
         ok = got[0] == expect[0] and (len(expect) < 2 or got[1] == expect[1])
@@ -241,7 +252,7 @@ def self_test():
          dict(static_ms=stat, stream_s={**strm, ("2", "B"): [x * 1.12 for x in strm[("1", "B")]]})),
         ("B stream spread within a session", ("fails",),
          dict(static_ms=stat, stream_s={**strm, ("1", "B"): [460, 462, 458, 520, 459]})),
-        ("A shows nothing", ("holds", "not reproduced"),
+        ("A shows nothing", ("inconclusive", "not reproduced"),
          dict(static_ms={(s, c): flat for s in "12" for c in CONFIGS}, stream_s=strm)),
         ("session 2 missing", ("stop", "session 2 is missing under " ), dict(static_ms=stat, stream_s=strm, drop="2")),
         ("static counters differ", ("stop",), dict(static_ms=stat, stream_s=strm, counters_shift=("static", "2", "B", 3))),
@@ -276,7 +287,8 @@ def main(argv=None):
     with open(os.path.join(a.root, "verdict.txt"), "w", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     with open(os.path.join(a.root, "verdict.json"), "w", newline="\n") as f:
-        json.dump({f"{c}/{g}": v for (c, g), v in res.items()} | {"holds": holds, "a_reproduced": reproduced}, f, indent=1)
+        json.dump({f"{c}/{g}": v for (c, g), v in res.items()} | {"holds": holds, "a_reproduced": reproduced,
+                                                                         "verdict": verdict_of(holds, reproduced)}, f, indent=1)
         f.write("\n")
 
 
