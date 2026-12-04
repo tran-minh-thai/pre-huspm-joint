@@ -123,7 +123,7 @@ def read_tree(tree):
 
 
 def runs_of(df):
-    """(scenario, unit, arm) -> {run: (time_s, nodes, rescans)} over the operations after the first mine,
+    """(scenario, unit, arm) -> {run: (time_s, nodes, rescans, operations)} over the operations after the first mine,
     after the checks of counters between runs and of patterns between the arms."""
     key_op = ["scenario", "unit", "seed", "op_type", "iteration"]
     counters = ["explored_nodes", "total_patterns_found", "rescan_count"]
@@ -156,7 +156,7 @@ def runs_of(df):
         if (step < 0).any() or (step > 1).any():
             raise Stop(f"{sc} {u} {a} {r}: the rescan counter moves by {sorted(set(step.tolist()))}")
         res.setdefault((sc, u, a), {})[r] = (float(g["runtime_ms"].astype(float).sum()) / 1000,
-                                            int(own[step == 1].sum()), int(step.sum()))
+                                            int(own[step == 1].sum()), int(step.sum()), len(g))
     return res, len(pat)
 
 
@@ -183,7 +183,9 @@ def units(df, resamples, seed, band):
             streams = {}
             for k in keys:
                 s = k.split("/")[1]
-                streams.setdefault(s, (m[k][1], a[k][1], m[k][2], a[k][2]))
+                streams.setdefault(s, (m[k][1], a[k][1], m[k][2], a[k][2], m[k][3]))
+                if m[k][3] != a[k][3]:
+                    raise Stop(f"{sc} {u} {k}: the arms ran {m[k][3]} and {a[k][3]} operations")
             rows.append(dict(scenario=sc, setting=SETTING[sc], unit=u, runs=len(keys),
                              time_method_s=sum(tm) / len(tm), time_arm_s=sum(ta) / len(ta), ratio=ratio,
                              ci_low=float(lo), ci_high=float(hi), cls=classify(ratio, band),
@@ -192,6 +194,7 @@ def units(df, resamples, seed, band):
                              nodes_arm=sum(v[1] for v in streams.values()),
                              rescans_method=sum(v[2] for v in streams.values()),
                              rescans_arm=sum(v[3] for v in streams.values()),
+                             operations=sum(v[4] for v in streams.values()),
                              stream_nodes=";".join(f"{s}:{v[0]}:{v[1]}:{v[2]}:{v[3]}" for s, v in sorted(streams.items()))))
     return pd.DataFrame(rows), samples, ops_compared
 
@@ -262,6 +265,11 @@ def keys(t, samples, nodes, ops_compared, band, resamples, seed, put):
         put(f"all_threshold_rescans_{name}", int(g["rescans_arm"].sum()), src)
         put(f"all_threshold_method_rescans_{name}", int(g["rescans_method"].sum()), src)
         put(f"all_threshold_streams_{name}", int(g["streams"].sum()), src)
+        ops = int(g["operations"].sum())
+        put(f"all_threshold_rescans_per_operation_{name}",
+            f"{int(g['rescans_arm'].sum())} of {ops} operations ({100 * g['rescans_arm'].sum() / ops:.1f}%)", src)
+        put(f"all_threshold_method_rescans_per_operation_{name}",
+            f"{int(g['rescans_method'].sum())} of {ops} operations ({100 * g['rescans_method'].sum() / ops:.1f}%)", src)
     same = t[(t["nodes_method"] == t["nodes_arm"]) & (t["rescans_method"] == t["rescans_arm"])]
     put("all_threshold_same_search_units", f"{len(same)} of {len(t)}", src)
     put("all_threshold_same_search_units_classes",
@@ -382,6 +390,7 @@ def self_test():
                                            "all_threshold_method_nodes_measured_over_replay_SC6": "1.000",
                                            "all_threshold_same_search_units": "0 of 2",
                                            "all_threshold_SC6_SIGN_rescans": "10",
+                                           "all_threshold_rescans_per_operation_all": "12 of 12 operations (100.0%)",
                                            "all_threshold_nodes_ratio_all_total": "1.500"}),
         ("same search", dict(times={**base, ("SC2", "SIGN", ARM): [1000] * 5}, same=True),
          {"all_threshold_same_search_units": "2 of 2",
