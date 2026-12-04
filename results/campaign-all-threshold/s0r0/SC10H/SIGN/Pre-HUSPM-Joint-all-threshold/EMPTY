@@ -1,0 +1,2 @@
+host=PC-THAI finished=2026-12-03 07:57:52 seconds=0 rc=0 rows=0 capped=False commit=856b384b6 src=clean os="Microsoft Windows NT 10.0.26300.0"
+No rows: SC10H has no arm 'Pre-HUSPM-Joint-all-threshold' on SIGN. Not a measurement. Delete this file once the arm lists in campaign.ps1 are right.
