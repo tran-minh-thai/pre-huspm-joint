@@ -1,0 +1,16 @@
+{
+  "command": "java -Xmx20g -Xss64m -cp build-at -Dverify.husps=true -Drepeats=1 -Ddataset.only=SIGN,LEVIATHAN,C8T1S5I8N5K,TAFENG -Dalgo.only=Pre-HUSPM-Joint-fixed-threshold,Pre-HUSPM-Joint-all-threshold -Dresults.dir=results/verify-joint/husps-long-sc10-all-threshold/ AutomatedExperimentRunner SC10",
+  "path_substitutions": 0,
+  "build_dir": "build-at",
+  "git_commit": "69bbb782dee37b04e578efa30a8334448888ac4a",
+  "tree": "src clean, other files modified",
+  "source_sha256": "52aab6620b88f53e655ee9548ff1a48be9bafa06e3a455c19e59ac2fd2d2eb0e",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Windows 10 (Windows-10-10.0.26300-SP0)",
+  "machine": "PC-THAI",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-04T22:37:20",
+  "end": "2026-12-05T00:47:56",
+  "exit_code": 0
+}
