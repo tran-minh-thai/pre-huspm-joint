@@ -18,9 +18,15 @@ proposed method, from results/campaign-all-threshold, by the analysis registered
            offline-optimum-nodes-long): the method against the replay of the method, the arm against the
            replay of mining every rescan at the threshold. The rescans must agree exactly (the replay
            makes the same decisions). The node counts are compared and reported, not required: the
-           replay prices a rescan with remining's count at that operation, while an arm's column is its
-           own count after its rescan (summed over the rows whose rescan counter rose; a direct row keeps
-           the count of the buffer and is not a rescan). The two coincide on streams of insertions only.
+           replay prices a rescan with remining's count at that operation, an arm's count is its own,
+           summed over the rows whose rescan counter rose.
+           The node column is not reset by a deletion (deletionPhase of PreHUSPMAdaptiveAlgorithm resets
+           no counter; insertionPhase, the initial mine and remining do, and a modification ends in
+           insertionPhase), so a deletion row (op_type ending in _DEL or _DEL_BIG) carries the count of
+           the rows before it, and a rescan on a deletion adds its own nodes to it. The own count of a
+           deletion row is its value minus the value of the row before it in the run (the initial mine
+           for the first operation); of any other row, its value. The rescan floor rule reads the nodes
+           of a mine as a difference inside the mine and is not affected; neither is the time.
 
 Stops without keys when a run is missing or unfinished, when two runs of an arm disagree on a counter,
 or when the two arms report a different number of patterns after an operation.
@@ -132,16 +138,25 @@ def runs_of(df):
     diff = pat[pat[METHOD] != pat[ARM]]
     if len(diff):
         raise Stop(f"{len(diff)} operations with a different number of patterns, first {diff.index[0]}")
-    inc = df[df["inc"]]
     res = {}
-    for (sc, u, a, r), g in inc.groupby(["scenario", "unit", "arm", "run"]):
-        g = g.sort_values("iteration")
+    for (sc, u, a, r), whole in df.groupby(["scenario", "unit", "arm", "run"]):
+        whole = whole.sort_values("iteration")
+        inc_mask = whole["inc"].to_numpy()
+        if (~inc_mask).sum() != 1 or inc_mask[0]:
+            raise Stop(f"{sc} {u} {a} {r}: expected one initial mine before the operations")
+        ex = whole["explored_nodes"].astype(np.int64).to_numpy()
+        is_del = whole["op_type"].astype(str).str.contains(r"_DEL(?:_BIG)?$").to_numpy()
+        own = np.where(is_del, ex - np.concatenate([[0], ex[:-1]]), ex)
+        if (own < 0).any():
+            raise Stop(f"{sc} {u} {a} {r}: a deletion row holds fewer nodes than the row before it")
+        g = whole[inc_mask]
+        own = own[inc_mask]
         rc = g["rescan_count"].astype(int).to_numpy()
         step = np.diff(np.concatenate([[0], rc]))          # the counter restarts with each stream
         if (step < 0).any() or (step > 1).any():
             raise Stop(f"{sc} {u} {a} {r}: the rescan counter moves by {sorted(set(step.tolist()))}")
         res.setdefault((sc, u, a), {})[r] = (float(g["runtime_ms"].astype(float).sum()) / 1000,
-                                            int(g["explored_nodes"].to_numpy()[step == 1].sum()), int(step.sum()))
+                                            int(own[step == 1].sum()), int(step.sum()))
     return res, len(pat)
 
 
@@ -247,6 +262,24 @@ def keys(t, samples, nodes, ops_compared, band, resamples, seed, put):
         put(f"all_threshold_rescans_{name}", int(g["rescans_arm"].sum()), src)
         put(f"all_threshold_method_rescans_{name}", int(g["rescans_method"].sum()), src)
         put(f"all_threshold_streams_{name}", int(g["streams"].sum()), src)
+    same = t[(t["nodes_method"] == t["nodes_arm"]) & (t["rescans_method"] == t["rescans_arm"])]
+    put("all_threshold_same_search_units", f"{len(same)} of {len(t)}", src)
+    put("all_threshold_same_search_units_classes",
+        f"wins {int((same['cls'] == 'win').sum())}, ties {int((same['cls'] == 'tie').sum())}, "
+        f"losses {int((same['cls'] == 'loss').sum())} of {len(same)}", src)
+    if len(same):
+        put("all_threshold_same_search_units_ratio_range", f"{same['ratio'].min():.3f} to {same['ratio'].max():.3f}", src)
+    # the same two arms by own nodes and by time, aggregated per unit (geometric mean) and as totals
+    for name, g in scopes(t):
+        if g["nodes_method"].min() > 0:
+            put(f"all_threshold_nodes_ratio_{name}_geomean", f"{geomean(g['nodes_arm'] / g['nodes_method']):.3f}", src)
+            put(f"all_threshold_nodes_ratio_{name}_total", f"{g['nodes_arm'].sum() / g['nodes_method'].sum():.3f}", src)
+        put(f"all_threshold_time_ratio_{name}_total", f"{g['time_arm_s'].sum() / g['time_method_s'].sum():.3f}", src)
+    # per unit, the rescans of both arms over its streams (one run of each stream)
+    for x in t.itertuples():
+        tag = re.sub(r"[^A-Za-z0-9]+", "_", f"{x.scenario}_{x.unit}").strip("_")
+        put(f"all_threshold_{tag}_rescans", int(x.rescans_arm), src)
+        put(f"all_threshold_{tag}_method_rescans", int(x.rescans_method), src)
     put("all_threshold_resamples", resamples, src)
     put("all_threshold_rng_seed", seed, src)
     put("all_threshold_pattern_counts_agree", f"{ops_compared} of {ops_compared} operations", src)
@@ -268,8 +301,11 @@ def keys(t, samples, nodes, ops_compared, band, resamples, seed, put):
                     ("LONG", nodes[nodes["setting"] == "LONG"]), ("all", nodes)]:
         if not len(g):
             continue
-        put(f"all_threshold_nodes_measured_over_replay_{name}",
-            f"{g['measured_arm'].sum() / g['replay_arm'].sum():.3f} (method {g['measured_method'].sum() / g['replay_method'].sum():.3f})", nsrc)
+        put(f"all_threshold_nodes_measured_over_replay_{name}", f"{g['measured_arm'].sum() / g['replay_arm'].sum():.3f}", nsrc)
+        put(f"all_threshold_method_nodes_measured_over_replay_{name}",
+            f"{g['measured_method'].sum() / g['replay_method'].sum():.3f}", nsrc)
+        ex = int(((g["measured_arm"] == g["replay_arm"]) & (g["measured_method"] == g["replay_method"])).sum())
+        put(f"all_threshold_nodes_replay_exact_{name}", f"{ex} of {len(g)} streams", nsrc)
     # the optimum is priced in remining's counts: measured over it only where the counts coincide
     put("offline_optimum_nodes_insertions_only_method_measured_over_optimum_total",
         f"{ins['measured_method'].sum() / ins['optimum'].sum():.3f}", nsrc)
@@ -294,8 +330,10 @@ def write_keys(path, rows):
 
 
 # ---------------------------------------------------------------------- self-test
-def _fake(root, times, patterns_shift=None, drop=None, counter_shift=None):
-    """times[(sc, db, arm)] = per-run INC time in ms; one INIT row and two INC rows per run."""
+def _fake(root, times, patterns_shift=None, drop=None, counter_shift=None, shrink=None, same=False):
+    """times[(sc, db, arm)] = per-run INC time in ms; one INIT row and two operation rows per run. On
+    SC6 the second operation is a deletion, whose node column carries the first operation's count (as
+    deletionPhase leaves it) plus its own; shrink makes that column smaller than the row before it."""
     for (sc, db, arm), per_run in times.items():
         for i, ms in enumerate(per_run):
             rep, s = (f"s0r{i}", 42) if sc != "SC6" else (f"s{i}r0", [42, 1337, 2024, 31415, 271828][i])
@@ -304,7 +342,7 @@ def _fake(root, times, patterns_shift=None, drop=None, counter_shift=None):
             d = os.path.join(root, rep, sc, db, arm)
             os.makedirs(d)
             open(os.path.join(d, "DONE"), "w").close()
-            nodes = 100 if arm == METHOD else 150
+            nodes = 100 if (arm == METHOD or same) else 150
             if counter_shift == (sc, db, arm, i):
                 nodes += 1
             pat = 7 + (1 if patterns_shift == (sc, db, arm, i) else 0)
@@ -312,7 +350,12 @@ def _fake(root, times, patterns_shift=None, drop=None, counter_shift=None):
                 f.write("algorithm,dataset,iteration,runtime_ms,explored_nodes,total_patterns_found,rescan_count,op_type,seed\n")
                 f.write(f"{arm},{db},0,999,5,7,0,{sc}_INIT,{s}\n")
                 f.write(f"{arm},{db},1,{ms / 2},{nodes},{pat},1,{sc}_INC,{s}\n")
-                f.write(f"{arm},{db},2,{ms / 2},{nodes},7,2,{sc}_INC,{s}\n")
+                if sc == "SC6":
+                    carried = nodes - 1 if shrink == (sc, db, arm, i) else 2 * nodes
+                    op = "SC6_DEL_BIG" if i == 0 else "SC6_DEL"
+                    f.write(f"{arm},{db},2,{ms / 2},{carried},7,2,{op},{s}\n")
+                else:
+                    f.write(f"{arm},{db},2,{ms / 2},{nodes},7,2,{sc}_INC,{s}\n")
 
 
 def _replay(root):
@@ -334,7 +377,16 @@ def self_test():
                                            "all_threshold_rescans_replay_agree": "6 of 6 streams (method 6 of 6)",
                                            "all_threshold_nodes_replay_agree": "6 of 6 streams (method 6 of 6); "
                                            "both arms on the streams of insertions only 1 of 1",
-                                           "offline_optimum_nodes_insertions_only_method_measured_over_optimum_total": "1.111"}),
+                                           "offline_optimum_nodes_insertions_only_method_measured_over_optimum_total": "1.111",
+                                           "all_threshold_nodes_measured_over_replay_SC6": "1.000",
+                                           "all_threshold_method_nodes_measured_over_replay_SC6": "1.000",
+                                           "all_threshold_same_search_units": "0 of 2",
+                                           "all_threshold_SC6_SIGN_rescans": "10",
+                                           "all_threshold_nodes_ratio_all_total": "1.500"}),
+        ("same search", dict(times={**base, ("SC2", "SIGN", ARM): [1000] * 5}, same=True),
+         {"all_threshold_same_search_units": "2 of 2",
+          "all_threshold_same_search_units_classes": "wins 0, ties 2, losses 0 of 2"}),
+        ("a deletion row below the row before it", dict(times=base, shrink=("SC6", "SIGN", ARM, 1)), "stop"),
         ("a loss", dict(times={**base, ("SC6", "SIGN", ARM): [800] * 5}),
          {"classes_aa_SC6_method_vs_all_threshold": "wins 0, ties 0, losses 1 of 1"}),
         ("a missing run", dict(times=base, drop=("SC2", "SIGN", ARM, 3)), "stop"),
@@ -345,7 +397,8 @@ def self_test():
         ("replay rescans differ", dict(times={**base}), "stop-replay"),
         ("replay nodes differ on a mixed stream", dict(times={**base}),
          {"all_threshold_nodes_replay_agree": "5 of 6 streams (method 6 of 6); both arms on the streams of insertions only 1 of 1",
-          "all_threshold_nodes_measured_over_replay_SC6": "0.625 (method 1.000)"}),
+          "all_threshold_nodes_measured_over_replay_SC6": "0.625",
+          "all_threshold_method_nodes_measured_over_replay_SC6": "1.000"}),
     ]
     ok_all = []
     for name, kw, want in cases:
