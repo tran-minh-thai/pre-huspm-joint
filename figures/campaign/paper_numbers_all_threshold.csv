@@ -10,6 +10,7 @@ all_threshold_rescans_SC2,798,table_all_threshold.csv
 all_threshold_method_rescans_SC2,663,table_all_threshold.csv
 all_threshold_streams_SC2,8,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC2,798 of 800 operations (99.8%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC2,0 of 798 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC2,663 of 800 operations (82.9%),table_all_threshold.csv
 classes_aa_SC5_method_vs_all_threshold,"wins 2, ties 46, losses 0 of 48",table_all_threshold.csv
 classes_aa_SC5_method_vs_all_threshold_wins,SC5 LEVIATHAN K=100_strat=DECREASING 1.228; SC5 SIGN K=100_strat=DECREASING 1.167,table_all_threshold.csv
@@ -22,6 +23,7 @@ all_threshold_rescans_SC5,2878,table_all_threshold.csv
 all_threshold_method_rescans_SC5,2790,table_all_threshold.csv
 all_threshold_streams_SC5,48,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC5,2878 of 2904 operations (99.1%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC5,0 of 2878 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC5,2790 of 2904 operations (96.1%),table_all_threshold.csv
 classes_aa_SC6_method_vs_all_threshold,"wins 1, ties 4, losses 0 of 5",table_all_threshold.csv
 classes_aa_SC6_method_vs_all_threshold_wins,SC6 TAFENG 1.221,table_all_threshold.csv
@@ -34,6 +36,7 @@ all_threshold_rescans_SC6,494,table_all_threshold.csv
 all_threshold_method_rescans_SC6,470,table_all_threshold.csv
 all_threshold_streams_SC6,25,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC6,494 of 500 operations (98.8%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC6,0 of 494 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC6,470 of 500 operations (94.0%),table_all_threshold.csv
 classes_aa_SC6D_method_vs_all_threshold,"wins 3, ties 1, losses 1 of 5",table_all_threshold.csv
 classes_aa_SC6D_method_vs_all_threshold_wins,SC6D DUNNHUMBY 1.228; SC6D LEVIATHAN 1.124; SC6D TAFENG 1.730,table_all_threshold.csv
@@ -48,6 +51,7 @@ all_threshold_rescans_SC6D,466,table_all_threshold.csv
 all_threshold_method_rescans_SC6D,360,table_all_threshold.csv
 all_threshold_streams_SC6D,25,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC6D,466 of 500 operations (93.2%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC6D,0 of 466 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC6D,360 of 500 operations (72.0%),table_all_threshold.csv
 classes_aa_SC6B_method_vs_all_threshold,"wins 0, ties 5, losses 0 of 5",table_all_threshold.csv
 summary_ratio_SC6B_all_threshold_geomean,1.006,table_all_threshold.csv
@@ -58,6 +62,7 @@ all_threshold_rescans_SC6B,495,table_all_threshold.csv
 all_threshold_method_rescans_SC6B,479,table_all_threshold.csv
 all_threshold_streams_SC6B,25,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC6B,495 of 500 operations (99.0%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC6B,0 of 495 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC6B,479 of 500 operations (95.8%),table_all_threshold.csv
 classes_aa_SC8_method_vs_all_threshold,"wins 4, ties 1, losses 0 of 5",table_all_threshold.csv
 classes_aa_SC8_method_vs_all_threshold_wins,SC8 C8T1S5I8N5K 4.084; SC8 LEVIATHAN 3.302; SC8 SIGN 3.593; SC8 TAFENG 10.740,table_all_threshold.csv
@@ -70,6 +75,7 @@ all_threshold_rescans_SC8,7413,table_all_threshold.csv
 all_threshold_method_rescans_SC8,2099,table_all_threshold.csv
 all_threshold_streams_SC8,15,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC8,7413 of 7500 operations (98.8%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC8,0 of 7413 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC8,2099 of 7500 operations (28.0%),table_all_threshold.csv
 classes_aa_SC8P_method_vs_all_threshold,"wins 5, ties 0, losses 0 of 5",table_all_threshold.csv
 classes_aa_SC8P_method_vs_all_threshold_wins,SC8P C8T1S5I8N5K 4.685; SC8P DUNNHUMBY 1.579; SC8P LEVIATHAN 4.808; SC8P SIGN 4.455; SC8P TAFENG 13.803,table_all_threshold.csv
@@ -82,6 +88,7 @@ all_threshold_rescans_SC8P,7417,table_all_threshold.csv
 all_threshold_method_rescans_SC8P,1447,table_all_threshold.csv
 all_threshold_streams_SC8P,15,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC8P,7417 of 7500 operations (98.9%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC8P,0 of 7417 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC8P,1447 of 7500 operations (19.3%),table_all_threshold.csv
 classes_aa_SC9_method_vs_all_threshold,"wins 5, ties 0, losses 0 of 5",table_all_threshold.csv
 classes_aa_SC9_method_vs_all_threshold_wins,SC9 C8T1S5I8N5K 5.249; SC9 DUNNHUMBY 1.905; SC9 LEVIATHAN 4.734; SC9 SIGN 3.887; SC9 TAFENG 14.577,table_all_threshold.csv
@@ -94,6 +101,7 @@ all_threshold_rescans_SC9,7362,table_all_threshold.csv
 all_threshold_method_rescans_SC9,1275,table_all_threshold.csv
 all_threshold_streams_SC9,15,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC9,7362 of 7500 operations (98.2%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC9,0 of 7362 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC9,1275 of 7500 operations (17.0%),table_all_threshold.csv
 classes_aa_SC10_method_vs_all_threshold,"wins 5, ties 0, losses 0 of 5",table_all_threshold.csv
 classes_aa_SC10_method_vs_all_threshold_wins,SC10 C8T1S5I8N5K 3.850; SC10 DUNNHUMBY 1.108; SC10 LEVIATHAN 3.305; SC10 SIGN 3.563; SC10 TAFENG 10.481,table_all_threshold.csv
@@ -106,6 +114,7 @@ all_threshold_rescans_SC10,7415,table_all_threshold.csv
 all_threshold_method_rescans_SC10,2141,table_all_threshold.csv
 all_threshold_streams_SC10,15,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC10,7415 of 7500 operations (98.9%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC10,0 of 7415 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC10,2141 of 7500 operations (28.5%),table_all_threshold.csv
 classes_aa_SC10H_method_vs_all_threshold,"wins 4, ties 0, losses 0 of 4",table_all_threshold.csv
 classes_aa_SC10H_method_vs_all_threshold_wins,SC10H C8T1S5I8N5K 3.033; SC10H DUNNHUMBY 1.182; SC10H LEVIATHAN 3.337; SC10H TAFENG 8.825,table_all_threshold.csv
@@ -118,6 +127,7 @@ all_threshold_rescans_SC10H,5941,table_all_threshold.csv
 all_threshold_method_rescans_SC10H,1852,table_all_threshold.csv
 all_threshold_streams_SC10H,12,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC10H,5941 of 6000 operations (99.0%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC10H,0 of 5941 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC10H,1852 of 6000 operations (30.9%),table_all_threshold.csv
 classes_aa_SC11_method_vs_all_threshold,"wins 1, ties 0, losses 0 of 1",table_all_threshold.csv
 classes_aa_SC11_method_vs_all_threshold_wins,SC11 ONLINERETAIL 1.247,table_all_threshold.csv
@@ -130,6 +140,7 @@ all_threshold_rescans_SC11,517,table_all_threshold.csv
 all_threshold_method_rescans_SC11,349,table_all_threshold.csv
 all_threshold_streams_SC11,1,table_all_threshold.csv
 all_threshold_rescans_per_operation_SC11,517 of 518 operations (99.8%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_SC11,0 of 517 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_SC11,349 of 518 operations (67.4%),table_all_threshold.csv
 classes_aa_mixed_method_vs_all_threshold,"wins 4, ties 10, losses 1 of 15",table_all_threshold.csv
 classes_aa_mixed_method_vs_all_threshold_wins,SC6 TAFENG 1.221; SC6D DUNNHUMBY 1.228; SC6D LEVIATHAN 1.124; SC6D TAFENG 1.730,table_all_threshold.csv
@@ -144,6 +155,7 @@ all_threshold_rescans_mixed,1455,table_all_threshold.csv
 all_threshold_method_rescans_mixed,1309,table_all_threshold.csv
 all_threshold_streams_mixed,75,table_all_threshold.csv
 all_threshold_rescans_per_operation_mixed,1455 of 1500 operations (97.0%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_mixed,0 of 1455 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_mixed,1309 of 1500 operations (87.3%),table_all_threshold.csv
 classes_aa_LONG_method_vs_all_threshold,"wins 23, ties 1, losses 0 of 24",table_all_threshold.csv
 classes_aa_LONG_method_vs_all_threshold_wins,SC8 C8T1S5I8N5K 4.084; SC8 LEVIATHAN 3.302; SC8 SIGN 3.593; SC8 TAFENG 10.740; SC8P C8T1S5I8N5K 4.685; SC8P DUNNHUMBY 1.579; SC8P LEVIATHAN 4.808; SC8P SIGN 4.455; SC8P TAFENG 13.803; SC9 C8T1S5I8N5K 5.249; SC9 DUNNHUMBY 1.905; SC9 LEVIATHAN 4.734; SC9 SIGN 3.887; SC9 TAFENG 14.577; SC10 C8T1S5I8N5K 3.850; SC10 DUNNHUMBY 1.108; SC10 LEVIATHAN 3.305; SC10 SIGN 3.563; SC10 TAFENG 10.481; SC10H C8T1S5I8N5K 3.033; SC10H DUNNHUMBY 1.182; SC10H LEVIATHAN 3.337; SC10H TAFENG 8.825,table_all_threshold.csv
@@ -156,6 +168,7 @@ all_threshold_rescans_LONG,35548,table_all_threshold.csv
 all_threshold_method_rescans_LONG,8814,table_all_threshold.csv
 all_threshold_streams_LONG,72,table_all_threshold.csv
 all_threshold_rescans_per_operation_LONG,35548 of 36000 operations (98.7%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_LONG,0 of 35548 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_LONG,8814 of 36000 operations (24.5%),table_all_threshold.csv
 classes_aa_all_method_vs_all_threshold,"wins 33, ties 62, losses 1 of 96",table_all_threshold.csv
 classes_aa_all_method_vs_all_threshold_wins,SC2 BIBLE 1.201; SC2 FIFA 1.687; SC2 TAFENG 1.652; SC5 LEVIATHAN K=100_strat=DECREASING 1.228; SC5 SIGN K=100_strat=DECREASING 1.167; SC6 TAFENG 1.221; SC6D DUNNHUMBY 1.228; SC6D LEVIATHAN 1.124; SC6D TAFENG 1.730; SC8 C8T1S5I8N5K 4.084; SC8 LEVIATHAN 3.302; SC8 SIGN 3.593; SC8 TAFENG 10.740; SC8P C8T1S5I8N5K 4.685; SC8P DUNNHUMBY 1.579; SC8P LEVIATHAN 4.808; SC8P SIGN 4.455; SC8P TAFENG 13.803; SC9 C8T1S5I8N5K 5.249; SC9 DUNNHUMBY 1.905; SC9 LEVIATHAN 4.734; SC9 SIGN 3.887; SC9 TAFENG 14.577; SC10 C8T1S5I8N5K 3.850; SC10 DUNNHUMBY 1.108; SC10 LEVIATHAN 3.305; SC10 SIGN 3.563; SC10 TAFENG 10.481; SC10H C8T1S5I8N5K 3.033; SC10H DUNNHUMBY 1.182; SC10H LEVIATHAN 3.337; SC10H TAFENG 8.825; SC11 ONLINERETAIL 1.247,table_all_threshold.csv
@@ -170,6 +183,7 @@ all_threshold_rescans_all,41196,table_all_threshold.csv
 all_threshold_method_rescans_all,13925,table_all_threshold.csv
 all_threshold_streams_all,204,table_all_threshold.csv
 all_threshold_rescans_per_operation_all,41196 of 41722 operations (98.7%),table_all_threshold.csv
+all_threshold_direct_after_first_rescan_all,0 of 41196 operations after the first rescan,table_all_threshold.csv
 all_threshold_method_rescans_per_operation_all,13925 of 41722 operations (33.4%),table_all_threshold.csv
 all_threshold_same_search_units,42 of 96,table_all_threshold.csv
 all_threshold_same_search_units_classes,"wins 0, ties 42, losses 0 of 42",table_all_threshold.csv
