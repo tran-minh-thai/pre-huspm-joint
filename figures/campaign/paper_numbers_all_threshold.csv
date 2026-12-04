@@ -1,0 +1,167 @@
+key,value,source
+classes_aa_SC2_method_vs_all_threshold,"wins 3, ties 5, losses 0 of 8",table_all_threshold.csv
+classes_aa_SC2_method_vs_all_threshold_wins,SC2 BIBLE 1.201; SC2 FIFA 1.687; SC2 TAFENG 1.652,table_all_threshold.csv
+classes_aa_SC2_method_vs_all_threshold_wins_range,1.201 to 1.687,table_all_threshold.csv
+summary_ratio_SC2_all_threshold_geomean,1.158,table_all_threshold.csv
+summary_ratio_SC2_all_threshold_ci95,1.155 to 1.162,table_all_threshold.csv
+summary_ratio_SC2_all_threshold_comparisons,8,table_all_threshold.csv
+summary_ratio_SC2_all_threshold_range,0.971 to 1.687,table_all_threshold.csv
+all_threshold_rescans_SC2,798,table_all_threshold.csv
+all_threshold_method_rescans_SC2,663,table_all_threshold.csv
+all_threshold_streams_SC2,8,table_all_threshold.csv
+classes_aa_SC5_method_vs_all_threshold,"wins 2, ties 46, losses 0 of 48",table_all_threshold.csv
+classes_aa_SC5_method_vs_all_threshold_wins,SC5 LEVIATHAN K=100_strat=DECREASING 1.228; SC5 SIGN K=100_strat=DECREASING 1.167,table_all_threshold.csv
+classes_aa_SC5_method_vs_all_threshold_wins_range,1.167 to 1.228,table_all_threshold.csv
+summary_ratio_SC5_all_threshold_geomean,1.010,table_all_threshold.csv
+summary_ratio_SC5_all_threshold_ci95,1.001 to 1.014,table_all_threshold.csv
+summary_ratio_SC5_all_threshold_comparisons,48,table_all_threshold.csv
+summary_ratio_SC5_all_threshold_range,0.979 to 1.228,table_all_threshold.csv
+all_threshold_rescans_SC5,2878,table_all_threshold.csv
+all_threshold_method_rescans_SC5,2790,table_all_threshold.csv
+all_threshold_streams_SC5,48,table_all_threshold.csv
+classes_aa_SC6_method_vs_all_threshold,"wins 1, ties 4, losses 0 of 5",table_all_threshold.csv
+classes_aa_SC6_method_vs_all_threshold_wins,SC6 TAFENG 1.221,table_all_threshold.csv
+classes_aa_SC6_method_vs_all_threshold_wins_range,1.221 to 1.221,table_all_threshold.csv
+summary_ratio_SC6_all_threshold_geomean,1.043,table_all_threshold.csv
+summary_ratio_SC6_all_threshold_ci95,1.021 to 1.061,table_all_threshold.csv
+summary_ratio_SC6_all_threshold_comparisons,5,table_all_threshold.csv
+summary_ratio_SC6_all_threshold_range,0.978 to 1.221,table_all_threshold.csv
+all_threshold_rescans_SC6,494,table_all_threshold.csv
+all_threshold_method_rescans_SC6,470,table_all_threshold.csv
+all_threshold_streams_SC6,25,table_all_threshold.csv
+classes_aa_SC6D_method_vs_all_threshold,"wins 3, ties 1, losses 1 of 5",table_all_threshold.csv
+classes_aa_SC6D_method_vs_all_threshold_wins,SC6D DUNNHUMBY 1.228; SC6D LEVIATHAN 1.124; SC6D TAFENG 1.730,table_all_threshold.csv
+classes_aa_SC6D_method_vs_all_threshold_wins_range,1.124 to 1.730,table_all_threshold.csv
+classes_aa_SC6D_method_vs_all_threshold_losses,SC6D C8T1S5I8N5K 0.871,table_all_threshold.csv
+classes_aa_SC6D_method_vs_all_threshold_losses_range,0.871 to 0.871,table_all_threshold.csv
+summary_ratio_SC6D_all_threshold_geomean,1.152,table_all_threshold.csv
+summary_ratio_SC6D_all_threshold_ci95,1.126 to 1.173,table_all_threshold.csv
+summary_ratio_SC6D_all_threshold_comparisons,5,table_all_threshold.csv
+summary_ratio_SC6D_all_threshold_range,0.871 to 1.730,table_all_threshold.csv
+all_threshold_rescans_SC6D,466,table_all_threshold.csv
+all_threshold_method_rescans_SC6D,360,table_all_threshold.csv
+all_threshold_streams_SC6D,25,table_all_threshold.csv
+classes_aa_SC6B_method_vs_all_threshold,"wins 0, ties 5, losses 0 of 5",table_all_threshold.csv
+summary_ratio_SC6B_all_threshold_geomean,1.006,table_all_threshold.csv
+summary_ratio_SC6B_all_threshold_ci95,0.992 to 1.026,table_all_threshold.csv
+summary_ratio_SC6B_all_threshold_comparisons,5,table_all_threshold.csv
+summary_ratio_SC6B_all_threshold_range,0.977 to 1.095,table_all_threshold.csv
+all_threshold_rescans_SC6B,495,table_all_threshold.csv
+all_threshold_method_rescans_SC6B,479,table_all_threshold.csv
+all_threshold_streams_SC6B,25,table_all_threshold.csv
+classes_aa_SC8_method_vs_all_threshold,"wins 4, ties 1, losses 0 of 5",table_all_threshold.csv
+classes_aa_SC8_method_vs_all_threshold_wins,SC8 C8T1S5I8N5K 4.084; SC8 LEVIATHAN 3.302; SC8 SIGN 3.593; SC8 TAFENG 10.740,table_all_threshold.csv
+classes_aa_SC8_method_vs_all_threshold_wins_range,3.302 to 10.740,table_all_threshold.csv
+summary_ratio_SC8_all_threshold_geomean,3.529,table_all_threshold.csv
+summary_ratio_SC8_all_threshold_ci95,3.484 to 3.569,table_all_threshold.csv
+summary_ratio_SC8_all_threshold_comparisons,5,table_all_threshold.csv
+summary_ratio_SC8_all_threshold_range,1.051 to 10.740,table_all_threshold.csv
+all_threshold_rescans_SC8,7413,table_all_threshold.csv
+all_threshold_method_rescans_SC8,2099,table_all_threshold.csv
+all_threshold_streams_SC8,15,table_all_threshold.csv
+classes_aa_SC8P_method_vs_all_threshold,"wins 5, ties 0, losses 0 of 5",table_all_threshold.csv
+classes_aa_SC8P_method_vs_all_threshold_wins,SC8P C8T1S5I8N5K 4.685; SC8P DUNNHUMBY 1.579; SC8P LEVIATHAN 4.808; SC8P SIGN 4.455; SC8P TAFENG 13.803,table_all_threshold.csv
+classes_aa_SC8P_method_vs_all_threshold_wins_range,1.579 to 13.803,table_all_threshold.csv
+summary_ratio_SC8P_all_threshold_geomean,4.656,table_all_threshold.csv
+summary_ratio_SC8P_all_threshold_ci95,4.606 to 4.708,table_all_threshold.csv
+summary_ratio_SC8P_all_threshold_comparisons,5,table_all_threshold.csv
+summary_ratio_SC8P_all_threshold_range,1.579 to 13.803,table_all_threshold.csv
+all_threshold_rescans_SC8P,7417,table_all_threshold.csv
+all_threshold_method_rescans_SC8P,1447,table_all_threshold.csv
+all_threshold_streams_SC8P,15,table_all_threshold.csv
+classes_aa_SC9_method_vs_all_threshold,"wins 5, ties 0, losses 0 of 5",table_all_threshold.csv
+classes_aa_SC9_method_vs_all_threshold_wins,SC9 C8T1S5I8N5K 5.249; SC9 DUNNHUMBY 1.905; SC9 LEVIATHAN 4.734; SC9 SIGN 3.887; SC9 TAFENG 14.577,table_all_threshold.csv
+classes_aa_SC9_method_vs_all_threshold_wins_range,1.905 to 14.577,table_all_threshold.csv
+summary_ratio_SC9_all_threshold_geomean,4.849,table_all_threshold.csv
+summary_ratio_SC9_all_threshold_ci95,4.820 to 4.879,table_all_threshold.csv
+summary_ratio_SC9_all_threshold_comparisons,5,table_all_threshold.csv
+summary_ratio_SC9_all_threshold_range,1.905 to 14.577,table_all_threshold.csv
+all_threshold_rescans_SC9,7362,table_all_threshold.csv
+all_threshold_method_rescans_SC9,1275,table_all_threshold.csv
+all_threshold_streams_SC9,15,table_all_threshold.csv
+classes_aa_SC10_method_vs_all_threshold,"wins 5, ties 0, losses 0 of 5",table_all_threshold.csv
+classes_aa_SC10_method_vs_all_threshold_wins,SC10 C8T1S5I8N5K 3.850; SC10 DUNNHUMBY 1.108; SC10 LEVIATHAN 3.305; SC10 SIGN 3.563; SC10 TAFENG 10.481,table_all_threshold.csv
+classes_aa_SC10_method_vs_all_threshold_wins_range,1.108 to 10.481,table_all_threshold.csv
+summary_ratio_SC10_all_threshold_geomean,3.502,table_all_threshold.csv
+summary_ratio_SC10_all_threshold_ci95,3.468 to 3.532,table_all_threshold.csv
+summary_ratio_SC10_all_threshold_comparisons,5,table_all_threshold.csv
+summary_ratio_SC10_all_threshold_range,1.108 to 10.481,table_all_threshold.csv
+all_threshold_rescans_SC10,7415,table_all_threshold.csv
+all_threshold_method_rescans_SC10,2141,table_all_threshold.csv
+all_threshold_streams_SC10,15,table_all_threshold.csv
+classes_aa_SC10H_method_vs_all_threshold,"wins 4, ties 0, losses 0 of 4",table_all_threshold.csv
+classes_aa_SC10H_method_vs_all_threshold_wins,SC10H C8T1S5I8N5K 3.033; SC10H DUNNHUMBY 1.182; SC10H LEVIATHAN 3.337; SC10H TAFENG 8.825,table_all_threshold.csv
+classes_aa_SC10H_method_vs_all_threshold_wins_range,1.182 to 8.825,table_all_threshold.csv
+summary_ratio_SC10H_all_threshold_geomean,3.205,table_all_threshold.csv
+summary_ratio_SC10H_all_threshold_ci95,3.139 to 3.255,table_all_threshold.csv
+summary_ratio_SC10H_all_threshold_comparisons,4,table_all_threshold.csv
+summary_ratio_SC10H_all_threshold_range,1.182 to 8.825,table_all_threshold.csv
+all_threshold_rescans_SC10H,5941,table_all_threshold.csv
+all_threshold_method_rescans_SC10H,1852,table_all_threshold.csv
+all_threshold_streams_SC10H,12,table_all_threshold.csv
+classes_aa_SC11_method_vs_all_threshold,"wins 1, ties 0, losses 0 of 1",table_all_threshold.csv
+classes_aa_SC11_method_vs_all_threshold_wins,SC11 ONLINERETAIL 1.247,table_all_threshold.csv
+classes_aa_SC11_method_vs_all_threshold_wins_range,1.247 to 1.247,table_all_threshold.csv
+summary_ratio_SC11_all_threshold_geomean,1.247,table_all_threshold.csv
+summary_ratio_SC11_all_threshold_ci95,1.231 to 1.259,table_all_threshold.csv
+summary_ratio_SC11_all_threshold_comparisons,1,table_all_threshold.csv
+summary_ratio_SC11_all_threshold_range,1.247 to 1.247,table_all_threshold.csv
+all_threshold_rescans_SC11,517,table_all_threshold.csv
+all_threshold_method_rescans_SC11,349,table_all_threshold.csv
+all_threshold_streams_SC11,1,table_all_threshold.csv
+classes_aa_mixed_method_vs_all_threshold,"wins 4, ties 10, losses 1 of 15",table_all_threshold.csv
+classes_aa_mixed_method_vs_all_threshold_wins,SC6 TAFENG 1.221; SC6D DUNNHUMBY 1.228; SC6D LEVIATHAN 1.124; SC6D TAFENG 1.730,table_all_threshold.csv
+classes_aa_mixed_method_vs_all_threshold_wins_range,1.124 to 1.730,table_all_threshold.csv
+classes_aa_mixed_method_vs_all_threshold_losses,SC6D C8T1S5I8N5K 0.871,table_all_threshold.csv
+classes_aa_mixed_method_vs_all_threshold_losses_range,0.871 to 0.871,table_all_threshold.csv
+summary_ratio_mixed_all_threshold_geomean,1.065,table_all_threshold.csv
+summary_ratio_mixed_all_threshold_ci95,1.054 to 1.074,table_all_threshold.csv
+summary_ratio_mixed_all_threshold_comparisons,15,table_all_threshold.csv
+summary_ratio_mixed_all_threshold_range,0.871 to 1.730,table_all_threshold.csv
+all_threshold_rescans_mixed,1455,table_all_threshold.csv
+all_threshold_method_rescans_mixed,1309,table_all_threshold.csv
+all_threshold_streams_mixed,75,table_all_threshold.csv
+classes_aa_LONG_method_vs_all_threshold,"wins 23, ties 1, losses 0 of 24",table_all_threshold.csv
+classes_aa_LONG_method_vs_all_threshold_wins,SC8 C8T1S5I8N5K 4.084; SC8 LEVIATHAN 3.302; SC8 SIGN 3.593; SC8 TAFENG 10.740; SC8P C8T1S5I8N5K 4.685; SC8P DUNNHUMBY 1.579; SC8P LEVIATHAN 4.808; SC8P SIGN 4.455; SC8P TAFENG 13.803; SC9 C8T1S5I8N5K 5.249; SC9 DUNNHUMBY 1.905; SC9 LEVIATHAN 4.734; SC9 SIGN 3.887; SC9 TAFENG 14.577; SC10 C8T1S5I8N5K 3.850; SC10 DUNNHUMBY 1.108; SC10 LEVIATHAN 3.305; SC10 SIGN 3.563; SC10 TAFENG 10.481; SC10H C8T1S5I8N5K 3.033; SC10H DUNNHUMBY 1.182; SC10H LEVIATHAN 3.337; SC10H TAFENG 8.825,table_all_threshold.csv
+classes_aa_LONG_method_vs_all_threshold_wins_range,1.108 to 14.577,table_all_threshold.csv
+summary_ratio_LONG_all_threshold_geomean,3.925,table_all_threshold.csv
+summary_ratio_LONG_all_threshold_ci95,3.909 to 3.940,table_all_threshold.csv
+summary_ratio_LONG_all_threshold_comparisons,24,table_all_threshold.csv
+summary_ratio_LONG_all_threshold_range,1.051 to 14.577,table_all_threshold.csv
+all_threshold_rescans_LONG,35548,table_all_threshold.csv
+all_threshold_method_rescans_LONG,8814,table_all_threshold.csv
+all_threshold_streams_LONG,72,table_all_threshold.csv
+classes_aa_all_method_vs_all_threshold,"wins 33, ties 62, losses 1 of 96",table_all_threshold.csv
+classes_aa_all_method_vs_all_threshold_wins,SC2 BIBLE 1.201; SC2 FIFA 1.687; SC2 TAFENG 1.652; SC5 LEVIATHAN K=100_strat=DECREASING 1.228; SC5 SIGN K=100_strat=DECREASING 1.167; SC6 TAFENG 1.221; SC6D DUNNHUMBY 1.228; SC6D LEVIATHAN 1.124; SC6D TAFENG 1.730; SC8 C8T1S5I8N5K 4.084; SC8 LEVIATHAN 3.302; SC8 SIGN 3.593; SC8 TAFENG 10.740; SC8P C8T1S5I8N5K 4.685; SC8P DUNNHUMBY 1.579; SC8P LEVIATHAN 4.808; SC8P SIGN 4.455; SC8P TAFENG 13.803; SC9 C8T1S5I8N5K 5.249; SC9 DUNNHUMBY 1.905; SC9 LEVIATHAN 4.734; SC9 SIGN 3.887; SC9 TAFENG 14.577; SC10 C8T1S5I8N5K 3.850; SC10 DUNNHUMBY 1.108; SC10 LEVIATHAN 3.305; SC10 SIGN 3.563; SC10 TAFENG 10.481; SC10H C8T1S5I8N5K 3.033; SC10H DUNNHUMBY 1.182; SC10H LEVIATHAN 3.337; SC10H TAFENG 8.825; SC11 ONLINERETAIL 1.247,table_all_threshold.csv
+classes_aa_all_method_vs_all_threshold_wins_range,1.108 to 14.577,table_all_threshold.csv
+classes_aa_all_method_vs_all_threshold_losses,SC6D C8T1S5I8N5K 0.871,table_all_threshold.csv
+classes_aa_all_method_vs_all_threshold_losses_range,0.871 to 0.871,table_all_threshold.csv
+summary_ratio_all_all_threshold_geomean,1.449,table_all_threshold.csv
+summary_ratio_all_all_threshold_ci95,1.444 to 1.453,table_all_threshold.csv
+summary_ratio_all_all_threshold_comparisons,96,table_all_threshold.csv
+summary_ratio_all_all_threshold_range,0.871 to 14.577,table_all_threshold.csv
+all_threshold_rescans_all,41196,table_all_threshold.csv
+all_threshold_method_rescans_all,13925,table_all_threshold.csv
+all_threshold_streams_all,204,table_all_threshold.csv
+all_threshold_resamples,10000,table_all_threshold.csv
+all_threshold_rng_seed,20261016,table_all_threshold.csv
+all_threshold_pattern_counts_agree,41926 of 41926 operations,table_all_threshold.csv
+all_threshold_rescans_replay_agree,203 of 203 streams (method 203 of 203),table_all_threshold_nodes.csv
+all_threshold_nodes_replay_agree,56 of 203 streams (method 94 of 203); both arms on the streams of insertions only 56 of 56,table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC2,1.000 (method 1.000),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC5,1.000 (method 1.000),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC6,1.172 (method 1.165),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC6D,1.779 (method 1.535),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC6B,1.170 (method 1.165),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC8,1.181 (method 1.058),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC8P,2.903 (method 1.110),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC9,1.500 (method 1.006),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC10,1.181 (method 1.056),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_SC10H,1.183 (method 1.053),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_insertions_only,1.000 (method 1.000),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_mixed,1.367 (method 1.280),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_LONG,1.598 (method 1.057),table_all_threshold_nodes.csv
+all_threshold_nodes_measured_over_replay_all,1.546 (method 1.065),table_all_threshold_nodes.csv
+offline_optimum_nodes_insertions_only_method_measured_over_optimum_total,1.033,table_all_threshold_nodes.csv
+offline_optimum_nodes_insertions_only_always_threshold_measured_over_optimum_total,1.045,table_all_threshold_nodes.csv
+offline_optimum_nodes_insertions_only_measured_streams,56,table_all_threshold_nodes.csv
