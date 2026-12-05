@@ -27,6 +27,7 @@ scenario_tables (bootstrap_ratio_samples). One stream, so every class counts one
 rounded before a ratio is formed; a key holds the value as printed.
 """
 import argparse
+import datetime
 import glob
 import json
 import os
@@ -149,6 +150,38 @@ def tex(s):
     return re.sub(r"([&%$#_{}])", r"\\\1", s).replace("~", "\\textasciitilde{}").replace("^", "\\textasciicircum{}")
 
 
+# The two examples the text names, one pattern leaving the result and one entering it, by kind, day and
+# product description; each must be a single item and change on the first day of a month.
+TEXT_EXAMPLES = (("leave", "leave by removal", "2011-04-01", "Doormat union flag"),
+                 ("enter", "enter by threshold", "2011-09-01", "Party bunting"))
+
+
+def example_keys(ex, items, put, src):
+    """ORII_example_<leave|enter>_{day,pattern,utility,threshold}: the rows of the examples table that the
+    text cites. Stops when a row is missing or not unique, holds more than one item, or does not fall on
+    the first day of a month."""
+    for tag, kind, day, name in TEXT_EXAMPLES:
+        def one_item(pattern):
+            ids = re.findall(r"\d+", str(pattern))
+            return items[int(ids[0])].strip().capitalize() if len(ids) == 1 else None
+        rows = ex[(ex["kind"] == kind) & (ex["day"].astype(str) == day)]
+        rows = rows[[one_item(p) == name for p in rows["pattern"]]]
+        if len(rows) != 1:
+            sys.exit(f"{src}: {len(rows)} rows '{kind}' on {day} with the single item '{name}', expected one")
+        r = rows.iloc[0]
+        d = datetime.date.fromisoformat(str(r["day"]))
+        if d.day != 1:
+            sys.exit(f"{src}: the example '{name}' changes on {d}, not on the first day of a month")
+        put(f"ORII_example_{tag}_day", f"{d.day} {MONTHS[d.month - 1]} {d.year}", src)
+        put(f"ORII_example_{tag}_pattern", name, src)
+        put(f"ORII_example_{tag}_utility", f"{r['utility_before']:,.2f} to {r['utility_after']:,.2f}", src)
+        put(f"ORII_example_{tag}_threshold", f"{r['threshold_before']:,.2f} to {r['threshold_after']:,.2f}", src)
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+
+
 def examples_table(stale_dir, out, put):
     """Block orii_examples: the examples of verify.StaleResult with the product descriptions."""
     ex = pd.read_csv(os.path.join(stale_dir, "stale_examples.csv"))
@@ -157,6 +190,7 @@ def examples_table(stale_dir, out, put):
     src = "table_orii_examples.tex"
     put("ORII_examples_leave", int((ex["kind"] == "leave by removal").sum()), src)
     put("ORII_examples_enter", int((ex["kind"] == "enter by threshold").sum()), src)
+    example_keys(ex, items, put, src)
     lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{3pt}", "\\footnotesize",
              "\\caption{Patterns leaving and entering the retail-log result}\\label{tab:orii_examples}",
              "\\begin{tabularx}{\\textwidth}{@{}ll>{\\raggedright\\arraybackslash}Xrr@{}}\\toprule",

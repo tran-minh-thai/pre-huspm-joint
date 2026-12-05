@@ -54,6 +54,14 @@ ORII_stale_cancel_utility_overstated_max_day,2011-08-01,results-invariant/stale-
 ORII_stale_cancel_utility_overstated_end_max_pct,1.51%,results-invariant/stale-result/2026-11-26-uut-0.00549-nocancel/stale_by_day.csv
 ORII_examples_leave,3,table_orii_examples.tex
 ORII_examples_enter,3,table_orii_examples.tex
+ORII_example_leave_day,1 April 2011,table_orii_examples.tex
+ORII_example_leave_pattern,Doormat union flag,table_orii_examples.tex
+ORII_example_leave_utility,"6,231.68 to 5,385.31",table_orii_examples.tex
+ORII_example_leave_threshold,"6,053.35 to 5,626.02",table_orii_examples.tex
+ORII_example_enter_day,1 September 2011,table_orii_examples.tex
+ORII_example_enter_pattern,Party bunting,table_orii_examples.tex
+ORII_example_enter_utility,"5,801.40 to 5,682.60",table_orii_examples.tex
+ORII_example_enter_threshold,"5,835.20 to 5,345.00",table_orii_examples.tex
 ORII_verify_comparisons,"3,633",results/verify-joint/husps-long-sc11/verify_husps.csv
 ORII_verify_mismatches,0,results/verify-joint/husps-long-sc11/verify_husps.csv
 ORII_verify_arms,Joint-rule+total-counter; Pre-HUSPM-Joint; Pre-HUSPM-Joint-w5; Remine-from-scratch; Remine-from-scratch-rebuild; Remine-own-UUT; Remine-own-UUT-rebuild,results/verify-joint/husps-long-sc11/verify_husps.csv
