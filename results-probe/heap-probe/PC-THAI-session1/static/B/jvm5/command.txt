@@ -1,0 +1,1 @@
+java -Xmx48g -Xss64m -Xms48g -Xlog:gc*:file=results-probe/heap-probe/PC-THAI-session1/static/B/jvm5/gc.log:uptime,level,tags -cp build-heap-probe -Dresults.dir=results-probe/heap-probe/PC-THAI-session1/static/B/jvm5/ -Dstatic.warmup=false -Dalgo.only=HUSP-SP experiments.HeapProbe static DUNNHUMBY HUSP-SP 5

@@ -1,0 +1,180 @@
+{
+    "role":  "probe: heap configurations A and B on DUNNHUMBY, see results-probe/heap-probe/PREREGISTRATION.md",
+    "session":  "1",
+    "configs":  {
+                    "A":  "-Xmx48g -Xss64m",
+                    "B":  "-Xms48g -Xmx48g -Xss64m"
+                },
+    "xms_b_gb":  48,
+    "xms_b_registered_gb":  48,
+    "git_commit":  "aeeb947a09c7c49aec58187c7fe13a0fdd7e3371",
+    "src_commit":  "f10f76535",
+    "java":  "25.0.4.1+1-LTS (Eclipse Adoptium)",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "machine":  "PC-THAI",
+    "power_plan":  "Power Scheme GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (High performance)",
+    "start":  "2026-12-05T16:23:28",
+    "end":  "2026-12-05T18:27:53",
+    "cells":  [
+                  {
+                      "cell":  "static",
+                      "config":  "A",
+                      "jvm":  1,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:23:55"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "B",
+                      "jvm":  1,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:24:23"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "B",
+                      "jvm":  2,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:24:51"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "A",
+                      "jvm":  2,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:25:18"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "A",
+                      "jvm":  3,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:25:46"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "B",
+                      "jvm":  3,
+                      "exit_code":  0,
+                      "seconds":  27,
+                      "finished":  "2026-12-05T16:26:13"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "B",
+                      "jvm":  4,
+                      "exit_code":  0,
+                      "seconds":  27,
+                      "finished":  "2026-12-05T16:26:40"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "A",
+                      "jvm":  4,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:27:09"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "A",
+                      "jvm":  5,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:27:36"
+                  },
+                  {
+                      "cell":  "static",
+                      "config":  "B",
+                      "jvm":  5,
+                      "exit_code":  0,
+                      "seconds":  28,
+                      "finished":  "2026-12-05T16:28:04"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "A",
+                      "jvm":  1,
+                      "exit_code":  0,
+                      "seconds":  801,
+                      "finished":  "2026-12-05T16:41:25"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "B",
+                      "jvm":  1,
+                      "exit_code":  0,
+                      "seconds":  682,
+                      "finished":  "2026-12-05T16:52:46"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "B",
+                      "jvm":  2,
+                      "exit_code":  0,
+                      "seconds":  650,
+                      "finished":  "2026-12-05T17:03:36"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "A",
+                      "jvm":  2,
+                      "exit_code":  0,
+                      "seconds":  771,
+                      "finished":  "2026-12-05T17:16:27"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "A",
+                      "jvm":  3,
+                      "exit_code":  0,
+                      "seconds":  765,
+                      "finished":  "2026-12-05T17:29:12"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "B",
+                      "jvm":  3,
+                      "exit_code":  0,
+                      "seconds":  647,
+                      "finished":  "2026-12-05T17:39:59"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "B",
+                      "jvm":  4,
+                      "exit_code":  0,
+                      "seconds":  685,
+                      "finished":  "2026-12-05T17:51:24"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "A",
+                      "jvm":  4,
+                      "exit_code":  0,
+                      "seconds":  775,
+                      "finished":  "2026-12-05T18:04:19"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "A",
+                      "jvm":  5,
+                      "exit_code":  0,
+                      "seconds":  763,
+                      "finished":  "2026-12-05T18:17:02"
+                  },
+                  {
+                      "cell":  "stream",
+                      "config":  "B",
+                      "jvm":  5,
+                      "exit_code":  0,
+                      "seconds":  651,
+                      "finished":  "2026-12-05T18:27:53"
+                  }
+              ]
+}

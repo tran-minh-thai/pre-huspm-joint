@@ -1,0 +1,1 @@
+java -Xmx48g -Xss64m -Xms48g -Xlog:gc*:file=results-probe/heap-probe/PC-THAI-session1/stream/B/jvm1/gc.log:uptime,level,tags -cp build-heap-probe -Dresults.dir=results-probe/heap-probe/PC-THAI-session1/stream/B/jvm1/ -Dalgo.only=Pre-HUSPM-Joint experiments.HeapProbe stream DUNNHUMBY Pre-HUSPM-Joint SC8 42
