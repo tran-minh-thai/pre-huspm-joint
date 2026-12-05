@@ -242,6 +242,7 @@ ALGO_HATCH = {a: v[3] for a, v in SERIES_STYLE.items()}
 SERIES_COLORS = ["#D62728", "#000000", "#2CA02C", "#7B3294", "#B8860B", "#1F77B4", "#8C564B", "#01665E"]
 PANEL_COLS = 3          # every multi-panel figure: three columns of equal panels
 PANEL_H = 1.9           # height of one row of panels, in inches
+SC3_PANEL_H = 1.55      # the same for Fig. 1 (two figures stacked), set so that the pair is at least 18% lower
 
 
 def series_style(k, linestyle="-", marker="o", label=None):
@@ -722,7 +723,11 @@ def panel_grid(n, ncols=PANEL_COLS, h=PANEL_H, width=LINEWIDTH_IN):
 # %% ------------------------------------------------------------------ Cell 3
 #    STATIC MINING (SC1 on D_init, SC3 on the whole database): metric vs threshold
 def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
-                       metrics=("runtime_ms", "explored_nodes")):
+                       metrics=("runtime_ms", "explored_nodes"), stacked=False, h=None):
+    """stacked: the metrics are printed one above the other with the same panels (Fig. 1 of the paper).
+    The first then names each panel by its database above it, carries the legend above the panels on
+    as few rows as fit, and prints no x labels; the later ones print the x labels and "UUT (%)",
+    without names or legend. h: the height of a row of panels, in inches (default PANEL_H)."""
     df = load_mean(sc)
     if df is None:
         return
@@ -734,7 +739,8 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
     legend_labels = None       # the entries of the legend drawn so far, on the first metric
     for metric in metrics:
         ylab, conv = spec[metric]
-        fig, axes = panel_grid(len(datasets))
+        fig, axes = panel_grid(len(datasets), h=h or PANEL_H)
+        top = stacked and metric == metrics[0]
         for i, (ax, ds) in enumerate(zip(axes, datasets)):
             sub = df[df["dataset"] == ds]
             sus = sorted(sub["su"].dropna().unique())
@@ -770,7 +776,14 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
             ax.minorticks_off()
             # the manuscript letters the two files of the figure (a) runtime and (b) explored nodes,
             # so a panel is named by its database alone
-            panel_xlabel(ax, i, ds, "UUT (%)", lettered=False)
+            if not stacked:
+                panel_xlabel(ax, i, ds, "UUT (%)", lettered=False)
+            elif top:
+                # the panel's name above it; the x labels only under the last figure of the stack
+                ax.set_title(ds, fontsize=FONT_PT, pad=3)
+                ax.set_xticklabels([])
+            else:
+                ax.set_xlabel("UUT (%)")
             safe_log(ax)
             if i % ncols == 0:
                 ax.set_ylabel(ylab)
@@ -807,7 +820,24 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
         # on the first only. A later metric keeps its own legend when it shows an entry the first
         # one does not (a series, or the symbol of a run that did not finish).
         _, entries = _legend_entries(axes)
-        if legend_labels is None or not set(entries) <= set(legend_labels):
+        if top:
+            # the legend just above the panel names (measured on the drawn figure), not at the top of the canvas
+            fig.tight_layout(w_pad=0.6)
+            fig.canvas.draw()
+            title_top = max(ax.title.get_window_extent().y1 for ax in axes) / fig.bbox.height
+            shared_legend(fig, axes, y=title_top + 0.01)
+            fig.canvas.draw()
+            nc = fig.legends[0]._ncols if fig.legends else 0
+            print(f"[legend] {tag}_{sc}_{metric}: above the panels, {len(entries)} entries on "
+                  f"{-(-len(entries) // nc) if nc else 0} row(s)")
+            legend_labels = list(entries)
+            tb = fig.get_tightbbox(fig.canvas.get_renderer())
+            stack_x = (tb.x0, tb.x1)
+            save(fig, f"{tag}_{sc}_{metric}.pdf")
+        elif stacked and set(entries) <= set(legend_labels or []):
+            print(f"[legend] {tag}_{sc}_{metric}: same entries as the legend above it; no legend")
+            save(fig, f"{tag}_{sc}_{metric}.pdf", x_range=stack_x)
+        elif legend_labels is None or not set(entries) <= set(legend_labels):
             if legend_labels is not None:
                 print(f"[legend] {tag}_{sc}_{metric}: entries {sorted(set(entries) - set(legend_labels))} "
                       "are not in the legend of the first metric; legend kept")
@@ -1842,7 +1872,7 @@ def main():
     print(f"DATA_DIR = {DATA_DIR}\nOUT_DIR  = {OUT_DIR}")
     print(f"databases from common.Datasets: {', '.join(DATASETS) or 'none found'}\n")
 
-    figset_scalability("SC3", "fig_scalability")       # runtime + explored vs su, whole DB
+    figset_scalability("SC3", "fig_scalability", stacked=True, h=SC3_PANEL_H)   # runtime + explored vs su, whole DB
     figset_incremental()                               # SC2 cumulative runtime, 7 databases
     figset_c5_ablation()                               # SC7 C5 on / off
     figset_block_size()                                # SC7 block size, three panels

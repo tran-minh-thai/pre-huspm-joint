@@ -1,0 +1,16 @@
+{
+  "command": "bash -c cd ~/work/orii-probe/units && shasum -a 256 datasets/ONLINERETAIL_seq.txt && java -Xmx24g -Xss64m -cp ./build-or experiments.ThresholdScan ONLINERETAIL --no-check --grid 0.0154,0.0156,0.0158,0.0159,0.01595,0.0122,0.0124,0.01232,0.01248,0.01264,0.01272,0.01276 --out out-near && cat out-near/thresholds-*.csv",
+  "path_substitutions": 3,
+  "build_dir": "build-or",
+  "git_commit": "08b83e93be7ebf52ee3e43f7f9ce24d40c7e3706",
+  "tree": "src clean, other files modified",
+  "source_sha256": "7d2eac5966245fb1c174924391046ca5117d4c76204a344afd7d335288e7806e",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+  "machine": "ThaiTMs-MacBook-Pro.local",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-02T17:50:25",
+  "end": "2026-12-02T18:04:23",
+  "exit_code": 0
+}

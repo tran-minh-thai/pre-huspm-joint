@@ -3,6 +3,7 @@ acceptance,exact-arithmetic-2026-11-26/measured-code-2026-11-11/acceptance-modif
 adversarial,exact-arithmetic-2026-11-26/adversarial,12c1f15cc,2026-11-27,0
 adversarial-tafeng,exact-arithmetic-2026-11-26/adversarial-tafeng,fe397546b,2026-11-27,0
 adversarial-tafeng-probe0.7,exact-arithmetic-2026-11-26/adversarial-tafeng-probe0.7,56c098c96,2026-11-27,0
+all-threshold-adversarial,all-threshold-adversarial,856b384b6,2026-12-02,0
 all-threshold-fuzz,all-threshold-fuzz,856b384b6,2026-12-02,0
 all-threshold-random,all-threshold-random,856b384b6,2026-12-02,0
 baseline-exhaustive,exact-arithmetic-2026-11-26/baseline-exhaustive,f85bd9de1,2026-12-01,0
@@ -56,11 +57,13 @@ husps-long-sc9-dunnhumby,exact-arithmetic-2026-11-26/husps-long-sc9-dunnhumby,5d
 husps-long-sc9-index-rebuild,exact-arithmetic-2026-11-26/measured-code-2026-11-11/husps-long-sc9-index-rebuild,053d486f0,2026-11-28,0
 husps-long-sc9-method,exact-arithmetic-2026-11-26/measured-code-2026-11-11/husps-long-sc9-method,3c1898ec1,2026-11-27,0
 husps-mixed,exact-arithmetic-2026-11-26/husps-mixed,2ca8aab04,2026-11-29,0
+husps-mixed-all-threshold,husps-mixed-all-threshold,1267d981e,2026-12-02,0
 husps-mixed-break-even,exact-arithmetic-2026-11-26/husps-mixed-break-even,abddc6561,2026-11-27,0
 husps-mixed-break-even-nodes,exact-arithmetic-2026-11-26/initial-cycle-2026-11-02/husps-mixed-break-even-nodes,7e0d1aa87,2026-11-27,0
 husps-mixed-remine,exact-arithmetic-2026-11-26/husps-mixed-remine,bd7a057e9,2026-11-27,0
 husps-mixed-total-counter,exact-arithmetic-2026-11-26/husps-mixed-total-counter,f85bd9de1,2026-12-01,0
 husps-sc2,exact-arithmetic-2026-11-26/husps-sc2,95d2f640e,2026-11-30,0
+husps-sc2-all-threshold,husps-sc2-all-threshold,1267d981e,2026-12-02,0
 husps-sc2-break-even,exact-arithmetic-2026-11-26/husps-sc2-break-even,ef6ea1862,2026-11-27,0
 husps-sc2-break-even-nodes,exact-arithmetic-2026-11-26/initial-cycle-2026-11-02/husps-sc2-break-even-nodes,aa6ad7ecb,2026-11-27,0
 husps-sc2-remine,exact-arithmetic-2026-11-26/husps-sc2-remine,cd6e05b35,2026-11-28,0

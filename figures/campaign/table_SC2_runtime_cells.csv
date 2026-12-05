@@ -1,0 +1,73 @@
+group,label,dataset,arm,n,mean,min,max
+Incremental methods,Pre-HUSPM-Joint,SIGN,Pre-HUSPM-Joint,5,9.9,9.821,9.94
+Incremental methods,Pre-HUSPM-Joint,TAFENG,Pre-HUSPM-Joint,5,6.181,6.114,6.247
+Incremental methods,Pre-HUSPM-Joint,C8T1S5I8N5K,Pre-HUSPM-Joint,5,6.097,6.066,6.125
+Incremental methods,Pre-HUSPM-Joint,BIBLE,Pre-HUSPM-Joint,5,54.369,53.674,54.648
+Incremental methods,Pre-HUSPM-Joint,LEVIATHAN,Pre-HUSPM-Joint,5,26.592,26.17,26.827
+Incremental methods,Pre-HUSPM-Joint,FIFA,Pre-HUSPM-Joint,5,182.171,181.009,183.895
+Incremental methods,Pre-HUSPM-Joint,KOSARAK,Pre-HUSPM-Joint,5,277.984,275.857,281.381
+Incremental methods,Pre-HUSPM-Joint,DUNNHUMBY,Pre-HUSPM-Joint,5,128.261,122.73,136.959
+Incremental methods,Pre-HUSPM-SWUmax,SIGN,Pre-HUSPM-SWUmax,5,50.458,49.766,51.24
+Incremental methods,Pre-HUSPM-SWUmax,TAFENG,Pre-HUSPM-SWUmax,5,7.38,7.295,7.494
+Incremental methods,Pre-HUSPM-SWUmax,C8T1S5I8N5K,Pre-HUSPM-SWUmax,5,51.4,51.201,51.903
+Incremental methods,Pre-HUSPM-SWUmax,BIBLE,Pre-HUSPM-SWUmax,5,91.966,90.659,93.269
+Incremental methods,Pre-HUSPM-SWUmax,LEVIATHAN,Pre-HUSPM-SWUmax,5,111.998,109.617,115.208
+Incremental methods,Pre-HUSPM-SWUmax,FIFA,Pre-HUSPM-SWUmax,5,5016.578,4994.72,5077.175
+Incremental methods,Pre-HUSPM-SWUmax,KOSARAK,Pre-HUSPM-SWUmax,5,727.916,694.935,753.016
+Incremental methods,Pre-HUSPM-SWUmax,DUNNHUMBY,Pre-HUSPM-SWUmax,5,5635.94,5610.858,5662.815
+Incremental methods,Pre-HUSPM-TSU,SIGN,Pre-HUSPM-TSU,5,50.23,49.859,50.74
+Incremental methods,Pre-HUSPM-TSU,TAFENG,Pre-HUSPM-TSU,5,13.129,13.036,13.225
+Incremental methods,Pre-HUSPM-TSU,C8T1S5I8N5K,Pre-HUSPM-TSU,5,62.893,62.272,63.224
+Incremental methods,Pre-HUSPM-TSU,BIBLE,Pre-HUSPM-TSU,5,111.873,109.101,113.698
+Incremental methods,Pre-HUSPM-TSU,LEVIATHAN,Pre-HUSPM-TSU,5,114.961,113.792,115.953
+Incremental methods,Pre-HUSPM-TSU,FIFA,Pre-HUSPM-TSU,5,6978.53,6951.247,7041.667
+Incremental methods,Pre-HUSPM-TSU,KOSARAK,Pre-HUSPM-TSU,5,725.013,710.521,755.718
+Incremental methods,Pre-HUSPM-TSU,DUNNHUMBY,Pre-HUSPM-TSU,1,5596.26,5596.26,5596.26
+Incremental methods,IncUSP-Miner$^{+}$,SIGN,IncUSP-Miner+,5,23.723,23.628,23.851
+Incremental methods,IncUSP-Miner$^{+}$,TAFENG,IncUSP-Miner+,5,15.583,13.756,16.186
+Incremental methods,IncUSP-Miner$^{+}$,C8T1S5I8N5K,IncUSP-Miner+,5,18.439,18.35,18.496
+Incremental methods,IncUSP-Miner$^{+}$,BIBLE,IncUSP-Miner+,5,57.558,57.055,58.186
+Incremental methods,IncUSP-Miner$^{+}$,LEVIATHAN,IncUSP-Miner+,5,71.421,71.129,71.742
+Incremental methods,IncUSP-Miner$^{+}$,FIFA,IncUSP-Miner+,0,,,
+Incremental methods,IncUSP-Miner$^{+}$,KOSARAK,IncUSP-Miner+,5,1589.168,1513.899,1635.605
+Incremental methods,IncUSP-Miner$^{+}$,DUNNHUMBY,IncUSP-Miner+,1,576.415,576.415,576.415
+Remining after every operation,Remine,SIGN,Remine-from-scratch,5,18.059,17.792,18.45
+Remining after every operation,Remine,TAFENG,Remine-from-scratch,5,15.166,15.115,15.202
+Remining after every operation,Remine,C8T1S5I8N5K,Remine-from-scratch,5,12.608,12.46,12.738
+Remining after every operation,Remine,BIBLE,Remine-from-scratch,5,90.76,89.899,91.756
+Remining after every operation,Remine,LEVIATHAN,Remine-from-scratch,5,36.634,36.174,37.026
+Remining after every operation,Remine,FIFA,Remine-from-scratch,5,678.574,669.122,688.768
+Remining after every operation,Remine,KOSARAK,Remine-from-scratch,5,658.601,649.793,665.817
+Remining after every operation,Remine,DUNNHUMBY,Remine-from-scratch,5,152.429,147.432,164.828
+Remining after every operation,Remine-HUSP-ULL,SIGN,Remine-HUSP-ULL,5,17.552,17.352,17.767
+Remining after every operation,Remine-HUSP-ULL,TAFENG,Remine-HUSP-ULL,5,17.451,17.331,17.6
+Remining after every operation,Remine-HUSP-ULL,C8T1S5I8N5K,Remine-HUSP-ULL,5,11.721,11.577,11.943
+Remining after every operation,Remine-HUSP-ULL,BIBLE,Remine-HUSP-ULL,5,79.266,78.04,81.885
+Remining after every operation,Remine-HUSP-ULL,LEVIATHAN,Remine-HUSP-ULL,5,37.276,36.47,38.02
+Remining after every operation,Remine-HUSP-ULL,FIFA,Remine-HUSP-ULL,5,591.654,587.723,595.441
+Remining after every operation,Remine-HUSP-ULL,KOSARAK,Remine-HUSP-ULL,5,643.042,638.907,646.538
+Remining after every operation,Remine-HUSP-ULL,DUNNHUMBY,Remine-HUSP-ULL,5,304.168,299.596,312.601
+Remining after every operation,Remine-HUSP-SP,SIGN,Remine-HUSP-SP,5,17.711,17.549,17.882
+Remining after every operation,Remine-HUSP-SP,TAFENG,Remine-HUSP-SP,5,30.503,28.41,31.17
+Remining after every operation,Remine-HUSP-SP,C8T1S5I8N5K,Remine-HUSP-SP,5,12.868,12.772,12.972
+Remining after every operation,Remine-HUSP-SP,BIBLE,Remine-HUSP-SP,5,76.636,76.061,77.017
+Remining after every operation,Remine-HUSP-SP,LEVIATHAN,Remine-HUSP-SP,5,35.663,35.532,35.947
+Remining after every operation,Remine-HUSP-SP,FIFA,Remine-HUSP-SP,5,464.936,462.116,469.855
+Remining after every operation,Remine-HUSP-SP,KOSARAK,Remine-HUSP-SP,5,344.173,339.593,348.547
+Remining after every operation,Remine-HUSP-SP,DUNNHUMBY,Remine-HUSP-SP,5,625.826,624.201,629.604
+Remining after every operation,Remine-UUT,SIGN,Remine-own-UUT,5,10.789,10.583,10.994
+Remining after every operation,Remine-UUT,TAFENG,Remine-own-UUT,5,13.992,13.84,14.16
+Remining after every operation,Remine-UUT,C8T1S5I8N5K,Remine-own-UUT,5,7.156,7.034,7.461
+Remining after every operation,Remine-UUT,BIBLE,Remine-own-UUT,5,68.946,68.495,69.738
+Remining after every operation,Remine-UUT,LEVIATHAN,Remine-own-UUT,5,26.979,26.634,27.322
+Remining after every operation,Remine-UUT,FIFA,Remine-own-UUT,5,316.326,315.066,318.507
+Remining after every operation,Remine-UUT,KOSARAK,Remine-own-UUT,5,308.252,307.617,309.075
+Remining after every operation,Remine-UUT,DUNNHUMBY,Remine-own-UUT,5,126.498,124.389,127.629
+Remining after every operation,Remine-UUT-R,SIGN,Remine-own-UUT-reuse,5,10.7634,10.549999999999999,11.017999999999999
+Remining after every operation,Remine-UUT-R,TAFENG,Remine-own-UUT-reuse,5,10.372,10.304999999999998,10.431999999999999
+Remining after every operation,Remine-UUT-R,C8T1S5I8N5K,Remine-own-UUT-reuse,5,5.8954,5.864000000000001,5.946000000000001
+Remining after every operation,Remine-UUT-R,BIBLE,Remine-own-UUT-reuse,5,67.8444,67.13399999999997,68.744
+Remining after every operation,Remine-UUT-R,LEVIATHAN,Remine-own-UUT-reuse,5,26.331200000000003,25.962,26.654999999999998
+Remining after every operation,Remine-UUT-R,FIFA,Remine-own-UUT-reuse,5,320.77239999999995,319.1599999999999,323.52099999999996
+Remining after every operation,Remine-UUT-R,KOSARAK,Remine-own-UUT-reuse,5,281.0168,276.04,284.524
+Remining after every operation,Remine-UUT-R,DUNNHUMBY,Remine-own-UUT-reuse,5,125.28219999999999,122.19700000000002,135.09799999999996

@@ -158,7 +158,7 @@ def examples_table(stale_dir, out, put):
     put("ORII_examples_leave", int((ex["kind"] == "leave by removal").sum()), src)
     put("ORII_examples_enter", int((ex["kind"] == "enter by threshold").sum()), src)
     lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{3pt}", "\\footnotesize",
-             "\\caption{Patterns leaving and entering the result on SC11}\\label{tab:orii_examples}",
+             "\\caption{Patterns leaving and entering the result on the retail log}\\label{tab:orii_examples}",
              "\\begin{tabularx}{\\textwidth}{@{}ll>{\\raggedright\\arraybackslash}Xrr@{}}\\toprule",
              "Change & Day & Pattern & Utility & Threshold \\\\\\midrule"]
     for r in ex.itertuples():

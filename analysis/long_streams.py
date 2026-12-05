@@ -483,6 +483,11 @@ def main(argv=None):
             put(f"{b}_stream_s_runs", f"{r['run_total_s_min']:.2f} to {r['run_total_s_max']:.2f}", src)
         if pd.notna(r.get("stream_s_mean")):
             put(f"{b}_stream_s", f"{r['stream_s_mean']:.2f} ({r['stream_s_min']:.2f} to {r['stream_s_max']:.2f})", src)
+            if r["arm"] == METHOD:
+                # the time of the stream summed over its seeds (a seed's time the mean of its runs where there
+                # are several), printed as the runtime tables print a time
+                total = r["stream_s_mean"] * r["seeds"]
+                put(f"{b}_stream_s_total", f"{total:,.{mf.pm_digits(total)}f}", src)
         for q in ("median", "p95", "p99", "max"):
             if pd.notna(r.get(f"latency_ms_{q}")):
                 put(f"{b}_latency_ms_{q}", f"{r[f'latency_ms_{q}']:.3f}", src)

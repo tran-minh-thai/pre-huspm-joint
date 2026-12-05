@@ -1,0 +1,33 @@
+997f146cab34a8dbf04aaec78a38c6ccbbc1304520046ab28239fe2dba3d9004  datasets/ONLINERETAIL_seq.txt
+budgets: 3,000,000,000 candidates, 180 s per probe, 900 s per level
+replayed database: D_init is ONLINERETAIL_seq.txt (12,444 sequences), the whole database ONLINERETAIL_final_seq.txt (12,453)
+
+=== ONLINERETAIL | D_init | |D|=12,444 | TSU=938,460,359 ===
+       uut     patterns         ms  status
+   0.01540            0        546  ok
+   0.01560            0        149  ok
+   0.01580            0        123  ok
+   0.01590            0        110  ok
+   0.01595            0        105  ok
+   0.01220      >budget     193446  abandoned:time
+   0.01240      >budget     229959  abandoned:time
+   0.01232      >budget      96822  abandoned:oom
+   0.01248      >budget      77572  abandoned:oom
+   0.01264      >budget      48908  abandoned:oom
+   0.01272      >budget      40673  abandoned:oom
+   0.01276      >budget      45901  abandoned:oom
+
+-> ~/work/orii-probe/units/out-near/thresholds-thaitms-macbook-pro.local.csv
+dataset,scope,level,target_patterns,uut,patterns,probes,mine_ms,status
+ONLINERETAIL,D_init,grid,,0.015400,0,1,546,ok
+ONLINERETAIL,D_init,grid,,0.015600,0,1,149,ok
+ONLINERETAIL,D_init,grid,,0.015800,0,1,123,ok
+ONLINERETAIL,D_init,grid,,0.015900,0,1,110,ok
+ONLINERETAIL,D_init,grid,,0.015950,0,1,105,ok
+ONLINERETAIL,D_init,grid,,0.012200,-1,1,193446,abandoned:time
+ONLINERETAIL,D_init,grid,,0.012400,-1,1,229959,abandoned:time
+ONLINERETAIL,D_init,grid,,0.012320,-1,1,96822,abandoned:oom
+ONLINERETAIL,D_init,grid,,0.012480,-1,1,77572,abandoned:oom
+ONLINERETAIL,D_init,grid,,0.012640,-1,1,48908,abandoned:oom
+ONLINERETAIL,D_init,grid,,0.012720,-1,1,40673,abandoned:oom
+ONLINERETAIL,D_init,grid,,0.012760,-1,1,45901,abandoned:oom

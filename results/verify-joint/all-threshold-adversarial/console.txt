@@ -1,0 +1,266 @@
+
+=== SIGN | UUT=0.065911 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <26 117 132 144 245 253> u=47341.0 (L_r=47350.9)
+  op  1 delete n=13    path=direct after=init          ref=474 got=474 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=1     path=direct after=delete/direct ref=485 got=485 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=1     path=direct after=insert/direct ref=487 got=487 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=1     path=rescan after=modify/direct ref=485 got=485 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <26 117 139 143 245> u=57674.0 (L_r=46141.8)
+  op  5 delete n=12    path=rescan after=insert/rescan ref=512 got=512 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <1 132 143 144 245 253> u=55728.0 (L_r=44593.3)
+  op  6 insert n=1     path=rescan after=delete/rescan ref=509 got=509 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <9 27 245> u=55876.0 (L_r=44712.7)
+  op  7 modify n=1     path=rescan after=insert/rescan ref=523 got=523 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <27 117 139 143 245> u=55840.0 (L_r=44763.6)
+  op  8 insert n=2     path=rescan after=modify/rescan ref=514 got=514 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <1 118 132 143 245> u=56290.0 (L_r=45046.5)
+  op  9 delete n=11    path=rescan after=insert/rescan ref=519 got=519 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <27 35 245 253> u=54390.0 (L_r=43518.5)
+  op 10 insert n=1     path=rescan after=delete/rescan ref=515 got=515 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <17 18 26 245> u=54539.0 (L_r=43649.2)
+  op 11 modify n=1     path=rescan after=insert/rescan ref=518 got=518 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <1 110 143 245 253> u=54653.0 (L_r=43747.3)
+  op 12 insert n=1     path=rescan after=modify/rescan ref=515 got=515 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <118 144 245 253> u=54815.0 (L_r=43862.9)
+  op 13 delete n=12    path=rescan after=insert/rescan ref=561 got=561 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <17 27 132 143 245> u=52875.0 (L_r=42349.1)
+  op 14 insert n=1     path=rescan after=delete/rescan ref=558 got=558 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 11 rescans: <8 27 117 143 245> u=53136.0 (L_r=42513.7)
+  op 15 modify n=1     path=rescan after=insert/rescan ref=566 got=566 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 12 rescans: <26 27 132 143 144 245> u=53087.0 (L_r=42471.9)
+  op 16 insert n=1     path=rescan after=modify/rescan ref=565 got=565 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== LEVIATHAN | UUT=0.015530 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <18 17 40> u=63329.0 (L_r=63456.5)
+  op  1 delete n=112   path=direct after=init          ref=109 got=109 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=2     path=direct after=delete/direct ref=109 got=109 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=2     path=direct after=insert/direct ref=111 got=111 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=1     path=direct after=modify/direct ref=112 got=112 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  5 delete n=102   path=direct after=insert/direct ref=117 got=117 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  6 insert n=2     path=rescan after=delete/direct ref=117 got=117 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <18 8 18 8 18> u=73818.0 (L_r=59273.1)
+  op  7 modify n=2     path=rescan after=insert/rescan ref=117 got=117 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <18 71 8> u=73822.0 (L_r=59279.6)
+  op  8 insert n=3     path=rescan after=modify/rescan ref=117 got=117 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <18 71 8> u=73822.0 (L_r=59330.4)
+  op  9 delete n=110   path=rescan after=insert/rescan ref=127 got=127 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <29 8 18 8> u=71105.0 (L_r=57346.6)
+  op 10 insert n=2     path=rescan after=delete/rescan ref=126 got=126 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <8 17 8 18> u=71712.0 (L_r=57380.1)
+  op 11 modify n=3     path=rescan after=insert/rescan ref=125 got=125 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <40 71 8> u=71729.0 (L_r=57395.1)
+  op 12 insert n=2     path=rescan after=modify/rescan ref=124 got=124 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <18 8 17> u=71768.0 (L_r=57479.5)
+  op 13 delete n=116   path=rescan after=insert/rescan ref=132 got=132 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <40 71 8> u=69371.0 (L_r=55558.9)
+  op 14 insert n=1     path=rescan after=delete/rescan ref=131 got=131 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <18 17 8 18> u=69460.0 (L_r=55609.9)
+  op 15 modify n=3     path=rescan after=insert/rescan ref=132 got=132 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <40 71 8> u=69371.0 (L_r=55622.6)
+  op 16 insert n=1     path=rescan after=modify/rescan ref=132 got=132 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== BIBLE | UUT=0.022895 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <356 10 46 125> u=338099.0 (L_r=338147.3)
+  op  1 delete n=674   path=direct after=init          ref=238 got=238 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=10    path=direct after=delete/direct ref=236 got=236 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=10    path=direct after=insert/direct ref=236 got=236 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=12    path=direct after=modify/direct ref=236 got=236 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  5 delete n=613   path=direct after=insert/direct ref=245 got=245 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  6 insert n=15    path=rescan after=delete/direct ref=245 got=245 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <356 10 125> u=395480.0 (L_r=316464.6)
+  op  7 modify n=10    path=rescan after=insert/rescan ref=245 got=245 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <46 10 46 10 10 46> u=395667.0 (L_r=316563.3)
+  op  8 insert n=12    path=rescan after=modify/rescan ref=245 got=245 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <46 10 46 10 10 46> u=395965.0 (L_r=316822.9)
+  op  9 delete n=739   path=rescan after=insert/rescan ref=269 got=269 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <356 10 46 31 46 10> u=380876.0 (L_r=306248.3)
+  op 10 insert n=18    path=rescan after=delete/rescan ref=269 got=269 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <356 10 46 31 46 10> u=380876.0 (L_r=306507.1)
+  op 11 modify n=15    path=rescan after=insert/rescan ref=269 got=269 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <356 10 46 31 46 10> u=380876.0 (L_r=306455.6)
+  op 12 insert n=14    path=rescan after=modify/rescan ref=269 got=269 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <356 31 121> u=381322.0 (L_r=306697.0)
+  op 13 delete n=566   path=rescan after=insert/rescan ref=272 got=272 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <356 31 46 10 46> u=369568.0 (L_r=296472.9)
+  op 14 insert n=11    path=rescan after=delete/rescan ref=271 got=271 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <356 738 46 10 10> u=370691.0 (L_r=296704.5)
+  op 15 modify n=9     path=rescan after=insert/rescan ref=271 got=271 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <46 10 10 46 46> u=370736.0 (L_r=296753.4)
+  op 16 insert n=21    path=rescan after=modify/rescan ref=270 got=270 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== BMS1 | UUT=0.013597 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <34885> u=36294.0 (L_r=36809.5)
+  op  1 delete n=971   path=direct after=init          ref=22 got=22 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=6     path=direct after=delete/direct ref=22 got=22 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=3     path=direct after=insert/direct ref=22 got=22 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=6     path=rescan after=modify/direct ref=22 got=22 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <10311 10315> u=44191.0 (L_r=35657.4)
+  op  5 delete n=1020  path=rescan after=insert/rescan ref=23 got=23 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <12739> u=41440.0 (L_r=34466.2)
+  op  6 insert n=2     path=rescan after=delete/rescan ref=23 got=23 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <12739> u=42254.0 (L_r=34482.3)
+  op  7 modify n=6     path=rescan after=insert/rescan ref=23 got=23 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <12739> u=42994.0 (L_r=34496.3)
+  op  8 insert n=2     path=rescan after=modify/rescan ref=24 got=24 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <10295 10315> u=39650.0 (L_r=34512.9)
+  op  9 delete n=914   path=rescan after=insert/rescan ref=23 got=23 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <12739> u=40922.0 (L_r=33360.3)
+  op 10 insert n=3     path=rescan after=delete/rescan ref=23 got=23 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <12739> u=41292.0 (L_r=33376.1)
+  op 11 modify n=4     path=rescan after=insert/rescan ref=24 got=24 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <10295 10315> u=39806.0 (L_r=33388.9)
+  op 12 insert n=3     path=rescan after=modify/rescan ref=24 got=24 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <10295 10315> u=40326.0 (L_r=33406.3)
+  op 13 delete n=961   path=rescan after=insert/rescan ref=25 got=25 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <12683> u=36400.0 (L_r=32218.6)
+  op 14 insert n=5     path=rescan after=delete/rescan ref=25 got=25 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 11 rescans: <12683> u=37080.0 (L_r=32235.3)
+  op 15 modify n=3     path=rescan after=insert/rescan ref=25 got=25 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 12 rescans: <12683> u=37240.0 (L_r=32249.6)
+  op 16 insert n=7     path=rescan after=modify/rescan ref=24 got=24 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== FIFA | UUT=0.059637 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <147 90> u=1032268.0 (L_r=1032276.7)
+  op  1 delete n=510   path=direct after=init          ref=29 got=29 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=13    path=direct after=delete/direct ref=30 got=30 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=14    path=direct after=insert/direct ref=31 got=31 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=12    path=direct after=modify/direct ref=31 got=31 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  5 delete n=531   path=direct after=insert/direct ref=43 got=43 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  6 insert n=17    path=rescan after=delete/direct ref=44 got=44 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <2 31 68> u=1212645.0 (L_r=971570.2)
+  op  7 modify n=16    path=rescan after=insert/rescan ref=46 got=46 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <46 15 90> u=1215412.0 (L_r=972387.0)
+  op  8 insert n=14    path=rescan after=modify/rescan ref=47 got=47 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <155 31> u=1212774.0 (L_r=974635.4)
+  op  9 delete n=430   path=rescan after=insert/rescan ref=67 got=67 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <155 2 90 31> u=1177042.0 (L_r=942123.8)
+  op 10 insert n=15    path=rescan after=delete/rescan ref=70 got=70 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <46 155 90 57> u=1179325.0 (L_r=944309.0)
+  op 11 modify n=9     path=rescan after=insert/rescan ref=72 got=72 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <46 2 31 117> u=1178046.0 (L_r=945453.9)
+  op 12 insert n=12    path=rescan after=modify/rescan ref=72 got=72 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <46 2 31 117> u=1183062.0 (L_r=947566.3)
+  op 13 delete n=363   path=rescan after=insert/rescan ref=96 got=96 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <46 47 2 31> u=1141489.0 (L_r=915929.0)
+  op 14 insert n=10    path=rescan after=delete/rescan ref=96 got=96 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <17 46 2 90> u=1146117.0 (L_r=917919.8)
+  op 15 modify n=13    path=rescan after=insert/rescan ref=99 got=99 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <46 90 31 181> u=1147252.0 (L_r=918372.2)
+  op 16 insert n=12    path=rescan after=modify/rescan ref=101 got=101 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== KOSARAK | UUT=0.025000 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <11 6 3 64> u=3762982.0 (L_r=3870842.5)
+  op  1 delete n=17560 path=direct after=init          ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=69    path=direct after=delete/direct ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=73    path=direct after=insert/direct ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=78    path=direct after=modify/direct ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  5 delete n=17458 path=direct after=insert/direct ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  6 insert n=88    path=rescan after=delete/direct ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <1 64> u=4385447.0 (L_r=3625859.6)
+  op  7 modify n=42    path=rescan after=insert/rescan ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <1 64> u=4413087.0 (L_r=3628743.7)
+  op  8 insert n=58    path=rescan after=modify/rescan ref=9 got=9 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <1 64> u=4450734.0 (L_r=3631924.8)
+  op  9 delete n=17116 path=rescan after=insert/rescan ref=10 got=10 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <1 6 64> u=4180870.0 (L_r=3510856.5)
+  op 10 insert n=40    path=rescan after=delete/rescan ref=10 got=10 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <1 6 64> u=4207505.0 (L_r=3513859.2)
+  op 11 modify n=55    path=rescan after=insert/rescan ref=10 got=10 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <1 6 64> u=4237400.0 (L_r=3516649.4)
+  op 12 insert n=42    path=rescan after=modify/rescan ref=10 got=10 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <1 6 64> u=4268265.0 (L_r=3519745.4)
+  op 13 delete n=17026 path=rescan after=insert/rescan ref=11 got=11 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <11 6 3 64> u=3761511.0 (L_r=3402392.0)
+  op 14 insert n=58    path=rescan after=delete/rescan ref=11 got=11 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <11 6 3 64> u=3791486.0 (L_r=3405373.2)
+  op 15 modify n=87    path=rescan after=insert/rescan ref=11 got=11 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <11 6 3 64> u=3838096.0 (L_r=3407679.9)
+  op 16 insert n=75    path=rescan after=modify/rescan ref=11 got=11 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== C8T1S5I8N5K | UUT=0.001132 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <(6352 12784 14528 20020 27243 29424 31075 32810 43496)> u=21498.0 (L_r=21498.2)
+  op  1 delete n=806   path=direct after=init          ref=7150 got=7150 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=1     path=direct after=delete/direct ref=7754 got=7754 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=1     path=rescan after=insert/direct ref=8583 got=8583 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <(11870 13282 14864 23153 42190 50075 67533)> u=25982.0 (L_r=20785.7)
+  op  4 insert n=1     path=rescan after=modify/rescan ref=8842 got=8842 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <(11325 12784 15636 20020 29424 32810 34884 42667 43496)> u=25984.0 (L_r=20787.7)
+  op  5 delete n=792   path=rescan after=insert/rescan ref=9240 got=9240 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <(6352 14528 20020 29424 32810 34884 42667 43496 55826)> u=25117.0 (L_r=20094.3)
+  op  6 insert n=1     path=rescan after=delete/rescan ref=11048 got=11048 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <(9471 13295 14864 42449 50075)> u=25122.0 (L_r=20098.0)
+  op  7 modify n=1     path=rescan after=insert/rescan ref=11496 got=11496 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <(6352 11325 15636 27243 32810 34884 42667 55570 55826)> u=25123.0 (L_r=20098.5)
+  op  8 insert n=1     path=rescan after=modify/rescan ref=13367 got=13367 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <(6352 12784 14528 20020 29424 32810 55570)> u=25125.0 (L_r=20100.5)
+  op  9 delete n=764   path=rescan after=insert/rescan ref=14598 got=14598 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <(7308 18367 19905 26499 38904 41834 46488 55567)> u=24287.0 (L_r=19429.8)
+  op 10 insert n=1     path=rescan after=delete/rescan ref=14603 got=14603 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <(6352 12784 14528 15636 20020 27243 31075 42667 43496 55826)> u=24288.0 (L_r=19431.2)
+  op 11 modify n=1     path=rescan after=insert/rescan ref=16705 got=16705 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <(14864 42190 42449 45325 50075 67533)> u=24292.0 (L_r=19433.9)
+  op 12 insert n=1     path=rescan after=modify/rescan ref=16938 got=16938 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <(11325 14528 20020 27243 32810 34884 55826)> u=24293.0 (L_r=19435.0)
+  op 13 delete n=712   path=rescan after=insert/rescan ref=18426 got=18426 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 11 rescans: <(7052 9810 10941 26783 32945 40925 50589)> u=23482.0 (L_r=18785.8)
+  op 14 insert n=1     path=rescan after=delete/rescan ref=18511 got=18511 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 12 rescans: <(12784 15636 20020 27243 29424 31075 34884 42667)> u=23485.0 (L_r=18788.6)
+  op 15 modify n=1     path=rescan after=insert/rescan ref=20140 got=20140 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 13 rescans: <(14528 20020 29424 32810 42667 55826)> u=23487.0 (L_r=18790.0)
+  op 16 insert n=1     path=rescan after=modify/rescan ref=21296 got=21296 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== TAFENG | UUT=0.003557 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  no target: the reference mine ran out of heap
+  target after 0 rescans: <> u=0.0 (L_r=15844337.0)
+  op  1 delete n=1070  path=direct after=init          ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=3     path=direct after=delete/direct ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=3     path=direct after=insert/direct ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=3     path=direct after=modify/direct ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  5 delete n=928   path=direct after=insert/direct ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  6 insert n=3     path=direct after=delete/direct ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  7 modify n=2     path=direct after=insert/direct ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  8 insert n=3     path=direct after=modify/direct ref=6 got=6 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  9 delete n=823   path=direct after=insert/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op 10 insert n=8     path=direct after=delete/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op 11 modify n=4     path=direct after=insert/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op 12 insert n=6     path=direct after=modify/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op 13 delete n=927   path=direct after=insert/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op 14 insert n=3     path=direct after=delete/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op 15 modify n=3     path=direct after=insert/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op 16 insert n=1     path=direct after=modify/direct ref=4 got=4 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+=== DUNNHUMBY | UUT=0.001464 | r_l=0.80 | rule=JOINT | 16 operations | budget share 1/6 ===
+  target after 0 rescans: <29527 25648> u=40124100.0 (L_r=40260559.7)
+  op  1 delete n=656   path=direct after=init          ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  2 insert n=1     path=direct after=delete/direct ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  3 modify n=1     path=direct after=insert/direct ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  op  4 insert n=1     path=rescan after=modify/direct ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 1 rescans: <25648 29527> u=46211500.0 (L_r=38926448.7)
+  op  5 delete n=640   path=rescan after=insert/rescan ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 2 rescans: <25648 29527> u=46211500.0 (L_r=37627512.4)
+  op  6 insert n=1     path=rescan after=delete/rescan ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 3 rescans: <25648 29527> u=46266400.0 (L_r=37630707.9)
+  op  7 modify n=1     path=rescan after=insert/rescan ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 4 rescans: <25648 29527> u=46311300.0 (L_r=37630906.1)
+  op  8 insert n=1     path=rescan after=modify/rescan ref=17 got=17 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 5 rescans: <25648 29527> u=46356200.0 (L_r=37636926.8)
+  op  9 delete n=647   path=rescan after=insert/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 6 rescans: <14915> u=42413700.0 (L_r=36376027.0)
+  op 10 insert n=1     path=rescan after=delete/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 7 rescans: <14915> u=42453600.0 (L_r=36379904.5)
+  op 11 modify n=1     path=rescan after=insert/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 8 rescans: <14915> u=42493500.0 (L_r=36381223.3)
+  op 12 insert n=1     path=rescan after=modify/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 9 rescans: <14915> u=42533400.0 (L_r=36383852.3)
+  op 13 delete n=640   path=rescan after=insert/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 10 rescans: <14915> u=42533400.0 (L_r=35168278.2)
+  op 14 insert n=1     path=rescan after=delete/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 11 rescans: <14915> u=42573300.0 (L_r=35171351.9)
+  op 15 modify n=1     path=rescan after=insert/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+  target after 12 rescans: <14915> u=42613200.0 (L_r=35171733.4)
+  op 16 insert n=1     path=rescan after=modify/rescan ref=18 got=18 missing=0 extra=0 maxUtilGap=0.000000  OK
+
+operations by kind/path: {delete/direct=16, delete/rescan=20, insert/direct=20, insert/direct after direct delete=12, insert/direct after direct modify=8, insert/rescan=52, modify/direct=11, modify/rescan=25, rescan mined at UUT=97}
+databases stopped by the heap: 0
+mismatching operations: 0
+verification.csv -> results/verify-joint/all-threshold-adversarial/verification.csv

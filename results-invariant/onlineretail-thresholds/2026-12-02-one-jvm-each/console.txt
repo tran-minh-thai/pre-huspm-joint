@@ -1,0 +1,13 @@
+997f146cab34a8dbf04aaec78a38c6ccbbc1304520046ab28239fe2dba3d9004  datasets/ONLINERETAIL_seq.txt
+--- one JVM: 0.0152
+   0.01520            1        495  ok
+--- one JVM: 0.0122
+   0.01220      >budget     180012  abandoned:time
+--- one JVM: 0.01232
+   0.01232      >budget     184226  abandoned:time
+--- one JVM: 0.0124
+   0.01240      >budget     196738  abandoned:time
+--- one JVM: 0.0126
+   0.01260      >budget     207446  abandoned:time
+--- one JVM: 0.0128
+   0.01280         6357      54997  ok

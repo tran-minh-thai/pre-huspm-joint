@@ -27,6 +27,7 @@ make_figures.main() calls export_all(). Writes:
 """
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -1145,6 +1146,7 @@ def fidelity_keys(put, summ, inc, src="table_PreHUSPM_fidelity.csv"):
 # ------------------------------------------------------------------------------ verification
 VERIFY_DIR = os.path.join(mf.DATA_DIR, "verify-joint")
 CAPTION_RUNS = []          # (key, account of the runs behind a table's means), filled as the tables are written
+SC2_RUNTIME_CELLS = []     # (part, database, arm) -> n, mean, min, max of the SC2 runtime table, filled by sc2_tex
 DATA_AVAILABILITY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_availability.json")
 
 
@@ -1964,25 +1966,70 @@ def sc2_tex(totals, region, reps=None):
     if not any((d, a) in T for d in order for a in lower[2:]):
         lower = []        # no finished arm of Remine-HUSP-ULL or Remine-HUSP-SP: the upper part alone
     every = upper + lower
-    # The two parts are two tabulars over the text width, so that the four columns of the upper part
-    # are wide enough for their headings on one line.
+    # One table: a row per method (the incremental methods, then remining after every operation; the
+    # proposal printed once), a column per database. A cell prints the mean of its runs; the spread goes
+    # into the note as the largest standard deviation relative to the mean. The bold of a column marks
+    # its lowest mean over the nine methods, with every cell whose runs overlap those of the lowest (the
+    # rule of the paper, applied to one part).
     flat = {P: "Pre-HUSPM-Joint", "Pre-HUSPM-SWUmax": "Pre-HUSPM-SWUmax", "Pre-HUSPM-TSU": "Pre-HUSPM-TSU",
-            "IncUSP-Miner+": "IncUSP-Miner$^{+}$"}
+            "IncUSP-Miner+": "IncUSP-Miner$^{+}$", REM: "Remine", "Remine-HUSP-ULL": "Remine-HUSP-ULL",
+            "Remine-HUSP-SP": "Remine-HUSP-SP", OWN_UUT: "Remine-UUT", OWN_UUT_REUSE: "Remine-UUT-R"}
+    groups = [("Incremental methods", upper), ("Remining after every operation", [a for a in lower if a != P])]
+    methods = [a for _, arms in groups for a in arms]
+    low = {}
+    for d in order:
+        st = {a: stat(d, a) for a in methods}
+        low.update({(d, a): b for a, b in zip(methods, mf.lowest(
+            [f"{st[a]['mean']:.{mf.pm_digits(st[a]['mean'])}f}" if st[a] else None for a in methods],
+            [(st[a]["min"], st[a]["max"], st[a]["n"]) if st[a] else None for a in methods],
+            [st[a]["mean"] if st[a] else None for a in methods]))})
+    stopped = {}
 
-    def part(title, arms, lab):
-        return ([f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * len(arms)}@{{}}}}\\toprule",
-                 f"\\multicolumn{{{len(arms) + 1}}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\",
-                 "Database & " + " & ".join(lab[a] for a in arms) + " \\\\\\midrule"]
-                + [f"{d} & " + " & ".join(row(d, arms)) + " \\\\" for d in order]
-                + ["\\bottomrule\\end{tabular*}"])
+    def cell(d, a):
+        r, st_ = T.get((d, a)), stat(d, a)
+        if r is None:
+            return "--"
+        if st_ is None:
+            why = "stopped" if r.get("first_failure") == "Skip" else str(r.get("first_failure"))
+            stopped[(d, a)] = (why, int(r["increments_done"]), int(r["increments"]))
+            return f"{why}$^{{\\ddagger}}$"
+        x = f"{st_['mean']:,.{mf.pm_digits(st_['mean'])}f}"
+        x = f"\\textbf{{{x}}}" if low[(d, a)] else x
+        return x + (mf.ONE_RUN if st_["n"] == 1 else "")
 
-    body = part("Incremental methods", upper, flat)
-    if lower:
-        body += ["\\par\\medskip"] + part("Remining after every operation", lower, label)
+    body = []
+    for title, arms in groups:
+        body.append(f"\\multicolumn{{{len(order) + 1}}}{{@{{}}l}}{{\\emph{{{title}}}}} \\\\")
+        body += [f"{flat[a]} & " + " & ".join(cell(d, a) for d in order) + " \\\\" for a in arms]
+    # the statistics behind every cell, at full precision, in the order of the table (n = 0 for a cell that
+    # did not finish, which takes no part in the bold): checked on the manuscript by tools/check_bold.py
+    SC2_RUNTIME_CELLS[:] = [dict(group=title, label=flat[a], dataset=d, arm=a, n=st_.get("n", 0),
+                                 mean=st_.get("mean", np.nan), min=st_.get("min", np.nan), max=st_.get("max", np.nan))
+                            for title, arms in groups for a in arms for d in order for st_ in [stat(d, a) or {}]]
+    rel = [100 * x["std"] / x["mean"] for x in (stat(d, a) for d in order for a in methods)
+           if x and x["n"] >= 2 and x["mean"] > 0]
+    # an upper bound, so rounded up to one decimal
+    worst = math.ceil(max(rel) * 10 - 1e-9) / 10
+    CAPTION_RUNS.append(("SC2_time_table_max_relative_sd_pct", f"{worst:.1f}"))
+    note = [f"Standard deviations at most {worst:.1f}\\% of the mean."]
+    if any(mf.ONE_RUN in b for b in body):
+        note.append(f"{mf.ONE_RUN}\\,One run.")
+    if stopped:
+        counts = {(n, m) for _, n, m in stopped.values()}
+        if len(counts) != 1:
+            raise ValueError(f"table_SC2_runtime.tex: stopped cells with different counts {sorted(counts)}")
+        n, m = counts.pop()
+        note.append(f"$^{{\\ddagger}}$\\,Stopped after {n} of the {m} increments.")
+    caption('Runtime (s) of the insertion streams over 100 increments', every, 'SC2_time_table_runs', bare=True)
     runtime_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
-                             f"\\caption{{{caption('Runtime (s) of SC2 over 100 increments', every, 'SC2_time_table_runs', bare=True)}}}\\label{{tab:sc2_time}}",
-                             "\\setlength{\\tabcolsep}{2pt}", "\\footnotesize"]
-                            + body + ["\\end{table}", ""])
+                             "\\caption{Runtime (s) of the insertion streams over 100 increments}\\label{tab:sc2_time}",
+                             # 1.5 pt is 0.68 pt wider than the text with the class fonts (measured)
+                             "\\setlength{\\tabcolsep}{1pt}", "\\footnotesize",
+                             f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * len(order)}@{{}}}}\\toprule",
+                             "Method & " + " & ".join(order) + " \\\\\\midrule"]
+                            + body + ["\\bottomrule\\end{tabular*}",
+                                      "\\par\\smallskip\\raggedright " + " ".join(note),
+                                      "\\end{table}", ""])
     def rescans(d):
         v = [str(int(op.loc[d, c])) for c in ("rescans", "rescans_swumax", "rescans_tsu")]
         cells = " & ".join(f"\\textbf{{{x}}}" if b else x for x, b in zip(v, mf.lowest(v)))
@@ -1997,7 +2044,7 @@ def sc2_tex(totals, region, reps=None):
             f"{100 * op.loc[d, 'ratio_median']:.0f} & {int(op.loc[d, 'within_budget'])} & {rescans(d)} \\\\"
             for d in order]
     rule_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
-                          "\\caption{Rescan rule in SC2}\\label{tab:sc2_rule}",
+                          "\\caption{Rescan rule on the insertion streams}\\label{tab:sc2_rule}",
                           # ten columns: at 4pt the table is 7pt wider than the text (measured)
                           "\\setlength{\\tabcolsep}{3pt}",
                           "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrr}\\toprule",
@@ -2011,7 +2058,8 @@ def sc2_tex(totals, region, reps=None):
                                    "\\par\\smallskip Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$. "
                                    "Selection: rescans of the threshold selection (of them at the threshold).",
                                    "\\end{table}", ""])
-    return "\n".join(mf.one_run_note(runtime_tex.split("\n"))), rule_tex
+    # the note of the runtime table is written with it (one run, stopped, spread)
+    return runtime_tex, rule_tex
 
 
 def sc7_static_runtime(put, t7):
@@ -2382,7 +2430,7 @@ def mixed_pooled(put, out):
     <SC>_<DB>_stream_pooled_proposal_over_<arm> and <SC>_<DB>_<kind>_pooled_<arm>_over_proposal,
     with _seeds and _seed_range, and ranges over the databases of a scenario, over the databases
     other than TAFENG, and over the three scenarios."""
-    rows = []
+    rows, prop_s = [], {}
     for sc in ("SC6", "SC6D", "SC6B"):
         df = mf.load_scenario(sc, replicates=True, windows=True)
         if df is None:
@@ -2413,6 +2461,10 @@ def mixed_pooled(put, out):
                         continue
                     sp, sa = float(tp[seeds].sum()), float(ta[seeds].sum())
                     if kind == "stream":
+                        # the proposal's time over the seeds of the ratio, the same for every arm of the row
+                        # (checked where the keys are written)
+                        prop_s.setdefault((sc, d), set()).add((tuple(seeds), round(sp, 9)))
+                    if kind == "stream":
                         pooled, per = sp / sa, [tp[r] / ta[r] for r in seeds]
                     else:
                         pooled, per = sa / sp, [ta[r] / tp[r] for r in seeds]
@@ -2429,6 +2481,13 @@ def mixed_pooled(put, out):
     mf.write_csv(t, path)
     src = "table_SC6_pooled.csv"
     name = lambda kind, arm: "stream_pooled_proposal_over_" + arm if kind == "stream" else f"{kind}_pooled_{arm}_over_proposal"
+    for (sc, d), v in prop_s.items():
+        if len(v) != 1:
+            raise ValueError(f"{sc} {d}: the arms of the row divide by the proposal's time over different seeds {sorted(v)}")
+        (seeds, sp), = v
+        sp = sp / 1000.0                                  # the operation times are in ms
+        put(f"{sc}_{d}_stream_proposal_s_total", f"{sp:,.{mf.pm_digits(sp)}f}", src)
+        put(f"{sc}_{d}_stream_proposal_s_total_seeds", str(len(seeds)), src)
     for r in t.itertuples():
         base = f"{r.scenario}_{r.dataset}_{name(r.kind, r.arm)}"
         put(base, f"{r.pooled:.3f}", src)
@@ -3864,14 +3923,15 @@ def datasets_table(put, out):
                      f"the second of the four thresholds {sweep}")
     two = lambda a, b: f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
     lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{1.5pt}", "\\footnotesize",
-             "\\caption{Databases and the thresholds of SC1 and SC3}\\label{tab:datasets}",
+             "\\caption{Databases and the thresholds of the single mines}\\label{tab:datasets}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrrrr@{}}\\toprule",
              " & & & & & & & & \\multicolumn{4}{c@{}}{$\\UUT$ (\\%)} \\\\\\cmidrule(l){9-12}",
              f"Database & $|D|$ & $|I|$ & {two('Elem./', 'seq.')} & {two('Items/', 'seq.')} & "
              f"{two('Items/', 'elem.')} & $\\TU(D)$ & $|D_{{\\mathrm{{init}}}}|$ & & default & & \\\\\\midrule"]
     for r in t.itertuples():
         tu = f"{int(half_up(r.total_utility, 0)):,}"
-        mark = {"measured": "$^{\\ast}$", "replayed": "$^{\\dagger}$"}.get(r.utilities, "")
+        # the source of the utilities is stated in the text; only the retail log is marked
+        mark = {"replayed": "$^{\\dagger}$"}.get(r.utilities, "")
         lines.append(f"{r.dataset}{mark} & {r.sequences:,} & {r.items:,} & {half_up(r.elements_per_sequence)} & "
                      f"{half_up(r.avg_length)} & {half_up(r.items_per_element)} & {tu} & {r.d_init:,} & "
                      + " & ".join(pct4(f"{v:.6f}") for v in mf.DATASETS[r.dataset]["sweep"]) + " \\\\")
@@ -3883,14 +3943,15 @@ def datasets_table(put, out):
         put(f"{b}_elements_per_sequence", half_up(r.elements_per_sequence), src)
         put(f"{b}_items_per_element", half_up(r.items_per_element), src)
         put(f"{b}_total_utility", tu, src)
+        put(f"{b}_sequences_after_dinit", f"{r.sequences - r.d_init:,}", src)
     lines[-1] = lines[-1] + "\\bottomrule"
     lines += ["\\end{tabular*}",
-              "\\par\\smallskip $^{\\ast}$\\,measured utilities; others generated (seed 42)."
-              + ("\\\\ $^{\\dagger}$\\,measured prices, quantities 1; SC11 only, $|D|$ after its last day."
+              "\\par\\smallskip "
+              + ("$^{\\dagger}$\\,Retail log only; $|D|$ after its last day. "
                  if (t["utilities"] == "replayed").any() else "")
               # SC1 and SC3 sweep the four thresholds; every other scenario mines at the default
               # (AutomatedExperimentRunner: ds.suSweep in SC1 and SC3 only, ds.defaultSu elsewhere)
-              + "\\\\ $\\UUT$: thresholds of SC1 and SC3; the other scenarios use the default.",
+              + "$\\UUT$: thresholds of the single mines; the streams use the default.",
               "\\end{table}", ""]
     open(os.path.join(out, "table_databases.tex"), "w", encoding="utf-8").write("\n".join(lines))
     for old in ("table_datasets.tex", "table_thresholds.tex"):   # merged into table_databases.tex
@@ -4203,6 +4264,41 @@ def sc2_rescan_gap_keys(put, region, pairs):
         put("SC2_gain_decisions_others_max_dataset", g.idxmax(), src)
 
 
+THRESHOLD_SCAN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "src", "experiments", "ThresholdScan.java")
+
+
+def threshold_probe_keys(put, path=THRESHOLD_SCAN):
+    """The rule that chose the four thresholds of every database, read from experiments.ThresholdScan
+    itself (not restated): the target pattern counts on D_init, the acceptance band, the two budgets at
+    which a probe is abandoned, and the share of the D_init count the whole database must keep. A
+    constant that is not found, or found more than once, stops the run."""
+    src = os.path.relpath(path, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    text = open(path, encoding="utf-8").read()
+
+    def one(pattern):
+        m = re.findall(pattern, text)
+        if len(m) != 1:
+            raise ValueError(f"{src}: {len(m)} matches of {pattern!r}, one expected")
+        return m[0]
+    cand = int(one(r'Long\.getLong\("scan\.maxCandidates", ([\d_]+)L\)').replace("_", ""))
+    budget_ms = int(one(r"private static long budgetMs = ([\d_]+)L;").replace("_", ""))
+    traj = float(one(r"TRAJECTORY_MIN_RATIO = ([\d.]+);"))
+    tol = set(re.findall(r"Math\.max\(1, target \* ([\d.]+)\)", text))
+    if len(tol) != 1:
+        raise ValueError(f"{src}: the acceptance band is written as {sorted(tol)}, one value expected")
+    tol = float(tol.pop())
+    targets = re.findall(r'\{"([A-Z0-9]+)",\s+new int\[\]\{([\d, ]+)\}\}', text)
+    if not targets:
+        raise ValueError(f"{src}: no target pattern counts found")
+    put("threshold_probe_candidate_budget", f"{cand:,}", src)
+    put("threshold_probe_time_limit_s", f"{budget_ms // 1000}", src)
+    put("threshold_probe_acceptance_pct", f"{100 * tol:g}", src)
+    put("threshold_probe_trajectory_min_pct", f"{100 * traj:g}", src)
+    for name, counts in targets:
+        put(f"DB_{name}_threshold_target_patterns", "; ".join(f"{int(c):,}" for c in counts.split(",")), src)
+
+
 def export_all(out_dir=None):
     out = out_dir or mf.OUT_DIR
     os.makedirs(out, exist_ok=True)
@@ -4210,6 +4306,7 @@ def export_all(out_dir=None):
 
     def put(key, value, source):
         nums.append(dict(key=key, value=value, source=source))
+    threshold_probe_keys(put)
 
     summ, geo = static_tables()
     mf.write_csv(summ, os.path.join(out, "table_static_summary.csv"))
@@ -4733,6 +4830,8 @@ def export_all(out_dir=None):
                     os.remove(iso_path)
                 print("[not written] table_SC2_rule_isolation.csv: no finished arm of " + ", ".join(ISOLATION_ARMS))
             open(os.path.join(out, "table_SC2_runtime.tex"), "w", encoding="utf-8").write(runtime_tex)
+            # full precision (not mf.write_csv, which rounds): a check compares means and run ranges
+            pd.DataFrame(SC2_RUNTIME_CELLS).to_csv(os.path.join(out, "table_SC2_runtime_cells.csv"), index=False)
             open(os.path.join(out, "table_SC2_rule.tex"), "w", encoding="utf-8").write(rule_tex)
             h = mf.rescan_hypothesis(region)
             put("SC2_prediction", h["verdict"], "table_SC2_operating_region.csv")

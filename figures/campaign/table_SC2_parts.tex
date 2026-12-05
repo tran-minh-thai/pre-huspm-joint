@@ -1,0 +1,19 @@
+\begin{table}[pos=htbp]\centering
+\caption{Single-change arms on the insertion streams}\label{tab:sc2_parts}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Rule} & \multicolumn{2}{c}{Tracking} & Miner & \multicolumn{2}{c}{Floor} & Selection \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}\cmidrule(l){9-9}
+Database & TSU & SWUmax & Tracked & Time & Time & min & $L_{\mathrm{ref}}$ & Time \\\midrule
+SIGN & 1.00 & 1.00 & 59.36 & 1.59 & 3.28 & 1.91 & 2.58 & 1.02 \\
+LEVIATHAN & 1.03 & 1.00 & 56.66 & 1.46 & 2.18 & 1.43 & 2.19 & \textbf{0.75} \\
+FIFA & 1.50 & 1.06 & 1758.64 & 6.57 & 4.00 & 1.23 & 3.20 & 1.02 \\
+BIBLE & 1.22 & 1.00 & 11.97 & 1.08 & 1.56 & 1.20 & 1.63 & 1.00 \\
+KOSARAK & 1.00 & 1.00 & 117.33 & 2.17 & \textbf{0.53} & -- & -- & \textbf{0.44} \\
+C8T1S5I8N5K & 1.26 & 1.04 & 8.49 & 2.38 & 2.32 & 1.02 & 1.06 & \textbf{0.68} \\
+TAFENG & 1.91 & 1.08 & 21.11 & \textbf{0.78} & 1.48 & 1.00 & 1.08 & 1.04 \\
+DUNNHUMBY & 1.00 & 1.06 & 1801.39 & 5.18 & 7.06 & -- & -- & \textbf{0.84} \\
+\bottomrule\end{tabular*}
+\par\smallskip Ratios over the fixed lower threshold, except Miner (over the same test and tracking on the proposed miner). Floor: tracked patterns on increments taken directly.
+\end{table}

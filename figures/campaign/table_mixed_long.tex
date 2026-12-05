@@ -1,0 +1,51 @@
+\begin{table}[pos=htbp]\centering
+\caption{Runtime and time ratios on the mixed streams}\label{tab:mixed}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrrrrrr@{}}\toprule
+Setting & Database & \begin{tabular}[b]{@{}r@{}}Pre-HUSPM-\\Joint (s)\end{tabular} & Remine & \begin{tabular}[b]{@{}r@{}}Remine-\\UUT\end{tabular} & \begin{tabular}[b]{@{}r@{}}Remine-\\UUT-R\end{tabular} & Fixed & $w=5$ & \begin{tabular}[b]{@{}r@{}}PIHUP-\\MOD\end{tabular} & p99 \\\midrule
+\multicolumn{10}{@{}l}{\textit{Short streams (20 operations, 5 seeds)}} \\
+insertion-heavy & SIGN & \textbf{7.14} & 0.523 & 0.904 & 0.926 & 0.702 & 0.711 & 1.005 & -- \\
+ & LEVIATHAN & \textbf{17.7} & 0.712 & 0.978 & 1.011 & 0.856 & 0.828 & 0.993 & -- \\
+ & C8T1S5I8N5K & \textbf{6.55} & 0.585 & 0.852 & 1.017 & 0.691 & 0.690 & 0.896 & -- \\
+ & TAFENG & 6.95 & 0.524 & 0.575 & 0.742 & \textbf{1.155} & -- & 0.684 & -- \\
+ & DUNNHUMBY & \textbf{84.2} & 0.840 & 0.991 & 1.029 & 0.988 & -- & 0.990 & -- \\
+deletion-heavy & SIGN & \textbf{6.44} & 0.544 & 0.907 & 0.918 & 1.039 & 1.003 & 1.030 & -- \\
+ & LEVIATHAN & 13.7 & 0.611 & 0.840 & 0.861 & \textbf{1.198} & \textbf{1.181} & 1.016 & -- \\
+ & C8T1S5I8N5K & \textbf{7.20} & 0.640 & 0.882 & 1.097 & 0.883 & 0.880 & 0.942 & -- \\
+ & TAFENG & \textbf{4.14} & 0.326 & 0.361 & 0.483 & 1.038 & -- & 0.762 & -- \\
+ & DUNNHUMBY & 54.4 & 0.581 & 0.689 & 0.739 & \textbf{1.133} & -- & 0.946 & -- \\
+large deletion & SIGN & \textbf{6.87} & 0.536 & 0.928 & 0.925 & 0.640 & 0.669 & 1.028 & -- \\
+ & LEVIATHAN & \textbf{16.3} & 0.713 & 0.992 & 1.011 & 0.797 & 0.806 & 1.002 & -- \\
+ & C8T1S5I8N5K & \textbf{6.36} & 0.603 & 0.845 & 0.908 & 0.600 & 0.634 & 0.963 & -- \\
+ & TAFENG & 6.63 & 0.578 & 0.633 & 0.867 & \textbf{1.169} & -- & 0.720 & -- \\
+ & DUNNHUMBY & \textbf{77.9} & 0.819 & 1.012 & 1.065 & 0.960 & -- & 0.960 & -- \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Long streams (500 operations, 3 seeds)}} \\
+uniform & SIGN & \textbf{32.4} & 0.157 & 0.251 & 0.264 & 1.015 & 1.003 & -- & 1.541 \\
+ & LEVIATHAN & \textbf{85.5} & 0.215 & 0.296 & 0.304 & 0.999 & 0.997 & -- & 1.341 \\
+ & C8T1S5I8N5K & \textbf{20.5} & 0.129 & 0.200 & 0.238 & 0.987 & 0.995 & -- & 1.565 \\
+ & TAFENG & \textbf{11.5} & 0.059 & 0.064 & 0.089 & 1.021 & 1.028 & -- & 1.069 \\
+ & DUNNHUMBY & 1,329 & 0.823 & 0.866 & 0.919 & 1.083 & \textbf{1.136} & -- & 1.203 \\
+phase change & SIGN & \textbf{24.2} & 0.118 & 0.207 & 0.204 & 1.004 & 0.964 & -- & 1.592 \\
+ & LEVIATHAN & \textbf{58.3} & 0.153 & 0.211 & 0.217 & 1.005 & 1.024 & -- & 1.374 \\
+ & C8T1S5I8N5K & \textbf{15.2} & 0.102 & 0.170 & 0.206 & 1.015 & 0.968 & -- & 1.562 \\
+ & TAFENG & \textbf{8.81} & 0.046 & 0.049 & 0.069 & 1.018 & 1.043 & -- & 1.070 \\
+ & DUNNHUMBY & \textbf{797} & 0.528 & 0.562 & 0.607 & 1.090 & 1.040 & -- & 1.185 \\
+alternating & SIGN & \textbf{21.9} & 0.137 & 0.241 & 0.245 & 0.984 & 1.009 & -- & 1.710 \\
+ & LEVIATHAN & \textbf{49.7} & 0.145 & 0.203 & 0.210 & 1.013 & 1.008 & -- & 1.391 \\
+ & C8T1S5I8N5K & \textbf{13.5} & 0.095 & 0.155 & 0.183 & 1.018 & 1.014 & -- & 1.540 \\
+ & TAFENG & \textbf{7.98} & 0.043 & 0.046 & 0.065 & 1.054 & 1.018 & -- & 1.092 \\
+ & DUNNHUMBY & \textbf{618} & 0.427 & 0.490 & 0.514 & 1.000 & 1.006 & -- & 1.130 \\
+in place & SIGN & \textbf{33.9} & 0.150 & 0.258 & 0.262 & 1.005 & 0.974 & -- & 1.494 \\
+ & LEVIATHAN & \textbf{87.5} & 0.227 & 0.306 & 0.317 & 1.013 & 1.014 & -- & 1.402 \\
+ & C8T1S5I8N5K & \textbf{21.6} & 0.136 & 0.222 & 0.266 & 1.016 & 1.012 & -- & 1.623 \\
+ & TAFENG & \textbf{11.8} & 0.061 & 0.066 & 0.092 & 1.026 & 1.025 & -- & 1.068 \\
+ & DUNNHUMBY & 1,336 & 0.822 & 0.931 & 0.969 & 1.079 & \textbf{1.139} & -- & 1.262 \\
+heavy batches & LEVIATHAN & \textbf{104} & 0.228 & 0.312 & 0.315 & 1.015 & 0.995 & -- & 1.369 \\
+ & C8T1S5I8N5K & \textbf{24.5} & 0.149 & 0.262 & 0.324 & 1.018 & 1.021 & -- & 1.770 \\
+ & TAFENG & \textbf{15.3} & 0.074 & 0.080 & 0.113 & 1.018 & 1.009 & -- & 1.087 \\
+ & DUNNHUMBY & 1,355 & 0.657 & 0.773 & 0.837 & \textbf{1.107} & 1.095 & -- & 1.127 \\
+\bottomrule\end{tabular*}
+\par\smallskip\raggedright Pre-HUSPM-Joint: runtime summed over the seeds; Remine to $w=5$: its time over that of the arm, with Fixed the fixed lower threshold and $w=5$ the window rule; PIHUP-MOD: the joint rule over the rule of PIHUP-MOD at the fixed lower threshold; p99: 99th percentile operation time over that of Remine-UUT-R.
+\end{table}

@@ -1,0 +1,16 @@
+{
+  "command": "bash -c rc=0; for d in SIGN TAFENG C8T1S5I8N5K LEVIATHAN BIBLE KOSARAK FIFA; do java -Xmx20g -Xss64m -cp build-at -Dverify.husps=true -Drepeats=1 -Ddataset.only=$d -Dalgo.only=Pre-HUSPM-Joint-fixed-threshold,Pre-HUSPM-Joint-all-threshold -Dresults.dir=results/verify-joint/husps-sc2-all-threshold/ AutomatedExperimentRunner SC2 || rc=1; done; exit $rc",
+  "path_substitutions": 0,
+  "build_dir": "build-at",
+  "git_commit": "1267d981ee6440b82057175931d643ff53d8fea1",
+  "tree": "src clean, other files modified",
+  "source_sha256": "7d2eac5966245fb1c174924391046ca5117d4c76204a344afd7d335288e7806e",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+  "machine": "ThaiTMs-MacBook-Pro.local",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-02T09:44:50",
+  "end": "2026-12-02T10:21:31",
+  "exit_code": 0
+}

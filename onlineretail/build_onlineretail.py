@@ -24,10 +24,13 @@ on or after the first day of the second sheet are dropped (the build checks the 
 Rows repeated within a sheet are kept: they are recorded lines of the invoice.
 
 Internal utility 1. With the units as internal utility, the largest customer-month of D_init, a
-wholesale order, holds 1.37% of the total utility, and the thresholds at which patterns exist sit
-at its share: 0.014 gives one pattern, 0.013 gives 2,560 subsets of that order, and 0.012 and below
-exceed the search budget, so no threshold passes the cost check at the lower threshold
-(dataset-build probe of 2026-11-25). With every occurrence at one unit the largest sequence holds
+wholesale order, holds 1.37% of the total utility (probe of 2026-11-25, not recorded), and patterns
+appear only near its share. Recorded probe (results-invariant/onlineretail-thresholds/2026-12-02,
+--internal units): on D_init 0.014 gives 1 pattern, 0.013 gives 1,776, and 0.012 and 0.0112 (the
+lower threshold of 0.014) are abandoned at the 180 s limit of experiments.ThresholdScan, so no
+threshold that returns more than one pattern passes the cost check at the lower threshold. (The
+unrecorded probe of 2026-11-25 had noted 2,560 patterns at 0.013 and "the search budget"; the
+recorded one gives 1,776 and the time limit.) With every occurrence at one unit the largest sequence holds
 0.28% and 0.004 to 0.007 give 13 to 2 patterns. A cancellation therefore changes the database when
 it removes a purchase (its units reach zero); one that only lowers the units leaves the sequence as
 it was and yields no operation. Both kinds are counted.
@@ -51,7 +54,8 @@ The log is replayed up to LAST_DAY, 2011-09-30, and the lines after it are dropp
 2011 several customer-months list several hundred products each and overlap, and within a window of
 twelve months their shared subsets reach every threshold at which D_init holds a pattern: the
 database at the end of November 2011 exceeds the search budget at every threshold from 0.0045 to
-0.007, for any exact miner (dataset-build probe of 2026-11-25). Prices, quantities and all counts
+0.007: the candidate budget of 3,000,000,000 from 0.005 to 0.007 and a 24 GB heap at 0.0045, where the
+state after 2011-09-30 gives 10 to 1 patterns (recorded probe, --last-day 2011-11-30). Prices, quantities and all counts
 below use the lines up to LAST_DAY only; the share of cancellation invoices in raw_invoices and
 raw_cancellation_invoices is that of the whole file.
 
@@ -91,6 +95,8 @@ SPLIT = datetime.datetime(2010, 12, 1)          # first instant after D_init
 NAME = "ONLINERETAIL"
 WINDOW_MONTHS = 12                              # months a customer-month stays in the database
 LAST_DAY = datetime.date(2011, 9, 30)           # the last day replayed (see the docstring)
+# Probe variants only (--internal units, --last-day): the database of SC11 is the default of both.
+INTERNAL = "one"                                # "one": every occurrence at one unit; "units": its net units
 
 
 def col_index(ref):
@@ -261,7 +267,8 @@ class Database:
         seq = self.seqs.get(key)
         if not seq:
             return None
-        return tuple(tuple((stock, 1) for stock in sorted(e[2])) for e in seq if e[2])
+        return tuple(tuple((stock, 1 if INTERNAL == "one" else e[2][stock]) for stock in sorted(e[2]))
+                     for e in seq if e[2])
 
 
 def fmt(snap, item_id):
@@ -403,10 +410,16 @@ def sha256(path):
 
 
 def main():
+    global INTERNAL, LAST_DAY
     ap = argparse.ArgumentParser()
     ap.add_argument("--xlsx", required=True)
     ap.add_argument("--out-dir", required=True)
+    # probe variants of the threshold choice (results-invariant/onlineretail-thresholds); not SC11's database
+    ap.add_argument("--internal", choices=("one", "units"), default="one",
+                    help="internal utility of an occurrence: one unit (SC11) or its net units (probe)")
+    ap.add_argument("--last-day", default=LAST_DAY.isoformat(), help="the last day replayed (probe)")
     a = ap.parse_args()
+    INTERNAL, LAST_DAY = a.internal, datetime.date.fromisoformat(a.last_day)
     counts = Counter()
     rows, raw_invoices = read_log(a.xlsx, counts)
     rows.sort(key=lambda r: (r[0], r[1], r[2]))
