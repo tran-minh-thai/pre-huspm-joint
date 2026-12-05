@@ -1,0 +1,238 @@
+[0.005s][info][gc,init] CardTable entry size: 512
+[0.005s][info][gc     ] Using G1
+[0.006s][info][gc,init] Version: 25.0.4.1+1-LTS (release)
+[0.006s][info][gc,init] CPUs: 32 total, 32 available
+[0.006s][info][gc,init] Memory: 63122M
+[0.006s][info][gc,init] Large Page Support: Disabled
+[0.006s][info][gc,init] NUMA Support: Disabled
+[0.006s][info][gc,init] Compressed Oops: Disabled
+[0.006s][info][gc,init] Heap Region Size: 32M
+[0.006s][info][gc,init] Heap Min Capacity: 32M
+[0.006s][info][gc,init] Heap Initial Capacity: 992M
+[0.006s][info][gc,init] Heap Max Capacity: 48G
+[0.006s][info][gc,init] Pre-touch: Disabled
+[0.006s][info][gc,init] Parallel Workers: 23
+[0.006s][info][gc,init] Concurrent Workers: 6
+[0.006s][info][gc,init] Concurrent Refinement Workers: 23
+[0.007s][info][gc,init] Periodic GC: Disabled
+[0.010s][info][gc,metaspace] CDS archive(s) mapped at: [0x0000000006000000-0x0000000006db0000-0x0000000006db0000), size 14352384, SharedBaseAddress: 0x0000000006000000, ArchiveRelocationMode: 1.
+[0.010s][info][gc,metaspace] Compressed class space mapped at: 0x0000000007000000-0x0000000047000000, reserved size: 1073741824
+[0.010s][info][gc,metaspace] UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+[0.010s][info][gc,metaspace] Narrow klass pointer bits 32, Max shift 3
+[0.010s][info][gc,metaspace] Narrow klass base: 0x0000000006000000, Narrow klass shift: 0
+[0.010s][info][gc,metaspace] Encoding Range: [0x0000000006000000 - 0x0000000106000000), (4294967296 bytes)
+[0.010s][info][gc,metaspace] Klass Range:    [0x0000000006010000 - 0x0000000047000000), (1090453504 bytes)
+[0.010s][info][gc,metaspace] Klass ID Range:  [65536 - 1090519033) (1090453497)
+[0.010s][info][gc,metaspace] Protection zone: [0x0000000006000000 - 0x0000000006010000), (65536 bytes)
+[0.063s][info][gc,start    ] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+[0.064s][info][gc,task     ] GC(0) Using 23 workers of 23 for evacuation
+[0.066s][info][gc,phases   ] GC(0)   Pre Evacuate Collection Set: 0.07ms
+[0.066s][info][gc,phases   ] GC(0)   Merge Heap Roots: 0.03ms
+[0.066s][info][gc,phases   ] GC(0)   Evacuate Collection Set: 1.65ms
+[0.066s][info][gc,phases   ] GC(0)   Post Evacuate Collection Set: 0.24ms
+[0.066s][info][gc,phases   ] GC(0)   Other: 0.40ms
+[0.066s][info][gc,heap     ] GC(0) Eden regions: 1->0(12)
+[0.066s][info][gc,heap     ] GC(0) Survivor regions: 0->1(1)
+[0.066s][info][gc,heap     ] GC(0) Old regions: 1->1
+[0.066s][info][gc,heap     ] GC(0) Humongous regions: 0->0
+[0.066s][info][gc,metaspace] GC(0) Metaspace: 964K(1152K)->964K(1152K) NonClass: 911K(1024K)->911K(1024K) Class: 52K(128K)->52K(128K)
+[0.066s][info][gc          ] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 33M->8M(1024M) 2.576ms
+[0.066s][info][gc,cpu      ] GC(0) User=0.00s Sys=0.00s Real=0.00s
+[0.252s][info][gc,start    ] GC(1) Pause Young (Normal) (G1 Evacuation Pause)
+[0.252s][info][gc,task     ] GC(1) Using 23 workers of 23 for evacuation
+[0.262s][info][gc,phases   ] GC(1)   Pre Evacuate Collection Set: 0.10ms
+[0.262s][info][gc,phases   ] GC(1)   Merge Heap Roots: 0.07ms
+[0.262s][info][gc,phases   ] GC(1)   Evacuate Collection Set: 9.95ms
+[0.262s][info][gc,phases   ] GC(1)   Post Evacuate Collection Set: 0.35ms
+[0.262s][info][gc,phases   ] GC(1)   Other: 0.07ms
+[0.262s][info][gc,heap     ] GC(1) Eden regions: 12->0(16)
+[0.262s][info][gc,heap     ] GC(1) Survivor regions: 1->2(2)
+[0.262s][info][gc,heap     ] GC(1) Old regions: 1->2
+[0.262s][info][gc,heap     ] GC(1) Humongous regions: 0->0
+[0.262s][info][gc,metaspace] GC(1) Metaspace: 1154K(1344K)->1154K(1344K) NonClass: 1097K(1216K)->1097K(1216K) Class: 57K(128K)->57K(128K)
+[0.262s][info][gc          ] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 392M->65M(1024M) 10.688ms
+[0.262s][info][gc,cpu      ] GC(1) User=0.00s Sys=0.00s Real=0.01s
+[0.407s][info][gc,start    ] GC(2) Pause Young (Normal) (G1 Evacuation Pause)
+[0.407s][info][gc,task     ] GC(2) Using 23 workers of 23 for evacuation
+[0.430s][info][gc,phases   ] GC(2)   Pre Evacuate Collection Set: 0.11ms
+[0.430s][info][gc,phases   ] GC(2)   Merge Heap Roots: 0.09ms
+[0.430s][info][gc,phases   ] GC(2)   Evacuate Collection Set: 22.03ms
+[0.430s][info][gc,phases   ] GC(2)   Post Evacuate Collection Set: 0.29ms
+[0.430s][info][gc,phases   ] GC(2)   Other: 0.08ms
+[0.430s][info][gc,heap     ] GC(2) Eden regions: 16->0(15)
+[0.430s][info][gc,heap     ] GC(2) Survivor regions: 2->3(3)
+[0.430s][info][gc,heap     ] GC(2) Old regions: 2->4
+[0.430s][info][gc,heap     ] GC(2) Humongous regions: 0->0
+[0.430s][info][gc,metaspace] GC(2) Metaspace: 1154K(1344K)->1154K(1344K) NonClass: 1097K(1216K)->1097K(1216K) Class: 57K(128K)->57K(128K)
+[0.430s][info][gc          ] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 577M->170M(1024M) 22.834ms
+[0.430s][info][gc,cpu      ] GC(2) User=0.23s Sys=0.11s Real=0.02s
+[0.538s][info][gc,start    ] GC(3) Pause Full (System.gc())
+[0.538s][info][gc,task     ] GC(3) Using 2 workers of 23 for full compaction
+[0.538s][info][gc,phases,start] GC(3) Phase 1: Mark live objects
+[0.615s][info][gc,phases      ] GC(3) Phase 1: Mark live objects 76.920ms
+[0.615s][info][gc,phases,start] GC(3) Phase 2: Prepare compaction
+[0.632s][info][gc,phases      ] GC(3) Phase 2: Prepare compaction 16.859ms
+[0.632s][info][gc,phases,start] GC(3) Phase 3: Adjust pointers
+[0.656s][info][gc,phases      ] GC(3) Phase 3: Adjust pointers 24.133ms
+[0.656s][info][gc,phases,start] GC(3) Phase 4: Compact heap
+[0.675s][info][gc,phases      ] GC(3) Phase 4: Compact heap 19.185ms
+[0.675s][info][gc,phases,start] GC(3) Phase 5: Reset Metadata
+[0.683s][info][gc,phases      ] GC(3) Phase 5: Reset Metadata 7.315ms
+[0.684s][info][gc,heap        ] GC(3) Eden regions: 8->0(10)
+[0.684s][info][gc,heap        ] GC(3) Survivor regions: 3->0(3)
+[0.684s][info][gc,heap        ] GC(3) Old regions: 4->7
+[0.684s][info][gc,heap        ] GC(3) Humongous regions: 0->0
+[0.684s][info][gc,metaspace   ] GC(3) Metaspace: 2053K(2240K)->2053K(2240K) NonClass: 1889K(1984K)->1889K(1984K) Class: 164K(256K)->164K(256K)
+[0.684s][info][gc             ] GC(3) Pause Full (System.gc()) 403M->203M(768M) 145.790ms
+[0.684s][info][gc,cpu         ] GC(3) User=0.22s Sys=0.06s Real=0.15s
+[3.993s][info][gc,start       ] GC(4) Pause Young (Normal) (G1 Evacuation Pause)
+[3.993s][info][gc,task        ] GC(4) Using 18 workers of 23 for evacuation
+[3.998s][info][gc,phases      ] GC(4)   Pre Evacuate Collection Set: 0.11ms
+[3.998s][info][gc,phases      ] GC(4)   Merge Heap Roots: 0.05ms
+[3.998s][info][gc,phases      ] GC(4)   Evacuate Collection Set: 3.81ms
+[3.998s][info][gc,phases      ] GC(4)   Post Evacuate Collection Set: 0.29ms
+[3.998s][info][gc,phases      ] GC(4)   Other: 0.07ms
+[3.998s][info][gc,heap        ] GC(4) Eden regions: 10->0(8)
+[3.998s][info][gc,heap        ] GC(4) Survivor regions: 0->2(2)
+[3.998s][info][gc,heap        ] GC(4) Old regions: 7->8
+[3.998s][info][gc,heap        ] GC(4) Humongous regions: 0->0
+[3.998s][info][gc,metaspace   ] GC(4) Metaspace: 2426K(2688K)->2426K(2688K) NonClass: 2224K(2368K)->2224K(2368K) Class: 202K(320K)->202K(320K)
+[3.998s][info][gc             ] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 523M->269M(768M) 4.509ms
+[3.998s][info][gc,cpu         ] GC(4) User=0.27s Sys=0.02s Real=0.00s
+[6.043s][info][gc,start       ] GC(5) Pause Full (System.gc())
+[6.043s][info][gc,task        ] GC(5) Using 2 workers of 23 for full compaction
+[6.043s][info][gc,phases,start] GC(5) Phase 1: Mark live objects
+[6.113s][info][gc,phases      ] GC(5) Phase 1: Mark live objects 69.645ms
+[6.113s][info][gc,phases,start] GC(5) Phase 2: Prepare compaction
+[6.116s][info][gc,phases      ] GC(5) Phase 2: Prepare compaction 3.467ms
+[6.116s][info][gc,phases,start] GC(5) Phase 3: Adjust pointers
+[6.133s][info][gc,phases      ] GC(5) Phase 3: Adjust pointers 16.249ms
+[6.133s][info][gc,phases,start] GC(5) Phase 4: Compact heap
+[6.138s][info][gc,phases      ] GC(5) Phase 4: Compact heap 4.980ms
+[6.138s][info][gc,phases,start] GC(5) Phase 5: Reset Metadata
+[6.148s][info][gc,phases      ] GC(5) Phase 5: Reset Metadata 9.952ms
+[6.148s][info][gc,heap        ] GC(5) Eden regions: 3->0(11)
+[6.149s][info][gc,heap        ] GC(5) Survivor regions: 2->0(2)
+[6.149s][info][gc,heap        ] GC(5) Old regions: 8->7
+[6.149s][info][gc,heap        ] GC(5) Humongous regions: 0->0
+[6.149s][info][gc,metaspace   ] GC(5) Metaspace: 2477K(2752K)->2477K(2752K) NonClass: 2268K(2368K)->2268K(2368K) Class: 209K(384K)->209K(384K)
+[6.149s][info][gc             ] GC(5) Pause Full (System.gc()) 362M->203M(768M) 105.499ms
+[6.149s][info][gc,cpu         ] GC(5) User=0.19s Sys=0.02s Real=0.11s
+[10.441s][info][gc,start       ] GC(6) Pause Young (Normal) (G1 Evacuation Pause)
+[10.441s][info][gc,task        ] GC(6) Using 18 workers of 23 for evacuation
+[10.446s][info][gc,phases      ] GC(6)   Pre Evacuate Collection Set: 0.11ms
+[10.446s][info][gc,phases      ] GC(6)   Merge Heap Roots: 0.05ms
+[10.446s][info][gc,phases      ] GC(6)   Evacuate Collection Set: 3.86ms
+[10.446s][info][gc,phases      ] GC(6)   Post Evacuate Collection Set: 1.18ms
+[10.446s][info][gc,phases      ] GC(6)   Other: 0.07ms
+[10.446s][info][gc,heap        ] GC(6) Eden regions: 11->0(32)
+[10.446s][info][gc,heap        ] GC(6) Survivor regions: 0->2(2)
+[10.446s][info][gc,heap        ] GC(6) Old regions: 7->8
+[10.446s][info][gc,heap        ] GC(6) Humongous regions: 0->0
+[10.446s][info][gc,metaspace   ] GC(6) Metaspace: 2477K(2752K)->2477K(2752K) NonClass: 2268K(2368K)->2268K(2368K) Class: 209K(384K)->209K(384K)
+[10.446s][info][gc             ] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 555M->268M(1824M) 5.446ms
+[10.446s][info][gc,cpu         ] GC(6) User=0.00s Sys=0.00s Real=0.01s
+[11.487s][info][gc,start       ] GC(7) Pause Full (System.gc())
+[11.487s][info][gc,task        ] GC(7) Using 4 workers of 23 for full compaction
+[11.487s][info][gc,phases,start] GC(7) Phase 1: Mark live objects
+[11.523s][info][gc,phases      ] GC(7) Phase 1: Mark live objects 35.817ms
+[11.523s][info][gc,phases,start] GC(7) Phase 2: Prepare compaction
+[11.526s][info][gc,phases      ] GC(7) Phase 2: Prepare compaction 2.931ms
+[11.526s][info][gc,phases,start] GC(7) Phase 3: Adjust pointers
+[11.535s][info][gc,phases      ] GC(7) Phase 3: Adjust pointers 8.510ms
+[11.535s][info][gc,phases,start] GC(7) Phase 4: Compact heap
+[11.537s][info][gc,phases      ] GC(7) Phase 4: Compact heap 2.768ms
+[11.537s][info][gc,phases,start] GC(7) Phase 5: Reset Metadata
+[11.544s][info][gc,phases      ] GC(7) Phase 5: Reset Metadata 6.796ms
+[11.546s][info][gc,heap        ] GC(7) Eden regions: 2->0(12)
+[11.546s][info][gc,heap        ] GC(7) Survivor regions: 2->0(2)
+[11.546s][info][gc,heap        ] GC(7) Old regions: 8->8
+[11.546s][info][gc,heap        ] GC(7) Humongous regions: 0->0
+[11.546s][info][gc,metaspace   ] GC(7) Metaspace: 2477K(2752K)->2477K(2752K) NonClass: 2268K(2368K)->2268K(2368K) Class: 209K(384K)->209K(384K)
+[11.546s][info][gc             ] GC(7) Pause Full (System.gc()) 311M->203M(864M) 58.512ms
+[11.546s][info][gc,cpu         ] GC(7) User=0.20s Sys=0.00s Real=0.06s
+[16.492s][info][gc,start       ] GC(8) Pause Young (Normal) (G1 Evacuation Pause)
+[16.492s][info][gc,task        ] GC(8) Using 20 workers of 23 for evacuation
+[16.496s][info][gc,phases      ] GC(8)   Pre Evacuate Collection Set: 0.11ms
+[16.496s][info][gc,phases      ] GC(8)   Merge Heap Roots: 0.06ms
+[16.496s][info][gc,phases      ] GC(8)   Evacuate Collection Set: 3.49ms
+[16.496s][info][gc,phases      ] GC(8)   Post Evacuate Collection Set: 0.21ms
+[16.496s][info][gc,phases      ] GC(8)   Other: 0.07ms
+[16.496s][info][gc,heap        ] GC(8) Eden regions: 12->0(10)
+[16.496s][info][gc,heap        ] GC(8) Survivor regions: 0->2(2)
+[16.496s][info][gc,heap        ] GC(8) Old regions: 8->9
+[16.496s][info][gc,heap        ] GC(8) Humongous regions: 0->0
+[16.496s][info][gc,metaspace   ] GC(8) Metaspace: 2479K(2752K)->2479K(2752K) NonClass: 2270K(2368K)->2270K(2368K) Class: 209K(384K)->209K(384K)
+[16.496s][info][gc             ] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 587M->267M(864M) 4.117ms
+[16.496s][info][gc,cpu         ] GC(8) User=0.00s Sys=0.00s Real=0.00s
+[16.769s][info][gc,start       ] GC(9) Pause Full (System.gc())
+[16.769s][info][gc,task        ] GC(9) Using 2 workers of 23 for full compaction
+[16.769s][info][gc,phases,start] GC(9) Phase 1: Mark live objects
+[16.838s][info][gc,phases      ] GC(9) Phase 1: Mark live objects 69.251ms
+[16.838s][info][gc,phases,start] GC(9) Phase 2: Prepare compaction
+[16.841s][info][gc,phases      ] GC(9) Phase 2: Prepare compaction 2.866ms
+[16.841s][info][gc,phases,start] GC(9) Phase 3: Adjust pointers
+[16.857s][info][gc,phases      ] GC(9) Phase 3: Adjust pointers 15.833ms
+[16.857s][info][gc,phases,start] GC(9) Phase 4: Compact heap
+[16.860s][info][gc,phases      ] GC(9) Phase 4: Compact heap 2.651ms
+[16.860s][info][gc,phases,start] GC(9) Phase 5: Reset Metadata
+[16.870s][info][gc,phases      ] GC(9) Phase 5: Reset Metadata 9.810ms
+[16.870s][info][gc,heap        ] GC(9) Eden regions: 1->0(10)
+[16.871s][info][gc,heap        ] GC(9) Survivor regions: 2->0(2)
+[16.871s][info][gc,heap        ] GC(9) Old regions: 9->7
+[16.871s][info][gc,heap        ] GC(9) Humongous regions: 0->0
+[16.871s][info][gc,metaspace   ] GC(9) Metaspace: 2481K(2752K)->2481K(2752K) NonClass: 2272K(2368K)->2272K(2368K) Class: 209K(384K)->209K(384K)
+[16.871s][info][gc             ] GC(9) Pause Full (System.gc()) 280M->203M(768M) 101.643ms
+[16.871s][info][gc,cpu         ] GC(9) User=0.17s Sys=0.00s Real=0.10s
+[20.626s][info][gc,start       ] GC(10) Pause Young (Normal) (G1 Evacuation Pause)
+[20.626s][info][gc,task        ] GC(10) Using 18 workers of 23 for evacuation
+[20.630s][info][gc,phases      ] GC(10)   Pre Evacuate Collection Set: 0.14ms
+[20.630s][info][gc,phases      ] GC(10)   Merge Heap Roots: 0.07ms
+[20.630s][info][gc,phases      ] GC(10)   Evacuate Collection Set: 3.73ms
+[20.630s][info][gc,phases      ] GC(10)   Post Evacuate Collection Set: 0.26ms
+[20.630s][info][gc,phases      ] GC(10)   Other: 0.08ms
+[20.630s][info][gc,heap        ] GC(10) Eden regions: 10->0(9)
+[20.630s][info][gc,heap        ] GC(10) Survivor regions: 0->2(2)
+[20.630s][info][gc,heap        ] GC(10) Old regions: 7->8
+[20.630s][info][gc,heap        ] GC(10) Humongous regions: 0->0
+[20.630s][info][gc,metaspace   ] GC(10) Metaspace: 2482K(2752K)->2482K(2752K) NonClass: 2273K(2368K)->2273K(2368K) Class: 209K(384K)->209K(384K)
+[20.630s][info][gc             ] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 523M->267M(768M) 4.465ms
+[20.630s][info][gc,cpu         ] GC(10) User=0.00s Sys=0.00s Real=0.01s
+[22.115s][info][gc,start       ] GC(11) Pause Full (System.gc())
+[22.115s][info][gc,task        ] GC(11) Using 2 workers of 23 for full compaction
+[22.115s][info][gc,phases,start] GC(11) Phase 1: Mark live objects
+[22.183s][info][gc,phases      ] GC(11) Phase 1: Mark live objects 68.552ms
+[22.184s][info][gc,phases,start] GC(11) Phase 2: Prepare compaction
+[22.186s][info][gc,phases      ] GC(11) Phase 2: Prepare compaction 2.873ms
+[22.186s][info][gc,phases,start] GC(11) Phase 3: Adjust pointers
+[22.202s][info][gc,phases      ] GC(11) Phase 3: Adjust pointers 15.867ms
+[22.202s][info][gc,phases,start] GC(11) Phase 4: Compact heap
+[22.205s][info][gc,phases      ] GC(11) Phase 4: Compact heap 2.773ms
+[22.205s][info][gc,phases,start] GC(11) Phase 5: Reset Metadata
+[22.215s][info][gc,phases      ] GC(11) Phase 5: Reset Metadata 9.841ms
+[22.216s][info][gc,heap        ] GC(11) Eden regions: 3->0(11)
+[22.216s][info][gc,heap        ] GC(11) Survivor regions: 2->0(2)
+[22.216s][info][gc,heap        ] GC(11) Old regions: 8->7
+[22.216s][info][gc,heap        ] GC(11) Humongous regions: 0->0
+[22.216s][info][gc,metaspace   ] GC(11) Metaspace: 2484K(2752K)->2484K(2752K) NonClass: 2275K(2368K)->2275K(2368K) Class: 209K(384K)->209K(384K)
+[22.216s][info][gc             ] GC(11) Pause Full (System.gc()) 332M->203M(768M) 101.083ms
+[22.216s][info][gc,cpu         ] GC(11) User=0.17s Sys=0.00s Real=0.10s
+[26.687s][info][gc,start       ] GC(12) Pause Young (Normal) (G1 Evacuation Pause)
+[26.687s][info][gc,task        ] GC(12) Using 18 workers of 23 for evacuation
+[26.691s][info][gc,phases      ] GC(12)   Pre Evacuate Collection Set: 0.12ms
+[26.691s][info][gc,phases      ] GC(12)   Merge Heap Roots: 0.06ms
+[26.691s][info][gc,phases      ] GC(12)   Evacuate Collection Set: 3.58ms
+[26.691s][info][gc,phases      ] GC(12)   Post Evacuate Collection Set: 0.20ms
+[26.691s][info][gc,phases      ] GC(12)   Other: 0.19ms
+[26.691s][info][gc,heap        ] GC(12) Eden regions: 11->0(9)
+[26.691s][info][gc,heap        ] GC(12) Survivor regions: 0->2(2)
+[26.691s][info][gc,heap        ] GC(12) Old regions: 7->8
+[26.691s][info][gc,heap        ] GC(12) Humongous regions: 0->0
+[26.691s][info][gc,metaspace   ] GC(12) Metaspace: 2485K(2752K)->2485K(2752K) NonClass: 2276K(2368K)->2276K(2368K) Class: 209K(384K)->209K(384K)
+[26.691s][info][gc             ] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 555M->267M(768M) 4.351ms
+[26.691s][info][gc,cpu         ] GC(12) User=0.00s Sys=0.00s Real=0.00s
+[27.508s][info][gc,exit        ] Heap
+[27.508s][info][gc,exit        ]  garbage-first heap   total reserved 50331648K, committed 786432K, used 310109K [0x0000021b78000000, 0x0000022778000000)
+[27.508s][info][gc,exit        ]   region size 32768K, 4 young (131072K), 2 survivors (65536K)
+[27.508s][info][gc,exit        ]  Metaspace       used 2492K, committed 2816K, reserved 1114112K
+[27.509s][info][gc,exit        ]   class space    used 209K, committed 384K, reserved 1048576K
