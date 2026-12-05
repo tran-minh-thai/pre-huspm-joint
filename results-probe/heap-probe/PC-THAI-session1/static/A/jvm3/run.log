@@ -1,0 +1,17 @@
+probe header: mode=static database=DUNNHUMBY arm=HUSP-SP mines=5 threshold=0.001158 sequences=18790 heap_max_mb=49152
+probe,mine,runtime_ms,candidates,committed_mb_before,used_mb_before,gc_count,gc_ms
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=605MB / total=1024MB / max=49152MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=5344ms cand=24554583 pat=33 heapDelta=320MB
+probe,1,5344,24554583,1024,409,2,175
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=403MB / total=768MB / max=49152MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=5287ms cand=24554583 pat=33 heapDelta=351MB
+probe,2,5287,24554583,768,364,2,111
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=1545MB / total=1856MB / max=49152MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=5337ms cand=24554583 pat=33 heapDelta=384MB
+probe,3,5337,24554583,1856,310,2,62
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=578MB / total=864MB / max=49152MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=5214ms cand=24554583 pat=33 heapDelta=320MB
+probe,4,5214,24554583,864,285,2,105
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=435MB / total=768MB / max=49152MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=5277ms cand=24554583 pat=33 heapDelta=351MB
+probe,5,5277,24554583,768,332,2,106
