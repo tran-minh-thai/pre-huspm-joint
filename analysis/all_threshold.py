@@ -347,7 +347,7 @@ def keys(t, samples, nodes, ops_compared, band, resamples, seed, put):
 # ---------------------------------------------------------------------- pattern checks of the arm
 VERIFY = os.path.join(REPO, "results", "verify-joint")
 REFERENCE = "Pre-HUSPM-Joint-fixed-threshold"
-RECORDS = {"SC2": ["husps-sc2-all-threshold"],
+RECORDS = {"SC2": ["husps-sc2-all-threshold", "husps-sc2-dunnhumby-all-threshold"],
            "mixed": ["husps-mixed-all-threshold"],
            "LONG": [f"husps-long-{s}{d}-all-threshold" for s in ("sc8", "sc8p", "sc9", "sc10", "sc10h")
                     for d in ("", "-dunnhumby")],

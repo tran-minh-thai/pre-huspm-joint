@@ -472,10 +472,9 @@ all_threshold_nodes_replay_exact_all,194 of 203 streams,table_all_threshold_node
 offline_optimum_nodes_insertions_only_method_measured_over_optimum_total,1.033,table_all_threshold_nodes.csv
 offline_optimum_nodes_insertions_only_always_threshold_measured_over_optimum_total,1.045,table_all_threshold_nodes.csv
 offline_optimum_nodes_insertions_only_measured_streams,56,table_all_threshold_nodes.csv
-verify_all_threshold_SC2_comparisons,707,results/verify-joint/husps-*-all-threshold/verify_husps.csv
+verify_all_threshold_SC2_comparisons,808,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_SC2_mismatches,0,results/verify-joint/husps-*-all-threshold/verify_husps.csv
-verify_all_threshold_SC2_streams,"7 of 8 (scenario, database) pairs, 7 of 8 streams",results/verify-joint/husps-*-all-threshold/verify_husps.csv
-verify_all_threshold_SC2_unchecked,SC2 DUNNHUMBY,results/verify-joint/husps-*-all-threshold/verify_husps.csv
+verify_all_threshold_SC2_streams,"8 of 8 (scenario, database) pairs, 8 of 8 streams",results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_mixed_comparisons,1575,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_mixed_mismatches,0,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_mixed_streams,"15 of 15 (scenario, database) pairs, 75 of 75 streams",results/verify-joint/husps-*-all-threshold/verify_husps.csv
@@ -485,9 +484,9 @@ verify_all_threshold_LONG_streams,"24 of 24 (scenario, database) pairs, 72 of 72
 verify_all_threshold_ORII_comparisons,519,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_ORII_mismatches,0,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_ORII_streams,"1 of 1 (scenario, database) pairs, 1 of 1 streams",results/verify-joint/husps-*-all-threshold/verify_husps.csv
-verify_all_threshold_comparisons,38873,results/verify-joint/husps-*-all-threshold/verify_husps.csv
+verify_all_threshold_comparisons,38974,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_mismatches,0,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_reference_arm,Pre-HUSPM-Joint-fixed-threshold,results/verify-joint/husps-*-all-threshold/verify_husps.csv
-verify_all_threshold_records,13 records: husps-sc2-all-threshold; husps-mixed-all-threshold; husps-long-sc8-all-threshold; husps-long-sc8-dunnhumby-all-threshold; husps-long-sc8p-all-threshold; husps-long-sc8p-dunnhumby-all-threshold; husps-long-sc9-all-threshold; husps-long-sc9-dunnhumby-all-threshold; husps-long-sc10-all-threshold; husps-long-sc10-dunnhumby-all-threshold; husps-long-sc10h-all-threshold; husps-long-sc10h-dunnhumby-all-threshold; husps-long-sc11-all-threshold,results/verify-joint/husps-*-all-threshold/verify_husps.csv
-verify_all_threshold_records_by_system,2 on Darwin; 11 on Windows,results/verify-joint/husps-*-all-threshold/verify_husps.csv
+verify_all_threshold_records,14 records: husps-sc2-all-threshold; husps-sc2-dunnhumby-all-threshold; husps-mixed-all-threshold; husps-long-sc8-all-threshold; husps-long-sc8-dunnhumby-all-threshold; husps-long-sc8p-all-threshold; husps-long-sc8p-dunnhumby-all-threshold; husps-long-sc9-all-threshold; husps-long-sc9-dunnhumby-all-threshold; husps-long-sc10-all-threshold; husps-long-sc10-dunnhumby-all-threshold; husps-long-sc10h-all-threshold; husps-long-sc10h-dunnhumby-all-threshold; husps-long-sc11-all-threshold,results/verify-joint/husps-*-all-threshold/verify_husps.csv
+verify_all_threshold_records_by_system,2 on Darwin; 12 on Windows,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_settings_unchecked,"SC5 (3 (scenario, database) pairs)",results/verify-joint/husps-*-all-threshold/verify_husps.csv
