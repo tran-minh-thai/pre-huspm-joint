@@ -1,0 +1,16 @@
+{
+  "command": "java -Xmx40g -Xss64m -cp build-sc2d -Dverify.husps=true -Drepeats=1 -Ddataset.only=DUNNHUMBY -Dalgo.only=Pre-HUSPM-Joint-fixed-threshold,Pre-HUSPM-Joint-all-threshold -Dresults.dir=results/verify-joint/husps-sc2-dunnhumby-all-threshold/ AutomatedExperimentRunner SC2",
+  "path_substitutions": 0,
+  "build_dir": "build-sc2d",
+  "git_commit": "3b0cfe860d986d6fb0f88d92c5409e3fcf0dea87",
+  "tree": "src clean, other files modified",
+  "source_sha256": "52aab6620b88f53e655ee9548ff1a48be9bafa06e3a455c19e59ac2fd2d2eb0e",
+  "source_files": 55,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Windows 10 (Windows-10-10.0.26300-SP0)",
+  "machine": "PC-THAI",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-05T07:59:46",
+  "end": "2026-12-05T08:06:46",
+  "exit_code": 0
+}
