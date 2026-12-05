@@ -28,6 +28,13 @@ proposed method, from results/campaign-all-threshold, by the analysis registered
            for the first operation); of any other row, its value. The rescan floor rule reads the nodes
            of a mine as a difference inside the mine and is not affected; neither is the time.
 
+  patterns the pattern checks of the arm against Pre-HUSPM-Joint-fixed-threshold after every operation
+           (results/verify-joint/husps-*-all-threshold, RECORDS): every record exits 0 and ran on the
+           src tree under which the campaign was written (the tree of its commit, and its source_sha256
+           recomputed from that tree as record_run.py computes it on macOS or on Windows); every checked
+           stream has one reference row per row of the arm and as many rows as the same stream of the
+           campaign (operations + 1); the streams and settings no record covers are written as keys.
+
 Stops without keys when a run is missing or unfinished, when two runs of an arm disagree on a counter,
 or when the two arms report a different number of patterns after an operation.
 
@@ -38,6 +45,7 @@ or when the two arms report a different number of patterns after an operation.
 import argparse
 import csv
 import glob
+import json
 import os
 import re
 import shutil
@@ -336,11 +344,159 @@ def keys(t, samples, nodes, ops_compared, band, resamples, seed, put):
     put("offline_optimum_nodes_insertions_only_measured_streams", len(ins), nsrc)
 
 
-def analyse(tree, replay_frames, band, resamples, seed, put):
+# ---------------------------------------------------------------------- pattern checks of the arm
+VERIFY = os.path.join(REPO, "results", "verify-joint")
+REFERENCE = "Pre-HUSPM-Joint-fixed-threshold"
+RECORDS = {"SC2": ["husps-sc2-all-threshold"],
+           "mixed": ["husps-mixed-all-threshold"],
+           "LONG": [f"husps-long-{s}{d}-all-threshold" for s in ("sc8", "sc8p", "sc9", "sc10", "sc10h")
+                    for d in ("", "-dunnhumby")],
+           "ORII": ["husps-long-sc11-all-threshold"]}
+VERIFY_SOURCE = "results/verify-joint/husps-*-all-threshold/verify_husps.csv"
+
+
+def _git(*args):
+    import subprocess
+    return subprocess.run(["git", *args], cwd=REPO, check=True, capture_output=True, text=True).stdout
+
+
+def source_digests(tree):
+    """The source_sha256 that record_run.py writes for a checkout of this src tree, on each system it
+    ran on: on macOS the files keep LF and the paths sort as they are spelled; on Windows git checks
+    the files out with CRLF and WindowsPath sorts the paths without case (and with a backslash), so
+    the same commit gives another digest. Both are recomputed from the blobs of the tree."""
+    import hashlib
+    import subprocess
+    entries = [ln.split("\t", 1) for ln in _git("ls-tree", "-r", tree).splitlines()]
+    files = {("src/" + path): spec.split()[2] for spec, path in entries if path.endswith(".java")}
+    blobs = {p: subprocess.run(["git", "cat-file", "blob", b], cwd=REPO, check=True, capture_output=True).stdout
+             for p, b in files.items()}
+    out = {}
+    for name, order, crlf in (("macOS", sorted(files), False),
+                              ("Windows", sorted(files, key=lambda p: p.lower().replace("/", "\\")), True)):
+        h = hashlib.sha256()
+        for p in order:
+            h.update(p.encode())
+            h.update(b"\0")
+            h.update(blobs[p].replace(b"\r\n", b"\n").replace(b"\n", b"\r\n") if crlf else blobs[p])
+        out[h.hexdigest()] = name
+    return out
+
+
+def git_provenance():
+    """The src tree of every commit that wrote results/campaign-all-threshold (one tree, or stop), and
+    a check that a record ran on that tree: the tree of its commit is the campaign's, and its
+    source_sha256 is the digest of that tree on macOS or on Windows (so the files compiled were the
+    commit's; record_run.py refuses to run with src changed)."""
+    commits = _git("log", "--format=%H", "--", "results/campaign-all-threshold").split()
+    if not commits:
+        raise Stop("no commit wrote results/campaign-all-threshold")
+    trees = set(_git("rev-parse", *[c + ":src" for c in commits]).split())
+    if len(trees) != 1:
+        raise Stop(f"the campaign was written under {len(trees)} src trees")
+    tree = trees.pop()
+    digests = source_digests(tree)
+
+    def check(name, meta):
+        commit = str(meta.get("git_commit", ""))
+        t = _git("rev-parse", commit + ":src").strip()
+        if t != tree:
+            raise Stop(f"{name}: commit {commit[:9]} has src tree {t[:9]}, the campaign {tree[:9]}")
+        if meta.get("source_sha256") not in digests:
+            raise Stop(f"{name}: source_sha256 {str(meta.get('source_sha256'))[:12]} is the digest of src tree "
+                       f"{tree[:9]} neither on macOS nor on Windows")
+        return digests[meta["source_sha256"]]
+    return check, tree, len(commits)
+
+
+def pattern_checks(df, verify_root, records, provenance, put):
+    """The pattern checks of the arm against the reference arm, record by record. Stops when a record
+    is missing, did not exit 0, ran on another src tree than the campaign, holds another arm, or when
+    a stream has not one reference row per row of the arm, or another number of rows than the same
+    stream of the campaign (operations + 1). A comparison is a mismatch when its status is not match,
+    or it reports a missing or extra pattern, a utility gap, or another number of patterns than the
+    reference. The streams the records leave out are counted, not hidden."""
+    src = VERIFY_SOURCE
+    camp = df[df["arm"] == ARM]
+    rows_of = {}
+    for (sc, d, s, _), n in camp.groupby(["scenario", "dataset", "seed", "run"]).size().items():
+        rows_of.setdefault((sc, d, int(s)), set()).add(int(n))
+    if any(len(v) != 1 for v in rows_of.values()):
+        raise Stop("runs of a stream of the campaign hold different numbers of rows")
+    rows_of = {k: v.pop() for k, v in rows_of.items()}
+    key = ["scenario", "dataset", "seed", "iteration"]
+    total_cmp = total_bad = 0
+    systems = {}
+    names = []
+    for scope, recs in records.items():
+        frames = []
+        for name in recs:
+            d = os.path.join(verify_root, name)
+            meta_path, f_path = os.path.join(d, "run_meta.json"), os.path.join(d, "verify_husps.csv")
+            for p in (meta_path, f_path):
+                if not os.path.exists(p):
+                    raise Stop(f"{name}: no {os.path.basename(p)} under {d}")
+            meta = json.load(open(meta_path, encoding="utf-8"))
+            if meta.get("exit_code") != 0:
+                raise Stop(f"{name}: exit code {meta.get('exit_code')!r}")
+            system = provenance(name, meta)
+            systems[system] = systems.get(system, 0) + 1
+            f = pd.read_csv(f_path)
+            if set(f["arm"]) != {REFERENCE, ARM}:
+                raise Stop(f"{name}: arms {sorted(set(f['arm']))}, expected {REFERENCE} and {ARM}")
+            ref, cmp_ = f[f["arm"] == REFERENCE], f[f["arm"] == ARM]
+            if (ref["status"] != "reference").any() or (cmp_["status"] == "reference").any():
+                raise Stop(f"{name}: a reference status on the wrong arm")
+            if ref.duplicated(key).any() or cmp_.duplicated(key).any() or len(ref) != len(cmp_):
+                raise Stop(f"{name}: {len(cmp_)} rows of the arm, {len(ref)} reference rows, or a row twice")
+            m = cmp_.merge(ref[key + ["husps"]].rename(columns={"husps": "ref_husps"}), on=key, how="left")
+            if m["ref_husps"].isna().any():
+                raise Stop(f"{name}: {int(m['ref_husps'].isna().sum())} rows of the arm without a reference row")
+            if (m["reference_husps"] != m["ref_husps"]).any():
+                raise Stop(f"{name}: the reference count of a comparison is not the reference row's count")
+            frames.append(m.assign(record=name))
+            names.append(name)
+        r = pd.concat(frames, ignore_index=True)
+        bad = ((r["status"] != "match") | (r["missing"] != 0) | (r["extra"] != 0)
+               | (pd.to_numeric(r["max_utility_gap"]).abs() > 0) | (r["husps"] != r["reference_husps"]))
+        per_stream = r.groupby(["scenario", "dataset", "seed"]).size()
+        for (sc, d, s), n in per_stream.items():
+            want = rows_of.get((sc, d, int(s)))
+            if want is None:
+                raise Stop(f"{scope}: checked stream {sc} {d} seed {s} is not a stream of the campaign")
+            if n != want:
+                raise Stop(f"{scope}: {sc} {d} seed {s}: {n} checked rows, the campaign stream has {want}")
+        in_scope = [k for k in rows_of if SETTING.get(k[0]) == scope]
+        pairs = {(sc, d) for sc, d, _ in in_scope}
+        got_pairs = {(sc, d) for sc, d, _ in per_stream.index}
+        put(f"verify_all_threshold_{scope}_comparisons", len(r), src)
+        put(f"verify_all_threshold_{scope}_mismatches", int(bad.sum()), src)
+        put(f"verify_all_threshold_{scope}_streams",
+            f"{len(got_pairs)} of {len(pairs)} (scenario, database) pairs, {len(per_stream)} of {len(in_scope)} streams", src)
+        missing = sorted(pairs - got_pairs)
+        if missing:
+            put(f"verify_all_threshold_{scope}_unchecked", "; ".join(f"{sc} {d}" for sc, d in missing), src)
+        total_cmp += len(r)
+        total_bad += int(bad.sum())
+    put("verify_all_threshold_comparisons", total_cmp, src)
+    put("verify_all_threshold_mismatches", total_bad, src)
+    put("verify_all_threshold_reference_arm", REFERENCE, src)
+    put("verify_all_threshold_records", f"{len(names)} records: " + "; ".join(names), src)
+    put("verify_all_threshold_records_by_system", "; ".join(f"{v} on {k}" for k, v in sorted(systems.items())), src)
+    unchecked = sorted({SETTING[k[0]] for k in rows_of} - set(records))
+    put("verify_all_threshold_settings_unchecked",
+        "; ".join(f"{s} ({len({(k[0], k[1]) for k in rows_of if SETTING[k[0]] == s})} (scenario, database) pairs)" for s in unchecked) or "none", src)
+    return total_cmp, total_bad
+
+
+def analyse(tree, replay_frames, band, resamples, seed, put, checks=None):
+    """checks = (verify_root, records, provenance) adds the pattern checks of the arm."""
     df = read_tree(tree)
     t, samples, ops = units(df, resamples, seed, band)
     nodes = replay_check(t, replay_frames)
     keys(t, samples, nodes, ops, band, resamples, seed, put)
+    if checks is not None:
+        pattern_checks(df, *checks, put)
     return t, nodes
 
 
@@ -387,6 +543,110 @@ def _replay(root):
     rows += [dict(stream=f"SC6 SIGN seed {s}", nodes_offline_optimum=200, **r) for s in (42, 1337, 2024, 31415, 271828)]
     pd.DataFrame(rows).to_csv(p, index=False)
     return [pd.read_csv(p)]
+
+
+def _fake_verify(root, drop_seed=None, short=False, status=None, extra=None, exit_code=0, bad_ref=False,
+                 other_arm=False, refused=False, skip_record=None):
+    """Records v-sc2 (SC2 SIGN seed 42) and v-mixed (SC6 SIGN, 5 seeds), three rows a stream as _fake
+    writes them."""
+    out = os.path.join(root, "verify")
+    streams = {"v-sc2": [("SC2", 42)], "v-mixed": [("SC6", s) for s in (42, 1337, 2024, 31415, 271828)]}
+    for name, ss in streams.items():
+        if name == skip_record:
+            continue
+        d = os.path.join(out, name)
+        os.makedirs(d)
+        json.dump({"exit_code": exit_code if name == "v-sc2" else 0, "git_commit": "x",
+                   "refused": refused and name == "v-mixed"}, open(os.path.join(d, "run_meta.json"), "w"))
+        rows = []
+        for sc, seed in ss:
+            if drop_seed == seed:
+                continue
+            for it in range(2 if (short and sc == "SC2") else 3):
+                for arm in (REFERENCE, ARM):
+                    st_, mi, ex, ref_n = ("reference" if arm == REFERENCE else "match"), 0, 0, 7
+                    if arm == ARM and sc == "SC6" and seed == 1337 and it == 1:
+                        st_ = status or st_
+                        ex = extra or 0
+                        ref_n = 8 if bad_ref else 7
+                    name_arm = "Other-arm" if (other_arm and arm == ARM) else arm
+                    rows.append(dict(scenario=sc, dataset="SIGN", seed=seed, arm=name_arm, iteration=it,
+                                     op_type=f"{sc}_INC", reference_husps=ref_n, husps=7, missing=mi, extra=ex,
+                                     max_utility_gap=0, status=st_))
+        pd.DataFrame(rows).to_csv(os.path.join(d, "verify_husps.csv"), index=False)
+    return out
+
+
+def _stub_provenance(name, meta):
+    if meta.get("refused"):
+        raise Stop(f"{name}: another src tree")
+    return "macOS"
+
+
+def pattern_self_test():
+    base = {("SC2", "SIGN", METHOD): [1000] * 5, ("SC2", "SIGN", ARM): [2000] * 5,
+            ("SC6", "SIGN", METHOD): [1000] * 5, ("SC6", "SIGN", ARM): [1050] * 5}
+    recs = {"SC2": ["v-sc2"], "mixed": ["v-mixed"]}
+    clean = {"verify_all_threshold_comparisons": "18", "verify_all_threshold_mismatches": "0",
+             "verify_all_threshold_SC2_streams": "1 of 1 (scenario, database) pairs, 1 of 1 streams",
+             "verify_all_threshold_mixed_streams": "1 of 1 (scenario, database) pairs, 5 of 5 streams",
+             "verify_all_threshold_settings_unchecked": "none",
+             "verify_all_threshold_records_by_system": "2 on macOS"}
+    cases = [
+        ("pattern checks, all match", {}, recs, clean),
+        ("a comparison with status mismatch", dict(status="mismatch"), recs,
+         {"verify_all_threshold_mismatches": "1", "verify_all_threshold_mixed_mismatches": "1",
+          "verify_all_threshold_SC2_mismatches": "0"}),
+        ("status match with an extra pattern", dict(extra=1), recs, {"verify_all_threshold_mismatches": "1"}),
+        ("a stream the record leaves out", dict(drop_seed=31415), recs,
+         {"verify_all_threshold_comparisons": "15",
+          "verify_all_threshold_mixed_streams": "1 of 1 (scenario, database) pairs, 4 of 5 streams"}),
+        ("a setting without a record", {}, {"mixed": ["v-mixed"]},
+         {"verify_all_threshold_settings_unchecked": "SC2 (1 (scenario, database) pairs)"}),
+        ("a stream shorter than the campaign's", dict(short=True), recs, "stop"),
+        ("a record that did not exit 0", dict(exit_code=1), recs, "stop"),
+        ("a record on another src tree", dict(refused=True), recs, "stop"),
+        ("a reference count unlike the reference row", dict(bad_ref=True), recs, "stop"),
+        ("another arm in a record", dict(other_arm=True), recs, "stop"),
+        ("a missing record", dict(skip_record="v-mixed"), recs, "stop"),
+    ]
+    ok_all = []
+    for name, kw, records, want in cases:
+        root = tempfile.mkdtemp(prefix="all_threshold_verify_")
+        try:
+            _fake(root, times=base)
+            vroot = _fake_verify(root, **kw)
+            got = {}
+            try:
+                pattern_checks(read_tree(root), vroot, records, _stub_provenance,
+                               lambda k, v, s: got.__setitem__(k, str(v)))
+                res = got
+            except Stop:
+                res = "stop"
+            if isinstance(want, dict):
+                ok = isinstance(res, dict) and all(res.get(k) == v for k, v in want.items())
+            else:
+                ok = res == "stop"
+            shown = res if not isinstance(res, dict) else ({k: res.get(k) for k in want} if isinstance(want, dict) else "keys, no stop")
+            print(f"  {'ok ' if ok else 'BAD'} {name}" + ("" if ok else f": got {shown}"))
+            ok_all.append(ok)
+        finally:
+            shutil.rmtree(root)
+    # the two recorded digests (one record per system) are recomputed from the blobs of their commit
+    for name in ("husps-sc2-all-threshold", "husps-long-sc8-all-threshold"):
+        p = os.path.join(VERIFY, name, "run_meta.json")
+        if not os.path.exists(p):
+            print(f"  BAD source digest of {name}: no record")
+            ok_all.append(False)
+            continue
+        meta = json.load(open(p, encoding="utf-8"))
+        tree = _git("rev-parse", meta["git_commit"] + ":src").strip()
+        d = source_digests(tree)
+        ok = meta["source_sha256"] in d
+        print(f"  {'ok ' if ok else 'BAD'} source digest of {name} recomputed from src tree {tree[:9]}"
+              + (f" ({d.get(meta['source_sha256'])})" if ok else ""))
+        ok_all.append(ok)
+    return ok_all
 
 
 def self_test():
@@ -452,6 +712,7 @@ def self_test():
             ok_all.append(ok)
         finally:
             shutil.rmtree(root)
+    ok_all += pattern_self_test()
     print(f"self-test: {sum(ok_all)} of {len(ok_all)} cases as expected")
     return all(ok_all)
 
@@ -460,6 +721,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", default=TREE)
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--verify", default=VERIFY)
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.self_test:
@@ -471,8 +733,11 @@ def main(argv=None):
     band = aa["r"]
     rows = []
     try:
+        check, src_tree, n_commits = git_provenance()
+        print(f"campaign: {n_commits} commits, src tree {src_tree}")
         t, nodes = analyse(a.tree, [pd.read_csv(p) for p in [REPLAY_SHORT] + REPLAY_LONG], band,
-                           st.BOOTSTRAP_RESAMPLES, st.BOOTSTRAP_SEED, lambda k, v, s: rows.append((k, v, s)))
+                           st.BOOTSTRAP_RESAMPLES, st.BOOTSTRAP_SEED, lambda k, v, s: rows.append((k, v, s)),
+                           checks=(a.verify, RECORDS, check))
     except Stop as e:
         sys.exit(f"STOP, no keys: {e}")
     t.drop(columns=["stream_nodes"]).to_csv(os.path.join(a.out, "table_all_threshold.csv"), index=False, lineterminator="\n")
