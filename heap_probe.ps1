@@ -1,9 +1,9 @@
 # Heap probe on DUNNHUMBY: does a heap committed from the start remove the spread of identical mines?
 #
-# One session of the probe registered in results-probe/heap-probe/PREREGISTRATION.md. Run it twice,
-# on two different days, on the measurement machine, with nothing else running:
+# One session of the probe registered in results-probe/heap-probe/PREREGISTRATION.md. Since the addendum
+# of 2026-12-05 the probe is one session, on the measurement machine, with nothing else running:
 #   .\heap_probe.ps1 -Session 1
-#   .\heap_probe.ps1 -Session 2
+# (-Session 2 records a second session, which the analysis then also reports.)
 # Then, on any machine:  python analysis/heap_probe.py
 #
 # Per session and per heap configuration (A: -Xmx48g; B: -Xms<g> -Xmx48g) it runs

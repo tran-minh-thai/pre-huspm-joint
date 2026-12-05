@@ -113,3 +113,17 @@ above is unchanged.
 
 `analysis/heap_probe.py` prints the verdict under both readings: the registered rule (HOLDS or
 FAILS) and the rule with this addendum (HOLDS, FAILS or INCONCLUSIVE).
+
+## Addendum, 2026-12-05 (before the run): one session
+
+The author decided that one session suffices: same machine, same JVM flags and same code in every
+JVM, and the spread that prompted the probe occurred within one JVM (the five mines above). Added
+before any session ran; the text above is unchanged.
+
+1. **One session** (`.\heap_probe.ps1 -Session 1`), configurations A and B alternating as above.
+2. **The verdict uses the spread criterion alone**, in both cells: a cell of B beyond 1.098 makes the
+   hypothesis fail; B within it in both cells holds if a cell of A exceeded 1.098, and is
+   inconclusive otherwise (addendum of 2026-12-03).
+3. **The session criterion is not evaluated.** The probe therefore does not test the shift between
+   sessions (ratio 1.664) itself; `analysis/heap_probe.py` prints this next to the verdict. If a second
+   session is ever recorded, the analysis also prints the registered two-session verdict.

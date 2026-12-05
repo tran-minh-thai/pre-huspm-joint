@@ -13,7 +13,11 @@ B exceeds one. It also says whether configuration A showed the spread at all: if
 phenomenon did not occur during the probe, and a pass of B is reported as INCONCLUSIVE rather than
 as a confirmed hypothesis (addendum of 2026-12-03 to the registration).
 
-Stops, without a verdict, when a session is missing, a JVM did not finish, or two runs of a cell do
+One session is the design since the addendum of 2026-12-05: the verdict then uses the spread alone, and
+the session criterion is reported as not evaluated. With two sessions it also prints the registered
+two-session verdict.
+
+Stops, without a verdict, when session 1 is missing, a JVM did not finish, or two runs of a cell do
 not return the same counters (then they did not run the same mine).
 
   python analysis/heap_probe.py [--root results-probe/heap-probe]
@@ -48,15 +52,15 @@ def sessions(root):
     found = {}
     for d in sorted(glob.glob(os.path.join(root, "*-session[12]"))):
         found.setdefault(d[-1], []).append(d)
-    for s in ("1", "2"):
-        if s not in found:
-            raise Stop(f"session {s} is missing under {root}")
+    if "1" not in found:
+        raise Stop(f"session 1 is missing under {root}")
+    for s in found:
         if len(found[s]) > 1:
             raise Stop(f"session {s} appears {len(found[s])} times: {found[s]}")
-    hosts = {os.path.basename(found[s][0]).rsplit("-session", 1)[0] for s in ("1", "2")}
+    hosts = {os.path.basename(found[s][0]).rsplit("-session", 1)[0] for s in found}
     if len(hosts) != 1:
         raise Stop(f"the two sessions ran on different machines: {sorted(hosts)}")
-    return {s: found[s][0] for s in ("1", "2")}
+    return {s: found[s][0] for s in sorted(found)}
 
 
 def jvm_dirs(session, cell, cfg):
@@ -150,34 +154,44 @@ def analyse(root, mines=5, out=print):
                 gcn = {s: [r["gc_n"] for r in per[s]] for s in per}
                 gcms = {s: [r["gc_ms"] for r in per[s]] for s in per}
                 committed = {s: [r["committed"] for r in per[s]] for s in per}
-            ratio = med["2"] / med["1"]
+            two = "2" in med
+            ratio = med["2"] / med["1"] if two else None
             worst = max(x for s in spreads for x in spreads[s])
             ok_spread = worst <= SPREAD_MAX
-            ok_session = SESSION_BAND[0] <= ratio <= SESSION_BAND[1]
+            ok_session = SESSION_BAND[0] <= ratio <= SESSION_BAND[1] if two else None
             res[(cell, cfg)] = dict(worst_spread=worst, session_ratio=ratio, ok_spread=ok_spread, ok_session=ok_session,
-                                    borderline=gap(worst, SPREAD_MAX, SPREAD_MAX) or gap(ratio, *SESSION_BAND))
+                                    borderline=gap(worst, SPREAD_MAX, SPREAD_MAX) or (two and gap(ratio, *SESSION_BAND)))
             unit = "mine" if cell == "static" else "stream"
             lines.append(f"{cell:6s} {cfg}: spread per {'JVM' if cell == 'static' else 'session'} "
                          + "; ".join(f"session {s} " + ", ".join(f"{x:.3f}" for x in spreads[s]) for s in sorted(spreads))
                          + f" -> worst {worst:.3f} ({'within' if ok_spread else 'BEYOND'} {SPREAD_MAX})")
-            lines.append(f"{'':6s} {cfg}: medians {med['1'] if cell == 'static' else round(med['1'], 2)} / "
-                         f"{med['2'] if cell == 'static' else round(med['2'], 2)} "
-                         f"{'ms' if cell == 'static' else 's'}, session ratio {ratio:.4f} "
-                         f"({'within' if ok_session else 'OUTSIDE'} {SESSION_BAND[0]} to {SESSION_BAND[1]})"
+            fmt = (lambda v: v) if cell == "static" else (lambda v: round(v, 2))
+            lines.append(f"{'':6s} {cfg}: median{'s' if two else ''} " + " / ".join(str(fmt(med[s])) for s in sorted(med))
+                         + f" {'ms' if cell == 'static' else 's'}, "
+                         + (f"session ratio {ratio:.4f} ({'within' if ok_session else 'OUTSIDE'} {SESSION_BAND[0]} to {SESSION_BAND[1]})"
+                            if two else "session ratio not evaluated (one session)")
                          + ("  [borderline: between the registered limit and the unrounded band]" if res[(cell, cfg)]["borderline"] else ""))
-            lines.append(f"{'':6s} {cfg}: gc per {unit}: count median {st.median(gcn['1'] + gcn['2'])}, "
-                         f"time median {st.median(gcms['1'] + gcms['2'])} ms (max {max(gcms['1'] + gcms['2'])}); "
-                         f"committed heap before: {min(committed['1'] + committed['2'])} to {max(committed['1'] + committed['2'])} MB"
+            all_ = lambda d: [x for s in sorted(d) for x in d[s]]
+            lines.append(f"{'':6s} {cfg}: gc per {unit}: count median {st.median(all_(gcn))}, "
+                         f"time median {st.median(all_(gcms))} ms (max {max(all_(gcms))}); "
+                         f"committed heap before: {min(all_(committed))} to {max(all_(committed))} MB"
                          + (f"; gc.log pauses per stream {', '.join(str(r['gc_log'][0]) for s in sorted(per) for r in per[s])}"
                             if cell == "stream" else ""))
-    holds = all(res[(c, "B")]["ok_spread"] and res[(c, "B")]["ok_session"] for c in CELLS)
-    reproduced = not all(res[(c, "A")]["ok_spread"] and res[(c, "A")]["ok_session"] for c in CELLS)
+    # the verdict of the addendum of 2026-12-05: the spread alone
+    holds = all(res[(c, "B")]["ok_spread"] for c in CELLS)
+    reproduced = not all(res[(c, "A")]["ok_spread"] for c in CELLS)
     verdict = verdict_of(holds, reproduced)
     for l in lines:
         out(l)
-    out(f"verdict (registered rule, configuration B): hypothesis {'HOLDS' if holds else 'FAILS'}")
-    out(f"verdict with the addendum of 2026-12-03: {verdict}")
-    out(f"configuration A showed the spread or the session shift: {'yes' if reproduced else 'NO - the phenomenon did not occur, so a pass of B says nothing about the heap'}")
+    out(f"verdict (addendum of 2026-12-05, spread alone, configuration B): {verdict}")
+    out(f"configuration A showed the spread: {'yes' if reproduced else 'NO - the phenomenon did not occur, so a pass of B says nothing about the heap'}")
+    if "2" in ss:
+        holds2 = all(res[(c, "B")]["ok_spread"] and res[(c, "B")]["ok_session"] for c in CELLS)
+        rep2 = not all(res[(c, "A")]["ok_spread"] and res[(c, "A")]["ok_session"] for c in CELLS)
+        out(f"verdict (registered two-session rule): hypothesis {'HOLDS' if holds2 else 'FAILS'}; "
+            f"with the addendum of 2026-12-03: {verdict_of(holds2, rep2)}")
+    else:
+        out("not tested: the shift between sessions (one session, addendum of 2026-12-05)")
     if any(r["borderline"] for r in res.values()):
         out("note: at least one value lies between the registered limits and the unrounded band; see the lines marked borderline")
     return holds, reproduced, res
@@ -194,7 +208,7 @@ def verdict_of(holds, reproduced):
 # ---------------------------------------------------------------------- self-test
 def _write_tree(root, static_ms, stream_s, cand=24554583, counters_shift=None, drop=None):
     """static_ms[(session, cfg)] = list of per-JVM lists of mine times; stream_s[(session, cfg)] = per-JVM times."""
-    for s in ("1", "2"):
+    for s in sorted({k[0] for k in static_ms}):
         if drop == s:
             continue
         base = os.path.join(root, f"HOST-session{s}")
@@ -223,16 +237,21 @@ def _write_tree(root, static_ms, stream_s, cand=24554583, counters_shift=None, d
                     f.write("[1.0s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->3M(256M) 2.345ms\n" * 3)
 
 
-def _case(name, expect, **kw):
+def _case(name, expect, line=None, **kw):
+    """line: a text the printed report must hold (e.g. the two-session verdict)."""
     root = tempfile.mkdtemp(prefix="heap_probe_test_")
+    printed = []
     try:
         _write_tree(root, **kw)
         try:
-            holds, reproduced, _ = analyse(root, out=lambda *_: None)
+            holds, reproduced, _ = analyse(root, out=printed.append)
             got = (verdict_of(holds, reproduced).lower(), "reproduced" if reproduced else "not reproduced")
         except Stop as e:
             got = ("stop", str(e).split(":")[0])
-        ok = got[0] == expect[0] and (len(expect) < 2 or got[1] == expect[1])
+        except Exception as e:          # a crash is a failed case, not a stop
+            got = ("error", f"{type(e).__name__}: {e}")
+        ok = got[0] == expect[0] and (len(expect) < 2 or got[1] == expect[1]) \
+            and (line is None or any(line in p for p in printed))
         print(f"  {'ok ' if ok else 'BAD'} {name}: {got}")
         return ok
     finally:
@@ -244,24 +263,33 @@ def self_test():
     spread = [[7596, 9352, 5493, 8545, 9215]] + [[8000, 8100, 8050, 8020, 7990]] * 4
     stat = {(s, c): (spread if c == "A" else flat) for s in "12" for c in CONFIGS}
     strm = {(s, c): [460, 462, 458, 461, 459] for s in "12" for c in CONFIGS}
+    one = lambda d: {k: v for k, v in d.items() if k[0] == "1"}
     cases = [
         ("A spreads, B flat", ("holds", "reproduced"), dict(static_ms=stat, stream_s=strm)),
         ("B one slow mine", ("fails",),
          dict(static_ms={**stat, ("2", "B"): [[8000, 9000, 8050, 8020, 7990]] + flat[1:]}, stream_s=strm)),
-        ("B session shift in the stream", ("fails",),
-         dict(static_ms=stat, stream_s={**strm, ("2", "B"): [x * 1.12 for x in strm[("1", "B")]]})),
+        ("two sessions, B session shift in the stream: spread verdict holds, two-session verdict fails", ("holds",),
+         dict(static_ms=stat, stream_s={**strm, ("2", "B"): [x * 1.12 for x in strm[("1", "B")]]},
+              line="two-session rule): hypothesis FAILS")),
+        ("one session: the report says the session shift is not tested", ("holds",),
+         dict(static_ms=one(stat), stream_s=one(strm), line="not tested: the shift between sessions")),
         ("B stream spread within a session", ("fails",),
          dict(static_ms=stat, stream_s={**strm, ("1", "B"): [460, 462, 458, 520, 459]})),
         ("A shows nothing", ("inconclusive", "not reproduced"),
          dict(static_ms={(s, c): flat for s in "12" for c in CONFIGS}, stream_s=strm)),
-        ("session 2 missing", ("stop", "session 2 is missing under " ), dict(static_ms=stat, stream_s=strm, drop="2")),
+        ("session 1 missing", ("stop",), dict(static_ms=stat, stream_s=strm, drop="1")),
+        ("one session: A spreads, B flat", ("holds", "reproduced"), dict(static_ms=one(stat), stream_s=one(strm))),
+        ("one session: B one slow mine", ("fails",),
+         dict(static_ms=one({**stat, ("1", "B"): [[8000, 9000, 8050, 8020, 7990]] + flat[1:]}), stream_s=one(strm))),
+        ("one session: B stream spread", ("fails",),
+         dict(static_ms=one(stat), stream_s=one({**strm, ("1", "B"): [460, 462, 458, 520, 459]}))),
+        ("one session: A shows nothing", ("inconclusive", "not reproduced"),
+         dict(static_ms=one({(s, c): flat for s in "12" for c in CONFIGS}), stream_s=one(strm))),
         ("static counters differ", ("stop",), dict(static_ms=stat, stream_s=strm, counters_shift=("static", "2", "B", 3))),
         ("stream counters differ", ("stop",), dict(static_ms=stat, stream_s=strm, counters_shift=("stream", "1", "A", 2))),
     ]
     results = []
     for name, expect, kw in cases:
-        if expect[0] == "stop" and len(expect) > 1:
-            expect = ("stop",)
         results.append(_case(name, expect, **kw))
     print(f"self-test: {sum(results)} of {len(results)} cases as expected")
     return all(results)
