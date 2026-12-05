@@ -132,10 +132,10 @@ def sc2_parts(keys, d, band_r=None, order=SC2_DBS):
 
 
 RULE_A = "table_SC2_rule_a.tex"
-NOTE_A = ("Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$. "
-          "Selection: rescans of the threshold selection (of them at the threshold).")
-NOTE_B = ("Ratios over the fixed lower threshold, except Miner (over the same test and tracking on the proposed "
-          "miner). Floor: tracked patterns on increments taken directly.")
+NOTE_A = ("Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$; "
+          "Selection: rescans of the threshold selection, in parentheses those at the threshold.")
+NOTE_B = ("Ratios over the fixed lower threshold; Miner: over the same rule and tracking on the proposed "
+          "miner; Floor: tracked patterns on increments taken directly.")
 
 
 def sc2_rule(keys, d, band_r=None):
@@ -160,14 +160,15 @@ def sc2_rule(keys, d, band_r=None):
         sys.exit(f"table_SC2_rule: part (a) holds the databases {order}, expected {SC2_DBS}")
     part_b, problems = sc2_parts(keys, d, band_r, order)
     tex = (["\\begin{table}[pos=htbp]\\centering",
-            "\\caption{Rescan rule and single-change arms on the insertion streams}\\label{tab:sc2_rule}",
+            "\\caption{Rescan rule and single-change arms, insertion streams}\\label{tab:sc2_rule}",
             "{\\raggedright (a) Rescan rule\\par}",
-            "{"] + part_a + ["}",
+            # both parts at the table size of every other table of the paper
+            "{\\footnotesize"] + part_a + ["}",
             "\\par\\medskip",
             "{\\raggedright (b) Single-change arms\\par}",
             "{\\footnotesize",
             "\\setlength{\\tabcolsep}{2pt}"] + part_b + ["}",
-            "\\par\\smallskip (a) " + NOTE_A + " (b) " + NOTE_B,
+            "\\par\\smallskip\\raggedright (a) " + NOTE_A + " (b) " + NOTE_B,
             "\\end{table}", ""])
     return "\n".join(tex), problems
 
@@ -197,12 +198,11 @@ def proposed_time(time, cells, row):
     return bold(time)
 
 
-SHORT_NOTE = ("Pre-HUSPM-Joint: runtime summed over the five seeds; Remine to $w=5$: its time over that of the "
-              "arm, with Fixed the fixed lower threshold and $w=5$ the window rule; PIHUP-MOD: the joint rule over "
-              "the rule of PIHUP-MOD at the fixed lower threshold.")
-LONG_NOTE = ("Pre-HUSPM-Joint: runtime summed over the three seeds; Remine to $w=5$: its time over that of the "
-             "arm, with Fixed the fixed lower threshold and $w=5$ the window rule; p99: 99th percentile operation "
-             "time over that of Remine-UUT-R.")
+SHORT_NOTE = ("Pre-HUSPM-Joint: total over the five seeds. Remine to $w=5$: time of Pre-HUSPM-Joint over that of "
+              "the arm (Fixed: fixed lower threshold; $w=5$: window rule). PIHUP-MOD: joint rule over PIHUP-MOD "
+              "rule, both at the fixed lower threshold.")
+LONG_NOTE = ("Pre-HUSPM-Joint: total over the three seeds. Remine to $w=5$: as in Table~\\ref{tab:mixed}. "
+             "p99: 99th-percentile operation time over that of Remine-UUT-R.")
 
 
 def mixed_tables(keys, d, band_r=None):
@@ -287,9 +287,9 @@ def mixed_tables(keys, d, band_r=None):
         problems.append(f"mixed_PIHUPMOD_time_over_joint_range is '{k('mixed_PIHUPMOD_time_over_joint_range')}', "
                         f"the table gives at most {hi:.3f}")
     tail = lambda note: ["\\bottomrule\\end{tabular*}", "\\par\\smallskip\\raggedright " + note, "\\end{table}", ""]
-    short = head("Runtime and time ratios on the short mixed streams", "tab:mixed", two("PIHUP-", "MOD")) + body \
+    short = head("Runtime and time ratios, short mixed streams", "tab:mixed", two("PIHUP-", "MOD")) + body \
         + tail(SHORT_NOTE)
-    long = head("Runtime and time ratios on the long mixed streams", "tab:mixed_long", "p99") + long_body \
+    long = head("Runtime and time ratios, long mixed streams", "tab:mixed_long", "p99") + long_body \
         + tail(LONG_NOTE)
     return {"table_mixed_short.tex": "\n".join(short), "table_mixed_long.tex": "\n".join(long)}, problems
 

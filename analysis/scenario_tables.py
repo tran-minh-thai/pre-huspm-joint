@@ -2013,7 +2013,7 @@ def sc2_tex(totals, region, reps=None):
     # an upper bound, so rounded up to one decimal
     worst = math.ceil(max(rel) * 10 - 1e-9) / 10
     CAPTION_RUNS.append(("SC2_time_table_max_relative_sd_pct", f"{worst:.1f}"))
-    note = [f"Standard deviations at most {worst:.1f}\\% of the mean."]
+    note = [f"Standard deviation at most {worst:.1f}\\% of the mean."]
     if any(mf.ONE_RUN in b for b in body):
         note.append(f"{mf.ONE_RUN}\\,One run.")
     if stopped:
@@ -2021,10 +2021,10 @@ def sc2_tex(totals, region, reps=None):
         if len(counts) != 1:
             raise ValueError(f"table_SC2_runtime.tex: stopped cells with different counts {sorted(counts)}")
         n, m = counts.pop()
-        note.append(f"$^{{\\ddagger}}$\\,Stopped after {n} of the {m} increments.")
-    caption('Runtime (s) of the insertion streams over 100 increments', every, 'SC2_time_table_runs', bare=True)
+        note.append(f"$^{{\\ddagger}}$\\,Stopped after {n} of {m} increments.")
+    caption('Runtime (s) of the insertion streams', every, 'SC2_time_table_runs', bare=True)
     runtime_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
-                             "\\caption{Runtime (s) of the insertion streams over 100 increments}\\label{tab:sc2_time}",
+                             "\\caption{Runtime (s) of the insertion streams}\\label{tab:sc2_time}",
                              # 1.5 pt is 0.68 pt wider than the text with the class fonts (measured)
                              "\\setlength{\\tabcolsep}{1pt}", "\\footnotesize",
                              f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * len(order)}@{{}}}}\\toprule",
@@ -2057,8 +2057,8 @@ def sc2_tex(totals, region, reps=None):
                          + rows + ["\\bottomrule\\end{tabular*}",
                                    # Gain is gain_at_decisions, Eq. gain at the median alpha; Selection is the
                                    # method's rescans, in parentheses those mined at UUT
-                                   "\\par\\smallskip Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$. "
-                                   "Selection: rescans of the threshold selection (of them at the threshold).",
+                                   "\\par\\smallskip Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$; "
+                                   "Selection: rescans of the threshold selection, in parentheses those at the threshold.",
                                    "\\end{table}", ""])
     # the note of the runtime table is written with it (one run, stopped, spread)
     return runtime_tex, rule_tex
@@ -3925,7 +3925,7 @@ def datasets_table(put, out):
                      f"the second of the four thresholds {sweep}")
     two = lambda a, b: f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
     lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{1.5pt}", "\\footnotesize",
-             "\\caption{Databases and the thresholds of the single mines}\\label{tab:datasets}",
+             "\\caption{Databases and thresholds}\\label{tab:datasets}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrrrr@{}}\\toprule",
              " & & & & & & & & \\multicolumn{4}{c@{}}{$\\UUT$ (\\%)} \\\\\\cmidrule(l){9-12}",
              f"Database & $|D|$ & $|I|$ & {two('Elem./', 'seq.')} & {two('Items/', 'seq.')} & "
@@ -3949,7 +3949,7 @@ def datasets_table(put, out):
     lines[-1] = lines[-1] + "\\bottomrule"
     lines += ["\\end{tabular*}",
               "\\par\\smallskip "
-              + ("$^{\\dagger}$\\,Retail log only; $|D|$ after its last day. "
+              + ("$^{\\dagger}$\\,Retail log; $|D|$ after its last day. "
                  if (t["utilities"] == "replayed").any() else "")
               # SC1 and SC3 sweep the four thresholds; every other scenario mines at the default
               # (AutomatedExperimentRunner: ds.suSweep in SC1 and SC3 only, ds.defaultSu elsewhere)
