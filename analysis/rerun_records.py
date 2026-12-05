@@ -18,7 +18,8 @@ The rewritten command is printed before it runs, and record_run stores it in the
 
 --max-hours / --min-hours select by the duration of the old record, so that the short ones can
 run on one machine and the long ones on another. A record that already has a run_meta.json with
-exit code 0 and the source digest of the working tree is skipped (the same src/, whatever the
+exit code 0 and the source digest of the working tree (record_run.source_digest, or the legacy
+digest of records written before 2026-12-05, recomputed on this machine) is skipped (the same src/, whatever the
 commit), so that running the same command again continues, on this machine or another one.
 A record is also audited against the old one (audit): a failed operation the old run did not have
 (a line "] EXC:" or "] FAILED after" in console.txt), or fewer comparisons in the lines
@@ -214,7 +215,9 @@ def main():
     recs = records()
     sys.path.insert(0, str(ROOT / "analysis"))
     import record_run
-    digest = record_run.source_digest()[0]
+    # a record written before the digest became system-independent carries the legacy value, which
+    # this machine reproduces for the records it wrote itself
+    digests = {record_run.source_digest()[0], record_run.legacy_source_digest()}
     build = a.build or "build-rerun"
 
     chosen = []
@@ -263,7 +266,7 @@ def main():
         mf = out / "run_meta.json"
         if mf.exists():
             mm = json.loads(mf.read_text(encoding="utf-8"))
-            if mm.get("exit_code") == 0 and mm.get("source_sha256") == digest and not (out / "AUDIT_FAILED.txt").exists():
+            if mm.get("exit_code") == 0 and mm.get("source_sha256") in digests and not (out / "AUDIT_FAILED.txt").exists():
                 print("   already recorded on this src/ with exit 0: skipped", flush=True)
                 skipped += 1
                 continue

@@ -31,7 +31,7 @@ proposed method, from results/campaign-all-threshold, by the analysis registered
   patterns the pattern checks of the arm against Pre-HUSPM-Joint-fixed-threshold after every operation
            (results/verify-joint/husps-*-all-threshold, RECORDS): every record exits 0 and ran on the
            src tree under which the campaign was written (the tree of its commit, and its source_sha256
-           recomputed from that tree as record_run.py computes it on macOS or on Windows); every checked
+           recomputed from that tree: the LF digest, or the legacy Windows digest of records before 2026-12-05); every checked
            stream has one reference row per row of the arm and as many rows as the same stream of the
            campaign (operations + 1); the streams and settings no record covers are written as keys.
 
@@ -361,10 +361,10 @@ def _git(*args):
 
 
 def source_digests(tree):
-    """The source_sha256 that record_run.py writes for a checkout of this src tree, on each system it
-    ran on: on macOS the files keep LF and the paths sort as they are spelled; on Windows git checks
-    the files out with CRLF and WindowsPath sorts the paths without case (and with a backslash), so
-    the same commit gives another digest. Both are recomputed from the blobs of the tree."""
+    """The source_sha256 values a record of this src tree can carry, recomputed from its blobs: the
+    LF digest (paths sorted with case, LF), which record_run.digest_of writes on every system since
+    2026-12-05 and which macOS wrote before; and the legacy Windows digest written before that date
+    (git checks the files out with CRLF there, and WindowsPath sorts the paths without case)."""
     import hashlib
     import subprocess
     entries = [ln.split("\t", 1) for ln in _git("ls-tree", "-r", tree).splitlines()]
@@ -372,8 +372,8 @@ def source_digests(tree):
     blobs = {p: subprocess.run(["git", "cat-file", "blob", b], cwd=REPO, check=True, capture_output=True).stdout
              for p, b in files.items()}
     out = {}
-    for name, order, crlf in (("macOS", sorted(files), False),
-                              ("Windows", sorted(files, key=lambda p: p.lower().replace("/", "\\")), True)):
+    for name, order, crlf in (("LF digest", sorted(files), False),
+                              ("legacy Windows digest", sorted(files, key=lambda p: p.lower().replace("/", "\\")), True)):
         h = hashlib.sha256()
         for p in order:
             h.update(p.encode())
@@ -386,7 +386,7 @@ def source_digests(tree):
 def git_provenance():
     """The src tree of every commit that wrote results/campaign-all-threshold (one tree, or stop), and
     a check that a record ran on that tree: the tree of its commit is the campaign's, and its
-    source_sha256 is the digest of that tree on macOS or on Windows (so the files compiled were the
+    source_sha256 is the LF digest or the legacy Windows digest of that tree (so the files compiled were the
     commit's; record_run.py refuses to run with src changed)."""
     commits = _git("log", "--format=%H", "--", "results/campaign-all-threshold").split()
     if not commits:
@@ -403,8 +403,8 @@ def git_provenance():
         if t != tree:
             raise Stop(f"{name}: commit {commit[:9]} has src tree {t[:9]}, the campaign {tree[:9]}")
         if meta.get("source_sha256") not in digests:
-            raise Stop(f"{name}: source_sha256 {str(meta.get('source_sha256'))[:12]} is the digest of src tree "
-                       f"{tree[:9]} neither on macOS nor on Windows")
+            raise Stop(f"{name}: source_sha256 {str(meta.get('source_sha256'))[:12]} is neither the LF digest nor "
+                       f"the legacy Windows digest of src tree {tree[:9]}")
         return digests[meta["source_sha256"]]
     return check, tree, len(commits)
 
@@ -439,7 +439,8 @@ def pattern_checks(df, verify_root, records, provenance, put):
             meta = json.load(open(meta_path, encoding="utf-8"))
             if meta.get("exit_code") != 0:
                 raise Stop(f"{name}: exit code {meta.get('exit_code')!r}")
-            system = provenance(name, meta)
+            provenance(name, meta)
+            system = str(meta.get("os", "unknown")).split(" ")[0] or "unknown"
             systems[system] = systems.get(system, 0) + 1
             f = pd.read_csv(f_path)
             if set(f["arm"]) != {REFERENCE, ARM}:
@@ -556,7 +557,7 @@ def _fake_verify(root, drop_seed=None, short=False, status=None, extra=None, exi
             continue
         d = os.path.join(out, name)
         os.makedirs(d)
-        json.dump({"exit_code": exit_code if name == "v-sc2" else 0, "git_commit": "x",
+        json.dump({"exit_code": exit_code if name == "v-sc2" else 0, "git_commit": "x", "os": "Darwin 25.0",
                    "refused": refused and name == "v-mixed"}, open(os.path.join(d, "run_meta.json"), "w"))
         rows = []
         for sc, seed in ss:
@@ -591,7 +592,7 @@ def pattern_self_test():
              "verify_all_threshold_SC2_streams": "1 of 1 (scenario, database) pairs, 1 of 1 streams",
              "verify_all_threshold_mixed_streams": "1 of 1 (scenario, database) pairs, 5 of 5 streams",
              "verify_all_threshold_settings_unchecked": "none",
-             "verify_all_threshold_records_by_system": "2 on macOS"}
+             "verify_all_threshold_records_by_system": "2 on Darwin"}
     cases = [
         ("pattern checks, all match", {}, recs, clean),
         ("a comparison with status mismatch", dict(status="mismatch"), recs,

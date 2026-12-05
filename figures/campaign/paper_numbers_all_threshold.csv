@@ -489,5 +489,5 @@ verify_all_threshold_comparisons,38873,results/verify-joint/husps-*-all-threshol
 verify_all_threshold_mismatches,0,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_reference_arm,Pre-HUSPM-Joint-fixed-threshold,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_records,13 records: husps-sc2-all-threshold; husps-mixed-all-threshold; husps-long-sc8-all-threshold; husps-long-sc8-dunnhumby-all-threshold; husps-long-sc8p-all-threshold; husps-long-sc8p-dunnhumby-all-threshold; husps-long-sc9-all-threshold; husps-long-sc9-dunnhumby-all-threshold; husps-long-sc10-all-threshold; husps-long-sc10-dunnhumby-all-threshold; husps-long-sc10h-all-threshold; husps-long-sc10h-dunnhumby-all-threshold; husps-long-sc11-all-threshold,results/verify-joint/husps-*-all-threshold/verify_husps.csv
-verify_all_threshold_records_by_system,11 on Windows; 2 on macOS,results/verify-joint/husps-*-all-threshold/verify_husps.csv
+verify_all_threshold_records_by_system,2 on Darwin; 11 on Windows,results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_settings_unchecked,"SC5 (3 (scenario, database) pairs)",results/verify-joint/husps-*-all-threshold/verify_husps.csv

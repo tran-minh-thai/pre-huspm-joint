@@ -28,17 +28,79 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def source_digest():
+def digest_of(files):
+    """sha256 over {posix path relative to the repository: bytes}, the same on every system: the paths
+    sort as posix strings, case counted, and CRLF counts as LF (git checks the sources out with CRLF
+    on Windows). For a tree whose files hold no CR this is the digest the files give on macOS."""
     h = hashlib.sha256()
-    files = sorted(p for p in (ROOT / "src").rglob("*.java"))
+    for rel in sorted(files):
+        h.update(rel.encode())
+        h.update(b"\0")
+        h.update(files[rel].replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
+def source_files(root=ROOT):
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in (root / "src").rglob("*.java")}
+
+
+def source_digest(root=ROOT):
+    files = source_files(root)
+    return digest_of(files), len(files)
+
+
+def legacy_source_digest(root=ROOT):
+    """The digest record_run wrote up to 2026-12-05, kept to recognise those records: raw bytes and
+    the order of sorted() on the platform's paths, so on Windows (CRLF, paths sorted without case) it
+    differs from the macOS value for the same commit. Computed on the machine that wrote the record,
+    it equals that record's source_sha256."""
+    h = hashlib.sha256()
+    files = sorted(p for p in (root / "src").rglob("*.java"))
     for p in files:
-        h.update(p.relative_to(ROOT).as_posix().encode())
+        h.update(p.relative_to(root).as_posix().encode())
         h.update(b"\0")
         h.update(p.read_bytes())
-    return h.hexdigest(), len(files)
+    return h.hexdigest()
+
+
+def self_test():
+    """digest_of is the same for a tree checked out with LF and with CRLF, and whatever the order the
+    files are listed in (on Windows sorted() puts src/a/B.java after src/a/a.java); it changes when one
+    byte of code changes, and differs from the raw-byte digest of the CRLF checkout."""
+    lf = {"src/a/B.java": b"class B {\n}\n", "src/a/a.java": b"class a {\n  int x;\n}\n", "src/Z.java": b"class Z {}\n"}
+    crlf = {k: v.replace(b"\n", b"\r\n") for k, v in lf.items()}
+    windows_order = dict(sorted(crlf.items(), key=lambda kv: kv[0].lower()))
+    changed = {**lf, "src/a/a.java": b"class a {\n  int y;\n}\n"}
+    raw = hashlib.sha256()
+    for rel in sorted(crlf):
+        raw.update(rel.encode() + b"\0" + crlf[rel])
+    cases = [
+        ("LF and CRLF checkouts give one digest", digest_of(lf) == digest_of(crlf)),
+        ("the order the files are listed in does not matter", digest_of(lf) == digest_of(windows_order)),
+        ("one changed byte changes the digest", digest_of(lf) != digest_of(changed)),
+        ("the raw bytes of the CRLF checkout give another digest", raw.hexdigest() != digest_of(crlf)),
+    ]
+    import shutil
+    import tempfile
+    d = pathlib.Path(tempfile.mkdtemp(prefix="record_run_test_"))
+    try:
+        for rel, b in lf.items():
+            (d / rel).parent.mkdir(parents=True, exist_ok=True)
+            (d / rel).write_bytes(b)
+        cases.append(("source_digest reads the tree as digest_of hashes it", source_digest(d) == (digest_of(lf), 3)))
+        cases.append(("the legacy digest of an LF tree sorted as spelled is the new one", legacy_source_digest(d) == digest_of(lf)
+                      or platform.system() == "Windows"))
+    finally:
+        shutil.rmtree(d)
+    for name, ok in cases:
+        print(f"  {'ok ' if ok else 'BAD'} {name}")
+    print(f"self-test: {sum(ok for _, ok in cases)} of {len(cases)} cases as expected")
+    return all(ok for _, ok in cases)
 
 
 def main():
+    if sys.argv[1:] == ["--self-test"]:
+        sys.exit(0 if self_test() else 1)
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--build", default="build",
@@ -86,6 +148,7 @@ def main():
         "git_commit": git("rev-parse", "HEAD"),
         "tree": "clean" if not git("status", "--porcelain") else "src clean, other files modified",
         "source_sha256": digest,
+        "source_sha256_rule": "posix paths sorted with case, CRLF read as LF (record_run.digest_of)",
         "source_files": nfiles,
         "java": java[0] if java else "",
         "os": f"{platform.system()} {platform.release()} ({platform.platform()})",
