@@ -1,0 +1,15 @@
+static A: spread per JVM session 1 1.027, 1.022, 1.025, 1.027, 1.023 -> worst 1.027 (within 1.098)
+       A: median 5320 ms, session ratio not evaluated (one session)
+       A: gc per mine: count median 2, time median 106 ms (max 175); committed heap before: 768 to 1856 MB
+static B: spread per JVM session 1 1.051, 1.044, 1.043, 1.036, 1.037 -> worst 1.051 (within 1.098)
+       B: median 5244 ms, session ratio not evaluated (one session)
+       B: gc per mine: count median 1, time median 53 ms (max 126); committed heap before: 49152 to 49152 MB
+stream A: spread per session session 1 1.098 -> worst 1.098 (within 1.098)
+       A: median 399.1 s, session ratio not evaluated (one session)
+       A: gc per stream: count median 2004, time median 246174 ms (max 249469); committed heap before: 1024 to 1024 MB; gc.log pauses per stream 2007, 2007, 2007, 2007, 2007
+stream B: spread per session session 1 1.094 -> worst 1.094 (within 1.098)
+       B: median 400.77 s, session ratio not evaluated (one session)
+       B: gc per stream: count median 2004, time median 124764 ms (max 125606); committed heap before: 49152 to 49152 MB; gc.log pauses per stream 2004, 2004, 2004, 2004, 2004
+verdict (addendum of 2026-12-05, spread alone, configuration B): INCONCLUSIVE
+configuration A showed the spread: NO - the phenomenon did not occur, so a pass of B says nothing about the heap
+not tested: the shift between sessions (one session, addendum of 2026-12-05)

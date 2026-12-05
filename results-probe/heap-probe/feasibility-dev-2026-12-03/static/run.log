@@ -1,0 +1,12 @@
+probe header: database=DUNNHUMBY arm=HUSP-SP mines=3 threshold=0.001158 sequences=18790 heap_max_mb=24576
+probe,mine,runtime_ms,candidates,committed_mb_before,used_mb_before,gc_count,gc_ms
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=243MB / total=528MB / max=24576MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=4228ms cand=24554583 pat=33 heapDelta=218MB
+probe,1,4228,24554583,528,279,2,84
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=860MB / total=1248MB / max=24576MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=4393ms cand=24554583 pat=33 heapDelta=316MB
+probe,2,4393,24554583,1248,387,2,33
+>> RUNNING HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0  (heap free=473MB / total=752MB / max=24576MB)
+[HUSP-SP/DUNNHUMBY/SC1_su=0.001158#0] OK t=4415ms cand=24554583 pat=33 heapDelta=352MB
+probe,3,4415,24554583,752,276,2,39
+java -Xmx24g -Xss64m -Dstatic.warmup=false -Dalgo.only=HUSP-SP  -cp $S/build   15.31s user 0.16s system 113% cpu 13.615 total

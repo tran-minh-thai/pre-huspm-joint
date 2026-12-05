@@ -160,7 +160,7 @@ def analyse(root, mines=5, out=print):
             ok_spread = worst <= SPREAD_MAX
             ok_session = SESSION_BAND[0] <= ratio <= SESSION_BAND[1] if two else None
             res[(cell, cfg)] = dict(worst_spread=worst, session_ratio=ratio, ok_spread=ok_spread, ok_session=ok_session,
-                                    borderline=gap(worst, SPREAD_MAX, SPREAD_MAX) or (two and gap(ratio, *SESSION_BAND)))
+                                    borderline=SPREAD_MAX < worst <= UNROUNDED[1] or bool(two and gap(ratio, *SESSION_BAND)))
             unit = "mine" if cell == "static" else "stream"
             lines.append(f"{cell:6s} {cfg}: spread per {'JVM' if cell == 'static' else 'session'} "
                          + "; ".join(f"session {s} " + ", ".join(f"{x:.3f}" for x in spreads[s]) for s in sorted(spreads))
@@ -237,8 +237,8 @@ def _write_tree(root, static_ms, stream_s, cand=24554583, counters_shift=None, d
                     f.write("[1.0s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->3M(256M) 2.345ms\n" * 3)
 
 
-def _case(name, expect, line=None, **kw):
-    """line: a text the printed report must hold (e.g. the two-session verdict)."""
+def _case(name, expect, line=None, absent=None, **kw):
+    """line: a text the printed report must hold (e.g. the two-session verdict); absent: a text it must not hold."""
     root = tempfile.mkdtemp(prefix="heap_probe_test_")
     printed = []
     try:
@@ -251,7 +251,8 @@ def _case(name, expect, line=None, **kw):
         except Exception as e:          # a crash is a failed case, not a stop
             got = ("error", f"{type(e).__name__}: {e}")
         ok = got[0] == expect[0] and (len(expect) < 2 or got[1] == expect[1]) \
-            and (line is None or any(line in p for p in printed))
+            and (line is None or any(line in p for p in printed)) \
+            and (absent is None or not any(absent in p for p in printed))
         print(f"  {'ok ' if ok else 'BAD'} {name}: {got}")
         return ok
     finally:
@@ -285,6 +286,10 @@ def self_test():
          dict(static_ms=one(stat), stream_s=one({**strm, ("1", "B"): [460, 462, 458, 520, 459]}))),
         ("one session: A shows nothing", ("inconclusive", "not reproduced"),
          dict(static_ms=one({(s, c): flat for s in "12" for c in CONFIGS}), stream_s=one(strm))),
+        ("one session: spreads well inside the limit are not marked borderline", ("inconclusive",),
+         dict(static_ms=one({(s, c): flat for s in "12" for c in CONFIGS}), stream_s=one(strm), absent="borderline")),
+        ("one session: B stream spread just above the limit is marked borderline", ("fails",),
+         dict(static_ms=one(stat), stream_s=one({**strm, ("1", "B"): [460, 460, 460, 460, 460 * 1.0981]}), line="borderline")),
         ("static counters differ", ("stop",), dict(static_ms=stat, stream_s=strm, counters_shift=("static", "2", "B", 3))),
         ("stream counters differ", ("stop",), dict(static_ms=stat, stream_s=strm, counters_shift=("stream", "1", "A", 2))),
     ]

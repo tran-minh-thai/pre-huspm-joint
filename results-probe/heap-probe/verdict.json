@@ -1,0 +1,33 @@
+{
+ "static/A": {
+  "worst_spread": 1.0269612432128814,
+  "session_ratio": null,
+  "ok_spread": true,
+  "ok_session": null,
+  "borderline": false
+ },
+ "static/B": {
+  "worst_spread": 1.0506620610247552,
+  "session_ratio": null,
+  "ok_spread": true,
+  "ok_session": null,
+  "borderline": false
+ },
+ "stream/A": {
+  "worst_spread": 1.0977881376554517,
+  "session_ratio": null,
+  "ok_spread": true,
+  "ok_session": null,
+  "borderline": false
+ },
+ "stream/B": {
+  "worst_spread": 1.0935988814069237,
+  "session_ratio": null,
+  "ok_spread": true,
+  "ok_session": null,
+  "borderline": false
+ },
+ "holds": true,
+ "a_reproduced": false,
+ "verdict": "INCONCLUSIVE"
+}
