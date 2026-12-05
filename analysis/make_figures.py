@@ -210,13 +210,16 @@ ALGO_LABEL = {
 # and of distinct hues, so that the series drawn together in one figure differ clearly on a white
 # background:
 #   static figures       Pre-HUSPM-Joint, Pre-HUSPM, IncUSP-Miner+, HUSP-ULL, HUSP-SP, USpan
-#                        red, blue, green, purple, brown, dark teal
+#                        red, blue, green, purple, brown, black
 #   incremental figures  Pre-HUSPM-Joint, Pre-HUSPM-SWUmax, Pre-HUSPM-TSU, IncUSP-Miner+, Remine,
 #                        Remine-UUT: red, blue, dark goldenrod, green, black, deep blue
 # Chosen by search over dark colours: every two of the nine differ by a CIE76 distance of at least
 # 44.8, and every colour has a contrast ratio of at least 3.2 against white. Remine-UUT's deep blue
 # (2026-11-12) replaces a pink read as close to the proposal's red: 90.6 from the blue of
 # Pre-HUSPM-SWUmax and 116.2 from black, the two nearest it in the incremental figures; contrast 11.2.
+# USpan was dark teal until 2026-12-05 and is now black: the teal sat next to the blue of Pre-HUSPM in
+# Fig. 1. Black is also Remine's colour, but USpan is drawn only in the static figures and Remine only in
+# the incremental ones, so no figure holds both.
 # Pre-HUSPM in the static scenarios and Pre-HUSPM-SWUmax are the same algorithm and share a style.
 # Lines and marker edges are coloured, nothing is filled, and the dash patterns, hollow markers and
 # textures stay, so a figure printed in black and white still reads.
@@ -231,7 +234,7 @@ SERIES_STYLE = {
     "Remine-own-UUT":      ("#0000CD", "+", (0, (3, 1.5)),                    "oo"),
     "HUSP-ULL":            ("#7B3294", "s", (0, (4, 1.5)),                    "////"),
     "HUSP-SP":             ("#8C564B", "v", (0, (4, 1.5, 1, 1.5)),            "\\\\"),
-    "USpan":               ("#01665E", "o", (0, (1, 1.5)),                    ""),
+    "USpan":               ("#000000", "o", (0, (1, 1.5)),                    ""),
 }
 ALGO_COLOR = {a: v[0] for a, v in SERIES_STYLE.items()}
 ALGO_MARKER = {a: v[1] for a, v in SERIES_STYLE.items()}
@@ -723,11 +726,14 @@ def panel_grid(n, ncols=PANEL_COLS, h=PANEL_H, width=LINEWIDTH_IN):
 # %% ------------------------------------------------------------------ Cell 3
 #    STATIC MINING (SC1 on D_init, SC3 on the whole database): metric vs threshold
 def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
-                       metrics=("runtime_ms", "explored_nodes"), stacked=False, h=None):
+                       metrics=("runtime_ms", "explored_nodes"), stacked=False, h=None, with_sc=True):
     """stacked: the metrics are printed one above the other with the same panels (Fig. 1 of the paper).
     The first then names each panel by its database above it, carries the legend above the panels on
     as few rows as fit, and prints no x labels; the later ones print the x labels and "UUT (%)",
-    without names or legend. h: the height of a row of panels, in inches (default PANEL_H)."""
+    without names or legend. h: the height of a row of panels, in inches (default PANEL_H).
+    with_sc: the file name carries the scenario code (fig_scalability_SC1_runtime_ms.pdf); Fig. 1 of the
+    paper is written without it (fig_scalability_runtime_ms.pdf), since no scenario code is printed."""
+    stem = f"{tag}_{sc}" if with_sc else tag
     df = load_mean(sc)
     if df is None:
         return
@@ -759,7 +765,7 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
                     keys = [(sc, ds, round(float(v), 9), "once") for v in ok["su"]]
                     missing = [k for k in keys if k not in stop]
                     if missing:
-                        sys.exit(f"{tag}_{sc}_{metric}: no root count for {missing}; "
+                        sys.exit(f"{stem}_{metric}: no root count for {missing}; "
                                  "run analysis/root_items.py")
                     ys = ys - np.array([stop[k] for k in keys], float)
                 # the four levels are evenly spaced on the axis and labelled with their
@@ -807,14 +813,14 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
                 ax.set_xlim(-margin, n - 1 + margin)
                 fig.canvas.draw()
                 if not overlapping(ax):
-                    print(f"[labels] {tag}_{sc}_{metric} {ds}: the UUT labels overlap at {FONT_PT} pt with "
+                    print(f"[labels] {stem}_{metric} {ds}: the UUT labels overlap at {FONT_PT} pt with "
                           f"the margin 0.3; margin {margin} of a level spacing, all {n} labels kept")
                     break
             else:
                 ax.set_xlim(-0.3, n - 0.7)
                 texts = [t.get_text() for t in ax.get_xticklabels()]
                 ax.set_xticklabels([t if k in (0, len(texts) - 1) else "" for k, t in enumerate(texts)])
-                print(f"[labels] {tag}_{sc}_{metric} {ds}: the UUT labels overlap "
+                print(f"[labels] {stem}_{metric} {ds}: the UUT labels overlap "
                       f"at {FONT_PT} pt; only the lowest and highest are labelled")
         # The metrics are stacked in one figure of the manuscript, (a) above (b): the legend is drawn
         # on the first only. A later metric keeps its own legend when it shows an entry the first
@@ -828,34 +834,34 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
             shared_legend(fig, axes, y=title_top + 0.01)
             fig.canvas.draw()
             nc = fig.legends[0]._ncols if fig.legends else 0
-            print(f"[legend] {tag}_{sc}_{metric}: above the panels, {len(entries)} entries on "
+            print(f"[legend] {stem}_{metric}: above the panels, {len(entries)} entries on "
                   f"{-(-len(entries) // nc) if nc else 0} row(s)")
             legend_labels = list(entries)
             tb = fig.get_tightbbox(fig.canvas.get_renderer())
             stack_x = (tb.x0, tb.x1)
-            save(fig, f"{tag}_{sc}_{metric}.pdf")
+            save(fig, f"{stem}_{metric}.pdf")
         elif stacked and set(entries) <= set(legend_labels or []):
-            print(f"[legend] {tag}_{sc}_{metric}: same entries as the legend above it; no legend")
-            save(fig, f"{tag}_{sc}_{metric}.pdf", x_range=stack_x)
+            print(f"[legend] {stem}_{metric}: same entries as the legend above it; no legend")
+            save(fig, f"{stem}_{metric}.pdf", x_range=stack_x)
         elif legend_labels is None or not set(entries) <= set(legend_labels):
             if legend_labels is not None:
-                print(f"[legend] {tag}_{sc}_{metric}: entries {sorted(set(entries) - set(legend_labels))} "
+                print(f"[legend] {stem}_{metric}: entries {sorted(set(entries) - set(legend_labels))} "
                       "are not in the legend of the first metric; legend kept")
-            place_legend(fig, axes, f"{tag}_{sc}_{metric}", ncol=3)
+            place_legend(fig, axes, f"{stem}_{metric}", ncol=3)
             legend_labels = (legend_labels or []) + [e for e in entries if e not in (legend_labels or [])]
-            save(fig, f"{tag}_{sc}_{metric}.pdf")
+            save(fig, f"{stem}_{metric}.pdf")
         else:
             # Place the legend to learn the width it gives, then remove it: the figure keeps the
             # width and panel positions of the one above it and loses only the legend's height.
-            place_legend(fig, axes, f"{tag}_{sc}_{metric}", ncol=3)
+            place_legend(fig, axes, f"{stem}_{metric}", ncol=3)
             tb = fig.get_tightbbox(fig.canvas.get_renderer())
             for leg in list(fig.legends):
                 leg.remove()
             for ax in axes:
                 if ax.get_legend() is not None:
                     ax.get_legend().remove()
-            print(f"[legend] {tag}_{sc}_{metric}: same entries as the legend above it; no legend")
-            save(fig, f"{tag}_{sc}_{metric}.pdf", x_range=(tb.x0, tb.x1))
+            print(f"[legend] {stem}_{metric}: same entries as the legend above it; no legend")
+            save(fig, f"{stem}_{metric}.pdf", x_range=(tb.x0, tb.x1))
 
 
 # %% ------------------------------------------------------------------ Cell 4
@@ -1872,7 +1878,7 @@ def main():
     print(f"DATA_DIR = {DATA_DIR}\nOUT_DIR  = {OUT_DIR}")
     print(f"databases from common.Datasets: {', '.join(DATASETS) or 'none found'}\n")
 
-    figset_scalability("SC3", "fig_scalability", stacked=True, h=SC3_PANEL_H)   # runtime + explored vs su, whole DB
+    figset_scalability("SC3", "fig_scalability", stacked=True, h=SC3_PANEL_H, with_sc=False)   # runtime + explored vs su, whole DB
     figset_incremental()                               # SC2 cumulative runtime, 7 databases
     figset_c5_ablation()                               # SC7 C5 on / off
     figset_block_size()                                # SC7 block size, three panels

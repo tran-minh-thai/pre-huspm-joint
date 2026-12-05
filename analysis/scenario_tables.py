@@ -22,7 +22,9 @@ make_figures.main() calls export_all(). Writes:
     table_SC7_block_index.csv    SC7: the increments without a rescan, with and without the index
     table_agreement.csv          HUSP-count agreement of every finished arm in SC1, SC3, SC5
     paper_numbers.csv            every number the paper quotes, key -> value
-    table_SC2_runtime.tex, table_SC2_rule.tex   the two SC2 tables of the paper
+    table_SC2_runtime.tex        the SC2 runtime table of the paper
+    table_SC2_rule_a.tex         the rescan rule on SC2; analysis/summary_tables.py prints it as part (a)
+                                 of table_SC2_rule.tex
     table_databases.tex          the databases and the thresholds of SC1 and SC3
 """
 import glob
@@ -4832,7 +4834,8 @@ def export_all(out_dir=None):
             open(os.path.join(out, "table_SC2_runtime.tex"), "w", encoding="utf-8").write(runtime_tex)
             # full precision (not mf.write_csv, which rounds): a check compares means and run ranges
             pd.DataFrame(SC2_RUNTIME_CELLS).to_csv(os.path.join(out, "table_SC2_runtime_cells.csv"), index=False)
-            open(os.path.join(out, "table_SC2_rule.tex"), "w", encoding="utf-8").write(rule_tex)
+            # part (a) of table_SC2_rule.tex, which analysis/summary_tables.py writes with part (b)
+            open(os.path.join(out, "table_SC2_rule_a.tex"), "w", encoding="utf-8").write(rule_tex)
             h = mf.rescan_hypothesis(region)
             put("SC2_prediction", h["verdict"], "table_SC2_operating_region.csv")
             # the same test on the databases for which the prediction was fixed before the runs

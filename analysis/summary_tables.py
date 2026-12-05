@@ -11,11 +11,14 @@ outputs it reads from --dir:
     table_total_counter.csv                     the joint rule and the rule of PIHUP-MOD, one session
 
 Writes into --dir:
-    table_SC2_parts.tex   SC2, one row per database: the arms that change one part of the method at the
-                          fixed lower threshold (rescan test, tracking, miner, discard floor) and the threshold
-                          selection
-    table_mixed_long.tex  the time of the method over that of each arm: the mixed scenarios (summed over
-                          the seeds) and the long streams
+    table_SC2_rule.tex    SC2, one table in two parts: (a) the rescan rule, the table that
+                          scenario_tables.py writes as table_SC2_rule_a.tex, taken over unchanged; (b) one row
+                          per database, in the order of (a): the arms that change one part of the method at
+                          the fixed lower threshold (rescan test, tracking, miner, discard floor) and the
+                          threshold selection
+    table_mixed_short.tex the runtime of the method and its time over that of each arm on the short mixed
+                          streams (summed over the seeds; label tab:mixed)
+    table_mixed_long.tex  the same on the long streams (label tab:mixed_long)
 
 Every cell that the text once printed as a key is read from that key, so the table and the key cannot
 differ. The cells without a key of their own (the 99th percentile ratio, the
@@ -23,8 +26,8 @@ PIHUP-MOD column) are computed here and checked against the keys that summarise 
 A key that is missing stops the run: a cell is never left out silently.
 
 Bold, in both tables, marks a ratio by which the configuration of its column is faster beyond the A/A tie
-band (r of analysis/aa_band.py, unrounded): in table_mixed_long a ratio above r (the arm is faster; not the
-p99 column), in table_SC2_parts a time ratio below 1/r (Rule, Tracking time, Miner, Selection; not the
+band (r of analysis/aa_band.py, unrounded): in table_mixed_short and table_mixed_long a ratio above r (the arm is faster; not the
+p99 column), in part (b) of table_SC2_rule a time ratio below 1/r (Rule, Tracking time, Miner, Selection; not the
 tracked-set columns). A cell read from a key is printed rounded; its unrounded value lies within half a
 unit of the last printed decimal, so it is classified when both ends of that interval fall on the same
 side of the bound. A cell left undecided stops the run.
@@ -95,10 +98,11 @@ def rows_of(path):
         return list(csv.DictReader(f))
 
 
-def sc2_parts(keys, d, band_r=None):
-    k = lambda name: keys[name] if name in keys else sys.exit(f"table_SC2_parts: key {name} missing")
+def sc2_parts(keys, d, band_r=None, order=SC2_DBS):
+    """Part (b) of table_SC2_rule: the tabular, its rows in the given order of databases."""
+    k = lambda name: keys[name] if name in keys else sys.exit(f"table_SC2_rule (b): key {name} missing")
     lines, problems = [], []
-    for db in SC2_DBS:
+    for db in order:
         direct = f"SC2_floor_min_floor_over_max_floor_{db}_tracked_direct"
         cells = [first(k(f"SC2_isolation_rule_Joint-miner+TSU_over_fixed_floor_{db}")),
                  first(k(f"SC2_isolation_rule_Joint-miner+SWUmax_over_fixed_floor_{db}")),
@@ -113,24 +117,58 @@ def sc2_parts(keys, d, band_r=None):
         for i, col in ((0, "Rule TSU"), (1, "Rule SWUmax"), (3, "Tracking time"), (4, "Miner"), (7, "Selection")):
             b = side(cells[i], lambda x: x < 1 / band_r)
             if b is None:
-                sys.exit(f"table_SC2_parts: {db} {col} {cells[i]} is within rounding of the tie band 1/r = {1 / band_r:.6f}")
+                sys.exit(f"table_SC2_rule (b): {db} {col} {cells[i]} is within rounding of the tie band 1/r = {1 / band_r:.6f}")
             if b:
-                BOLD.append(f"table_SC2_parts: {db} {col} {cells[i]}")
+                BOLD.append(f"table_SC2_rule (b): {db} {col} {cells[i]}")
                 cells[i] = bold(cells[i])
         lines.append(f"{db} & " + " & ".join(cells) + " \\\\")
-    tex = ["\\begin{table}[pos=htbp]\\centering",
-           "\\caption{Single-change arms on the insertion streams}\\label{tab:sc2_parts}",
-           "\\footnotesize",
-           "\\setlength{\\tabcolsep}{2pt}",
-           "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrr@{}}\\toprule",
+    tex = ["\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrr@{}}\\toprule",
            " & \\multicolumn{2}{c}{Rule} & \\multicolumn{2}{c}{Tracking} & Miner & \\multicolumn{2}{c}{Floor} & "
            "Selection \\\\",
            "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-6}\\cmidrule(lr){7-8}\\cmidrule(l){9-9}",
            "Database & TSU & SWUmax & Tracked & Time & Time & min & $L_{\\mathrm{ref}}$ & Time \\\\\\midrule"]
-    tex += lines + ["\\bottomrule\\end{tabular*}",
-                    "\\par\\smallskip Ratios over the fixed lower threshold, except Miner (over the same test and "
-                    "tracking on the proposed miner). Floor: tracked patterns on increments taken directly.",
-                    "\\end{table}", ""]
+    tex += lines + ["\\bottomrule\\end{tabular*}"]
+    return tex, problems
+
+
+RULE_A = "table_SC2_rule_a.tex"
+NOTE_A = ("Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$. "
+          "Selection: rescans of the threshold selection (of them at the threshold).")
+NOTE_B = ("Ratios over the fixed lower threshold, except Miner (over the same test and tracking on the proposed "
+          "miner). Floor: tracked patterns on increments taken directly.")
+
+
+def sc2_rule(keys, d, band_r=None):
+    """table_SC2_rule: part (a), the rescan-rule table of scenario_tables.py (RULE_A), and part (b), the
+    single-change arms, stacked in one table with one note. Part (a) is taken over byte for byte from its
+    tabcolsep line to its \\end{tabular*}; its databases fix the order of the rows of part (b)."""
+    path = os.path.join(d, RULE_A)
+    if not os.path.exists(path):
+        sys.exit(f"table_SC2_rule: {path} missing (run scenario_tables.export_all() first)")
+    src = open(path, encoding="utf-8").read().split("\n")
+    try:
+        a = next(i for i, x in enumerate(src) if x.startswith("\\setlength{\\tabcolsep}"))
+        b = next(i for i, x in enumerate(src) if x.startswith("\\bottomrule\\end{tabular*}"))
+        note = next(x for x in src if x.startswith("\\par\\smallskip "))
+    except StopIteration:
+        sys.exit(f"table_SC2_rule: {path} lacks its tabcolsep line, its \\end{{tabular*}} or its note")
+    if note != "\\par\\smallskip " + NOTE_A:
+        sys.exit(f"table_SC2_rule: the note of {path} is not the note of part (a) this table prints:\n  {note}")
+    part_a = src[a:b + 1]
+    order = [x.split(" & ")[0] for x in part_a if x.endswith(" \\\\") and x.split(" & ")[0] in SC2_DBS]
+    if sorted(order) != sorted(SC2_DBS):
+        sys.exit(f"table_SC2_rule: part (a) holds the databases {order}, expected {SC2_DBS}")
+    part_b, problems = sc2_parts(keys, d, band_r, order)
+    tex = (["\\begin{table}[pos=htbp]\\centering",
+            "\\caption{Rescan rule and single-change arms on the insertion streams}\\label{tab:sc2_rule}",
+            "{\\raggedright (a) Rescan rule\\par}",
+            "{"] + part_a + ["}",
+            "\\par\\medskip",
+            "{\\raggedright (b) Single-change arms\\par}",
+            "{\\footnotesize",
+            "\\setlength{\\tabcolsep}{2pt}"] + part_b + ["}",
+            "\\par\\smallskip (a) " + NOTE_A + " (b) " + NOTE_B,
+            "\\end{table}", ""])
     return "\n".join(tex), problems
 
 
@@ -159,8 +197,20 @@ def proposed_time(time, cells, row):
     return bold(time)
 
 
-def mixed_long(keys, d, band_r=None):
-    k = lambda name: keys[name] if name in keys else sys.exit(f"table_mixed_long: key {name} missing")
+SHORT_NOTE = ("Pre-HUSPM-Joint: runtime summed over the five seeds; Remine to $w=5$: its time over that of the "
+              "arm, with Fixed the fixed lower threshold and $w=5$ the window rule; PIHUP-MOD: the joint rule over "
+              "the rule of PIHUP-MOD at the fixed lower threshold.")
+LONG_NOTE = ("Pre-HUSPM-Joint: runtime summed over the three seeds; Remine to $w=5$: its time over that of the "
+             "arm, with Fixed the fixed lower threshold and $w=5$ the window rule; p99: 99th percentile operation "
+             "time over that of Remine-UUT-R.")
+
+
+def mixed_tables(keys, d, band_r=None):
+    """table_mixed_short (label tab:mixed, the short mixed streams) and table_mixed_long (label
+    tab:mixed_long, the long streams). Each drops the column that is empty in it: p99 in the short table,
+    PIHUP-MOD in the long one. The cells are classified before the column is dropped, so bold follows the
+    same rule as in the single table they replace."""
+    k = lambda name: keys[name] if name in keys else sys.exit(f"table_mixed: key {name} missing")
     problems = []
     two = lambda a, b: f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
     shown = []
@@ -174,14 +224,14 @@ def mixed_long(keys, d, band_r=None):
         return name
     tc = {(r["scenario"], r["dataset"]): r for r in rows_of(os.path.join(d, "table_total_counter.csv"))}
     pihup = {}
-    head = ["\\begin{table}[pos=htbp]\\centering",
-            "\\caption{Runtime and time ratios on the mixed streams}\\label{tab:mixed}",
-            "\\footnotesize",
-            "\\setlength{\\tabcolsep}{3pt}",
-            "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrrr@{}}\\toprule",
-            f"Setting & Database & {two('Pre-HUSPM-', 'Joint (s)')} & Remine & {two('Remine-', 'UUT')} & "
-            f"{two('Remine-', 'UUT-R')} & Fixed & $w=5$ & {two('PIHUP-', 'MOD')} & p99 \\\\\\midrule",
-            "\\multicolumn{10}{@{}l}{\\textit{Short streams (20 operations, 5 seeds)}} \\\\"]
+    def head(caption, label, last):
+        return ["\\begin{table}[pos=htbp]\\centering",
+                f"\\caption{{{caption}}}\\label{{{label}}}",
+                "\\footnotesize",
+                "\\setlength{\\tabcolsep}{3pt}",
+                "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrr@{}}\\toprule",
+                f"Setting & Database & {two('Pre-HUSPM-', 'Joint (s)')} & Remine & {two('Remine-', 'UUT')} & "
+                f"{two('Remine-', 'UUT-R')} & Fixed & $w=5$ & {last} \\\\\\midrule"]
     body = []
     for sc, label in MIXED_SCS:
         for db in MIXED_DBS:
@@ -197,9 +247,11 @@ def mixed_long(keys, d, band_r=None):
                      f"{pihup[(sc, db)]:.3f}", DASH]
             mark_faster_arm(cells, f"{experiment_labels.short(sc)} {db}", band_r, unrounded={5: pihup[(sc, db)]})
             t = proposed_time(k(f"{sc}_{db}_stream_proposal_s_total"), cells, f"{experiment_labels.short(sc)} {db}")
-            body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(cells) + " \\\\")
-    body.append("\\midrule")
-    body.append("\\multicolumn{10}{@{}l}{\\textit{Long streams (500 operations, 3 seeds)}} \\\\")
+            if cells[6] != DASH:
+                sys.exit(f"table_mixed_short: {sc} {db} has a p99 cell {cells[6]}")
+            body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(cells[:6]) + " \\\\")
+    long_body = []
+    shown.clear()
     lat = {}
     for r in rows_of(os.path.join(d, "table_long_streams.csv")):
         if r["arm"] in ("Pre-HUSPM-Joint", "Remine-own-UUT-reuse") and r["latency_ms_p99"]:
@@ -220,7 +272,9 @@ def mixed_long(keys, d, band_r=None):
                      DASH, f"{p99[(sc, db)]:.3f}"]
             mark_faster_arm(cells, f"{experiment_labels.short(sc)} {db}", band_r)
             t = proposed_time(k(base + "Method_stream_s_total"), cells, f"{experiment_labels.short(sc)} {db}")
-            body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(cells) + " \\\\")
+            if cells[5] != DASH:
+                sys.exit(f"table_mixed_long: {sc} {db} has a PIHUP-MOD cell {cells[5]}")
+            long_body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(cells[:5] + cells[6:]) + " \\\\")
     if len(p99) != 24:
         problems.append(f"{len(p99)} long streams, not 24")
     # the cells without a key of their own, against the keys that summarise them
@@ -232,13 +286,12 @@ def mixed_long(keys, d, band_r=None):
     if first(k("mixed_PIHUPMOD_time_over_joint_range").split(" to ")[1]) != f"{hi:.3f}":
         problems.append(f"mixed_PIHUPMOD_time_over_joint_range is '{k('mixed_PIHUPMOD_time_over_joint_range')}', "
                         f"the table gives at most {hi:.3f}")
-    tex = head + body + ["\\bottomrule\\end{tabular*}",
-                         "\\par\\smallskip\\raggedright Pre-HUSPM-Joint: runtime summed over the seeds; Remine to $w=5$: "
-                         "its time over that of the arm, with Fixed the fixed lower threshold and $w=5$ the window rule; "
-                         "PIHUP-MOD: the joint rule over the rule of PIHUP-MOD at the fixed lower threshold; "
-                         "p99: 99th percentile operation time over that of Remine-UUT-R.",
-                         "\\end{table}", ""]
-    return "\n".join(tex), problems
+    tail = lambda note: ["\\bottomrule\\end{tabular*}", "\\par\\smallskip\\raggedright " + note, "\\end{table}", ""]
+    short = head("Runtime and time ratios on the short mixed streams", "tab:mixed", two("PIHUP-", "MOD")) + body \
+        + tail(SHORT_NOTE)
+    long = head("Runtime and time ratios on the long mixed streams", "tab:mixed_long", "p99") + long_body \
+        + tail(LONG_NOTE)
+    return {"table_mixed_short.tex": "\n".join(short), "table_mixed_long.tex": "\n".join(long)}, problems
 
 
 def self_test():
@@ -269,9 +322,17 @@ def main():
     keys = read_keys(a.dir)
     r = band()
     problems = []
-    for name, build in (("table_SC2_parts.tex", sc2_parts), ("table_mixed_long.tex", mixed_long)):
-        tex, p = build(keys, a.dir, r)
-        problems += p
+    stale = os.path.join(a.dir, "table_SC2_parts.tex")      # merged into table_SC2_rule.tex as its part (b)
+    if os.path.exists(stale):
+        os.remove(stale)
+        print("[removed] table_SC2_parts.tex: now part (b) of table_SC2_rule.tex")
+    tex, p = sc2_rule(keys, a.dir, r)
+    out = {"table_SC2_rule.tex": tex}
+    problems += p
+    tables, p = mixed_tables(keys, a.dir, r)
+    out.update(tables)
+    problems += p
+    for name, tex in out.items():
         with open(os.path.join(a.dir, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(tex)
         print(f"[saved] {name}")

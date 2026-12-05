@@ -1,0 +1,24 @@
+\begin{table}[pos=htbp]\centering
+\caption{Runtime and time ratios on the short mixed streams}\label{tab:mixed}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrrrrr@{}}\toprule
+Setting & Database & \begin{tabular}[b]{@{}r@{}}Pre-HUSPM-\\Joint (s)\end{tabular} & Remine & \begin{tabular}[b]{@{}r@{}}Remine-\\UUT\end{tabular} & \begin{tabular}[b]{@{}r@{}}Remine-\\UUT-R\end{tabular} & Fixed & $w=5$ & \begin{tabular}[b]{@{}r@{}}PIHUP-\\MOD\end{tabular} \\\midrule
+insertion-heavy & SIGN & \textbf{7.14} & 0.523 & 0.904 & 0.926 & 0.702 & 0.711 & 1.005 \\
+ & LEVIATHAN & \textbf{17.7} & 0.712 & 0.978 & 1.011 & 0.856 & 0.828 & 0.993 \\
+ & C8T1S5I8N5K & \textbf{6.55} & 0.585 & 0.852 & 1.017 & 0.691 & 0.690 & 0.896 \\
+ & TAFENG & 6.95 & 0.524 & 0.575 & 0.742 & \textbf{1.155} & -- & 0.684 \\
+ & DUNNHUMBY & \textbf{84.2} & 0.840 & 0.991 & 1.029 & 0.988 & -- & 0.990 \\
+deletion-heavy & SIGN & \textbf{6.44} & 0.544 & 0.907 & 0.918 & 1.039 & 1.003 & 1.030 \\
+ & LEVIATHAN & 13.7 & 0.611 & 0.840 & 0.861 & \textbf{1.198} & \textbf{1.181} & 1.016 \\
+ & C8T1S5I8N5K & \textbf{7.20} & 0.640 & 0.882 & 1.097 & 0.883 & 0.880 & 0.942 \\
+ & TAFENG & \textbf{4.14} & 0.326 & 0.361 & 0.483 & 1.038 & -- & 0.762 \\
+ & DUNNHUMBY & 54.4 & 0.581 & 0.689 & 0.739 & \textbf{1.133} & -- & 0.946 \\
+large deletion & SIGN & \textbf{6.87} & 0.536 & 0.928 & 0.925 & 0.640 & 0.669 & 1.028 \\
+ & LEVIATHAN & \textbf{16.3} & 0.713 & 0.992 & 1.011 & 0.797 & 0.806 & 1.002 \\
+ & C8T1S5I8N5K & \textbf{6.36} & 0.603 & 0.845 & 0.908 & 0.600 & 0.634 & 0.963 \\
+ & TAFENG & 6.63 & 0.578 & 0.633 & 0.867 & \textbf{1.169} & -- & 0.720 \\
+ & DUNNHUMBY & \textbf{77.9} & 0.819 & 1.012 & 1.065 & 0.960 & -- & 0.960 \\
+\bottomrule\end{tabular*}
+\par\smallskip\raggedright Pre-HUSPM-Joint: runtime summed over the five seeds; Remine to $w=5$: its time over that of the arm, with Fixed the fixed lower threshold and $w=5$ the window rule; PIHUP-MOD: the joint rule over the rule of PIHUP-MOD at the fixed lower threshold.
+\end{table}
