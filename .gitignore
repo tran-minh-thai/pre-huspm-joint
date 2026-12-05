@@ -19,6 +19,8 @@ results_backup/
 # ... except a run's own console logs, which are evidence that goes with its numbers.
 # manifest.json points at them, so dropping them leaves a run unable to explain itself.
 !results/**/*.log
+# The heap probe reads its timings from run.log, so its logs are evidence as well.
+!results-probe/heap-probe/**/*.log
 
 # Databases are not kept in this repository. They are shared across several studies
 # and are assembled from SPMF files and a release of https://github.com/tran-minh-thai/huspm-datasets.
