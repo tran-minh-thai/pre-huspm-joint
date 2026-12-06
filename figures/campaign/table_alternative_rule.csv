@@ -174,3 +174,27 @@ LONG_DUNNHUMBY_method_vs_FixedFloor,SC8P,loss,0.917,3,3,0.873,0.95,loss
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC9,tie,1.0,3,3,0.918,1.102,tie
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC10,tie,0.927,3,3,0.839,1.014,tie
 LONG_DUNNHUMBY_method_vs_FixedFloor,SC10H,loss,0.904,3,3,0.856,0.93,loss
+LONG_FixedFloor,SC8 SIGN,tie,0.985,1,1,,,
+LONG_FixedFloor,SC8 LEVIATHAN,tie,1.001,1,1,,,
+LONG_FixedFloor,SC8 C8T1S5I8N5K,tie,1.013,1,1,,,
+LONG_FixedFloor,SC8 TAFENG,tie,0.98,1,1,,,
+LONG_FixedFloor,SC8 DUNNHUMBY,tie,0.924,3,3,0.918,0.929,loss
+LONG_FixedFloor,SC8P SIGN,tie,0.996,1,1,,,
+LONG_FixedFloor,SC8P LEVIATHAN,tie,0.995,1,1,,,
+LONG_FixedFloor,SC8P C8T1S5I8N5K,tie,0.985,1,1,,,
+LONG_FixedFloor,SC8P TAFENG,tie,0.983,1,1,,,
+LONG_FixedFloor,SC8P DUNNHUMBY,loss,0.917,3,3,0.873,0.95,loss
+LONG_FixedFloor,SC9 SIGN,tie,1.016,1,1,,,
+LONG_FixedFloor,SC9 LEVIATHAN,tie,0.987,1,1,,,
+LONG_FixedFloor,SC9 C8T1S5I8N5K,tie,0.982,1,1,,,
+LONG_FixedFloor,SC9 TAFENG,tie,0.949,1,1,,,
+LONG_FixedFloor,SC9 DUNNHUMBY,tie,1.0,3,3,0.918,1.102,tie
+LONG_FixedFloor,SC10 SIGN,tie,0.995,1,1,,,
+LONG_FixedFloor,SC10 LEVIATHAN,tie,0.987,1,1,,,
+LONG_FixedFloor,SC10 C8T1S5I8N5K,tie,0.984,1,1,,,
+LONG_FixedFloor,SC10 TAFENG,tie,0.975,1,1,,,
+LONG_FixedFloor,SC10 DUNNHUMBY,tie,0.927,3,3,0.839,1.014,tie
+LONG_FixedFloor,SC10H LEVIATHAN,tie,0.985,1,1,,,
+LONG_FixedFloor,SC10H C8T1S5I8N5K,tie,0.982,1,1,,,
+LONG_FixedFloor,SC10H TAFENG,tie,0.982,1,1,,,
+LONG_FixedFloor,SC10H DUNNHUMBY,loss,0.904,3,3,0.856,0.93,loss

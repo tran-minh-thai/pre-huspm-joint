@@ -1076,9 +1076,9 @@ public class AutomatedExperimentRunner {
      * The proposal at the fixed lower threshold with the rescan rule charging insertions by the
      * inserted utility alone instead of max_i A_i (PreHUSPMAdaptiveAlgo.JointCounter.TOTAL), a rule
      * with one counter for the whole database, of the PIHUP-MOD kind; tracking and the drop floor are
-     * the proposal's. Mixed streams only, and only when -Dalgo.only names it, so a run of a whole
-     * scenario measures the arms of the main tables only. It measures what the counters by item save
-     * over one counter.
+     * the proposal's. Short and long mixed streams, only when -Dalgo.only names it, so a run of a
+     * whole scenario measures the arms of the main tables only; SC11 runs it with its other arms. It
+     * measures what the counters by item save over one counter.
      */
     static final String TOTAL_COUNTER_ARM = "Joint-rule+total-counter";
 
@@ -1315,6 +1315,7 @@ public class AutomatedExperimentRunner {
                         if ("SC9".equals(sc) && algoEnabled(INDEX_REBUILD_ARM))
                             runMixedArm(ds, dInit, initTotalUtil, plan, col, INDEX_REBUILD_ARM);
                         if (algoNamed(ALL_THRESHOLD_ARM)) runMixedArm(ds, dInit, initTotalUtil, plan, col, ALL_THRESHOLD_ARM);
+                        if (algoNamed(TOTAL_COUNTER_ARM)) runMixedArm(ds, dInit, initTotalUtil, plan, col, TOTAL_COUNTER_ARM);
                     }
                     forceFullGC();
                 }

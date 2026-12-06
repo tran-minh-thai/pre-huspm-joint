@@ -8936,25 +8936,26 @@ offline_optimum_nodes_LONG_always_threshold_over_optimum_total,2.359,results-inv
 offline_optimum_nodes_LONG_fixed_lower_threshold_over_optimum_total,1.119,results-invariant/offline-optimum-nodes-long/2026-11-12/*/floor_policy.csv
 offline_optimum_nodes_LONG_method_equals_optimum,0 of 72,results-invariant/offline-optimum-nodes-long/2026-11-12/*/floor_policy.csv
 offline_optimum_nodes_LONG_streams,72,results-invariant/offline-optimum-nodes-long/2026-11-12/*/floor_policy.csv
-altrule_compared,174,table_alternative_rule.csv
-altrule_changed,28,table_alternative_rule.csv
-altrule_to_loss,13,table_alternative_rule.csv
+classes_aa_LONG_method_vs_FixedFloor,"wins 0, ties 23, losses 1 of 24",table_alternative_rule.csv
+altrule_compared,179,table_alternative_rule.csv
+altrule_changed,29,table_alternative_rule.csv
+altrule_to_loss,14,table_alternative_rule.csv
 altrule_to_win,13,table_alternative_rule.csv
 altrule_to_tie,2,table_alternative_rule.csv
-altrule_to_loss_from_tie,13,table_alternative_rule.csv
+altrule_to_loss_from_tie,14,table_alternative_rule.csv
 altrule_to_win_from_tie,13,table_alternative_rule.csv
-altrule_changed_list,"SC1_miner_at_threshold_vs_HUSP-ULL BIBLE 0.0181 tie to win (1.077, 1.061 to 1.094); SC1_miner_at_threshold_vs_HUSP-ULL BIBLE 0.022895 tie to win (1.031, 1.023 to 1.039); SC1_miner_at_threshold_vs_HUSP-ULL C8T1S5I8N5K 0.001132 win to tie (1.130, 0.873 to 1.453); SC1_miner_at_threshold_vs_HUSP-ULL TAFENG 0.005691 tie to loss (0.938, 0.915 to 0.962); SC1_method_vs_HUSP-ULL SIGN 0.049134 tie to loss (0.973, 0.963 to 0.981); SC1_method_vs_HUSP-ULL LEVIATHAN 0.01553 tie to loss (0.989, 0.980 to 0.997); SC1_method_vs_HUSP-ULL LEVIATHAN 0.01647 tie to loss (0.984, 0.969 to 0.997); SC1_method_vs_HUSP-ULL LEVIATHAN 0.017987 tie to win (1.012, 1.007 to 1.018); SC1_method_vs_HUSP-ULL FIFA 0.067073 tie to loss (0.929, 0.919 to 0.945); SC1_method_vs_HUSP-ULL FIFA 0.075436 tie to loss (0.965, 0.955 to 0.980); SC1_method_vs_HUSP-ULL BMS1 0.013597 tie to win (1.087, 1.043 to 1.141); SC1_method_vs_HUSP-ULL BMS1 0.015293 win to tie (1.109, 1.000 to 1.286); SC2_method_vs_IncUSP-Miner+ BIBLE tie to win (1.059, 1.051 to 1.068); SC2_method_vs_Remine-own-UUT LEVIATHAN tie to win (1.015, 1.003 to 1.027); SC2_method_vs_Remine-own-UUT-reuse C8T1S5I8N5K tie to loss (0.967, 0.962 to 0.973); SC2_method_vs_Remine-own-UUT-reuse SIGN tie to win (1.087, 1.072 to 1.104); mixed_pooled_stream_vs_Remine-UUT SC6 LEVIATHAN tie to win (1.023, 1.006 to 1.038); mixed_pooled_stream_vs_Remine-UUT SC6B SIGN tie to win (1.077, 1.043 to 1.112); mixed_pooled_stream_vs_Remine-UUT-reuse SC6 SIGN tie to win (1.080, 1.066 to 1.093); mixed_pooled_stream_vs_Remine-UUT-reuse SC6B SIGN tie to win (1.081, 1.046 to 1.113); mixed_pooled_stream_vs_Remine-UUT-reuse SC6B DUNNHUMBY tie to loss (0.939, 0.900 to 0.977); mixed_pooled_stream_vs_FixedFloor SC6D SIGN tie to loss (0.962, 0.939 to 0.988); mixed_pooled_stream_vs_FixedFloor SC6D TAFENG tie to loss (0.963, 0.926 to 0.990); mixed_joint_rule_vs_PIHUPMOD SC6D SIGN tie to loss (0.971, 0.947 to 0.991); mixed_joint_rule_vs_PIHUPMOD SC6D DUNNHUMBY tie to win (1.057, 1.015 to 1.098); mixed_joint_rule_vs_PIHUPMOD SC6B SIGN tie to loss (0.973, 0.953 to 0.990); mixed_joint_rule_vs_PIHUPMOD SC6B C8T1S5I8N5K tie to win (1.039, 1.004 to 1.075); LONG_DUNNHUMBY_method_vs_FixedFloor SC8 tie to loss (0.924, 0.918 to 0.929)",table_alternative_rule.csv
-altrule_families,11,table_alternative_rule.csv
+altrule_changed_list,"SC1_miner_at_threshold_vs_HUSP-ULL BIBLE 0.0181 tie to win (1.077, 1.061 to 1.094); SC1_miner_at_threshold_vs_HUSP-ULL BIBLE 0.022895 tie to win (1.031, 1.023 to 1.039); SC1_miner_at_threshold_vs_HUSP-ULL C8T1S5I8N5K 0.001132 win to tie (1.130, 0.873 to 1.453); SC1_miner_at_threshold_vs_HUSP-ULL TAFENG 0.005691 tie to loss (0.938, 0.915 to 0.962); SC1_method_vs_HUSP-ULL SIGN 0.049134 tie to loss (0.973, 0.963 to 0.981); SC1_method_vs_HUSP-ULL LEVIATHAN 0.01553 tie to loss (0.989, 0.980 to 0.997); SC1_method_vs_HUSP-ULL LEVIATHAN 0.01647 tie to loss (0.984, 0.969 to 0.997); SC1_method_vs_HUSP-ULL LEVIATHAN 0.017987 tie to win (1.012, 1.007 to 1.018); SC1_method_vs_HUSP-ULL FIFA 0.067073 tie to loss (0.929, 0.919 to 0.945); SC1_method_vs_HUSP-ULL FIFA 0.075436 tie to loss (0.965, 0.955 to 0.980); SC1_method_vs_HUSP-ULL BMS1 0.013597 tie to win (1.087, 1.043 to 1.141); SC1_method_vs_HUSP-ULL BMS1 0.015293 win to tie (1.109, 1.000 to 1.286); SC2_method_vs_IncUSP-Miner+ BIBLE tie to win (1.059, 1.051 to 1.068); SC2_method_vs_Remine-own-UUT LEVIATHAN tie to win (1.015, 1.003 to 1.027); SC2_method_vs_Remine-own-UUT-reuse C8T1S5I8N5K tie to loss (0.967, 0.962 to 0.973); SC2_method_vs_Remine-own-UUT-reuse SIGN tie to win (1.087, 1.072 to 1.104); mixed_pooled_stream_vs_Remine-UUT SC6 LEVIATHAN tie to win (1.023, 1.006 to 1.038); mixed_pooled_stream_vs_Remine-UUT SC6B SIGN tie to win (1.077, 1.043 to 1.112); mixed_pooled_stream_vs_Remine-UUT-reuse SC6 SIGN tie to win (1.080, 1.066 to 1.093); mixed_pooled_stream_vs_Remine-UUT-reuse SC6B SIGN tie to win (1.081, 1.046 to 1.113); mixed_pooled_stream_vs_Remine-UUT-reuse SC6B DUNNHUMBY tie to loss (0.939, 0.900 to 0.977); mixed_pooled_stream_vs_FixedFloor SC6D SIGN tie to loss (0.962, 0.939 to 0.988); mixed_pooled_stream_vs_FixedFloor SC6D TAFENG tie to loss (0.963, 0.926 to 0.990); mixed_joint_rule_vs_PIHUPMOD SC6D SIGN tie to loss (0.971, 0.947 to 0.991); mixed_joint_rule_vs_PIHUPMOD SC6D DUNNHUMBY tie to win (1.057, 1.015 to 1.098); mixed_joint_rule_vs_PIHUPMOD SC6B SIGN tie to loss (0.973, 0.953 to 0.990); mixed_joint_rule_vs_PIHUPMOD SC6B C8T1S5I8N5K tie to win (1.039, 1.004 to 1.075); LONG_DUNNHUMBY_method_vs_FixedFloor SC8 tie to loss (0.924, 0.918 to 0.929); LONG_FixedFloor SC8 DUNNHUMBY tie to loss (0.924, 0.918 to 0.929)",table_alternative_rule.csv
+altrule_families,12,table_alternative_rule.csv
 single_run_classified_comparisons,2,table_alternative_rule.csv
 single_run_classified_min_factor,4.494,table_alternative_rule.csv
 single_run_classified_list,SC2_method_vs_IncUSP-Miner+ DUNNHUMBY win 4.494; SC2_method_vs_published_and_remine_below DUNNHUMBY Pre-HUSPM-TSU win 43.632,table_alternative_rule.csv
-altrule_excluded_fewer_than_two_runs,1,table_alternative_rule.csv
-altrule_aa_compared,174,table_alternative_rule.csv
-altrule_aa_changed,32,table_alternative_rule.csv
-altrule_aa_to_loss,15,table_alternative_rule.csv
+altrule_excluded_fewer_than_two_runs,20,table_alternative_rule.csv
+altrule_aa_compared,179,table_alternative_rule.csv
+altrule_aa_changed,34,table_alternative_rule.csv
+altrule_aa_to_loss,17,table_alternative_rule.csv
 altrule_aa_to_win,15,table_alternative_rule.csv
 altrule_aa_to_tie,2,table_alternative_rule.csv
-altrule_aa_to_loss_from_tie,15,table_alternative_rule.csv
+altrule_aa_to_loss_from_tie,17,table_alternative_rule.csv
 altrule_aa_to_win_from_tie,15,table_alternative_rule.csv
 single_run_classified_aa_comparisons,2,table_alternative_rule.csv
 aa_changed_comparisons,27,table_comparison_classes.csv
@@ -9028,6 +9029,10 @@ summary_ratio_LONG_DUNNHUMBY_method_vs_FixedFloor_geomean,0.934,table_summary_ra
 summary_ratio_LONG_DUNNHUMBY_method_vs_FixedFloor_ci95,0.880 to 0.979,table_summary_ratios.csv
 summary_ratio_LONG_DUNNHUMBY_method_vs_FixedFloor_comparisons,5,table_summary_ratios.csv
 summary_ratio_LONG_DUNNHUMBY_method_vs_FixedFloor_single_run_comparisons,0,table_summary_ratios.csv
+summary_ratio_LONG_FixedFloor_geomean,0.976,table_summary_ratios.csv
+summary_ratio_LONG_FixedFloor_ci95,0.964 to 0.986,table_summary_ratios.csv
+summary_ratio_LONG_FixedFloor_comparisons,24,table_summary_ratios.csv
+summary_ratio_LONG_FixedFloor_single_run_comparisons,19,table_summary_ratios.csv
 summary_ratio_resamples,10000,table_summary_ratios.csv
 checks_row_ips_vs_noips_mismatches,0,table_verification.csv
 checks_row_ips_vs_noips_counts,2,table_verification.csv

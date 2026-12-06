@@ -3087,6 +3087,83 @@ TOTAL_COUNTER_TREE = "campaign-total-counter"
 TOTAL_COUNTER_CHECK = os.path.join("verify-joint", "husps-mixed-total-counter")
 
 
+LONG_TOTAL_COUNTER_SCS = ("SC8", "SC8P", "SC9", "SC10", "SC10H")
+
+
+def long_total_counter_keys(put, out, tree=None):
+    """The rule of PIHUP-MOD (TOTAL_COUNTER) against the joint rule (FIXED), both at the fixed lower
+    threshold, on the long streams: the two arms of each database run back to back in one campaign step of
+    TOTAL_COUNTER_TREE (s0r0, three seeds per run), so their ratio is taken inside one session. Per stream:
+    the time of each arm summed over the operations after the initial mine and over the seeds both finished,
+    TOTAL_COUNTER over FIXED (the second runtime over the first, as the row of the short streams); its class
+    by the A/A band; over the streams the geometric mean and a 95% bootstrap interval resampling the seeds in
+    pairs. Writes table_total_counter_long.csv, which summary_tables reads for the PIHUP-MOD column of the
+    long-stream table. A stream with one arm only, or an arm with an unfinished operation, stops the run."""
+    tree = tree or os.path.join(mf.DATA_DIR, TOTAL_COUNTER_TREE)
+    src = "table_total_counter_long.csv"
+    per = {}
+    for sc in LONG_TOTAL_COUNTER_SCS:
+        for csv in sorted(glob.glob(os.path.join(tree, "s*r*", sc, "*", "*", f"{sc}_long.csv"))):
+            arm_dir = os.path.dirname(csv)
+            if not os.path.exists(os.path.join(arm_dir, "DONE")):
+                continue
+            f = pd.read_csv(csv)
+            f.columns = [x.strip() for x in f.columns]
+            f = f[~f["op_type"].astype(str).str.contains("INIT")]
+            for (d, a, seed), g in f.groupby(["dataset", "algorithm", "seed"]):
+                if a not in (FIXED, TOTAL_COUNTER):
+                    continue
+                if not (g["runtime_ms"] >= 0).all():
+                    raise SystemExit(f"long total counter: {sc} {d} {a} seed {seed} has an unfinished operation")
+                per[(sc, d, a, int(seed))] = (len(g), float(g["runtime_ms"].sum()) / 1000,
+                                              int(g["rescan_count"].max()))
+    path = os.path.join(out, src)
+    streams = sorted({k[:2] for k in per})
+    if not streams:
+        if os.path.exists(path):
+            os.remove(path)
+        print(f"[not written] LONG_*PIHUPMOD*, {src}: no finished arm in {os.path.relpath(tree, mf.REPO_DIR)}")
+        return None
+    aa = aa_band()
+    if aa is None:
+        raise SystemExit("long total counter: no A/A band")
+    r_aa = aa["r"]
+    rows, draws = [], []
+    for sc, d in sorted(streams, key=lambda x: (LONG_TOTAL_COUNTER_SCS.index(x[0]), mf.ALL_DATASETS.index(x[1]))):
+        fx = {k[3]: v for k, v in per.items() if k[:3] == (sc, d, FIXED)}
+        tc = {k[3]: v for k, v in per.items() if k[:3] == (sc, d, TOTAL_COUNTER)}
+        seeds = sorted(s for s in fx.keys() & tc.keys() if fx[s][0] == tc[s][0])
+        if not seeds or len(seeds) != len(fx) or len(seeds) != len(tc):
+            raise SystemExit(f"long total counter: {sc} {d}: (seed, operations) of {FIXED} "
+                             f"{sorted((s, v[0]) for s, v in fx.items())}, of {TOTAL_COUNTER} "
+                             f"{sorted((s, v[0]) for s, v in tc.items())}")
+        q = np.asarray([tc[s][1] for s in seeds])
+        p = np.asarray([fx[s][1] for s in seeds])
+        ratio = float(q.sum() / p.sum())
+        cls = "win" if ratio > r_aa else ("loss" if ratio < 1 / r_aa else "tie")
+        rows.append(dict(scenario=sc, dataset=d, seeds=len(seeds), time_fixed_s=float(p.sum()),
+                         time_total_s=float(q.sum()), time_ratio=ratio, cls=cls,
+                         rescans_fixed=sum(fx[s][2] for s in seeds), rescans_total=sum(tc[s][2] for s in seeds)))
+        if len(seeds) >= 2:
+            idx = np.random.default_rng(BOOTSTRAP_SEED).integers(0, len(q), size=(BOOTSTRAP_RESAMPLES, len(q)))
+            draws.append(np.log(q[idx].sum(axis=1) / p[idx].sum(axis=1)))
+        else:
+            draws.append(np.full(BOOTSTRAP_RESAMPLES, math.log(ratio)))
+    t = pd.DataFrame(rows)
+    mf.write_csv(t, path)
+    w, lo_ = int((t["cls"] == "win").sum()), int((t["cls"] == "loss").sum())
+    put("classes_aa_LONG_joint_rule_vs_PIHUPMOD", f"wins {w}, ties {len(t) - w - lo_}, losses {lo_} of {len(t)}", src)
+    k = "summary_ratio_LONG_joint_rule_vs_PIHUPMOD"
+    c_lo, c_hi = np.percentile(np.exp(np.mean(draws, axis=0)), [2.5, 97.5])
+    put(f"{k}_geomean", f"{float(np.exp(np.log(t['time_ratio']).mean())):.3f}", src)
+    put(f"{k}_ci95", f"{c_lo:.3f} to {c_hi:.3f}", src)
+    put(f"{k}_comparisons", len(t), src)
+    put("LONG_PIHUPMOD_time_over_joint_range", f"{t['time_ratio'].min():.3f} to {t['time_ratio'].max():.3f}", src)
+    put("LONG_PIHUPMOD_rescans_over_joint", f"{int(t['rescans_total'].sum())} and {int(t['rescans_fixed'].sum())}", src)
+    put("LONG_PIHUPMOD_same_rescans_streams", f"{int((t['rescans_total'] == t['rescans_fixed']).sum())} of {len(t)}", src)
+    return t
+
+
 def total_counter_keys(put, out):
     """The rescan rule with one counter for the whole database (TOTAL_COUNTER: the inserted utility in
     place of max_i A_i, a rule of the PIHUP-MOD kind) against the proposal at the fixed lower threshold
@@ -3293,6 +3370,58 @@ RATIO_SAMPLES = {}
 RATIO_POINT = {}
 
 
+LONG_FIXED_FAMILY = "LONG_FixedFloor"
+
+
+def long_fixed_floor_rows(b, rng_seed):
+    """The fixed lower threshold against the method on every long stream, the row of the summary table
+    over the 24 streams. A stream's ratio is the arm's time over the method's, the reciprocal of the
+    unrounded method_over_arm_pooled of long_streams.stream_rows (the cell of the long-stream table): the
+    geometric mean of the same-session ratios where the two arms share sessions, else the ratio of the
+    times summed over the seeds. Where they share two sessions or more, the sessions are resampled in pairs,
+    as for DUNNHUMBY; a stream measured once per arm enters at its ratio. A pooled stream with several runs
+    of an arm has no resampling defined here and stops the run."""
+    import long_streams as ls
+    rows = []
+    for sc in ls.SCENARIOS:
+        root = os.path.join(mf.DATA_DIR, mf.TIMING_TREE, sc)
+        reps = [(os.path.basename(pth), os.path.join(pth, sc))
+                for pth in sorted(glob.glob(os.path.join(mf.DATA_DIR, mf.REPLICATE_TREE, ls.REPLICATE_RUN + "*")))
+                if os.path.isdir(os.path.join(pth, sc))]
+        raw = ls.load(root, sc, replicate_roots=reps)
+        if raw is None:
+            continue
+        df, runs_of = ls.mean_over_runs(sc, raw)
+        paired = ls.paired_ratios(sc, raw)
+        st_rows = pd.DataFrame(ls.stream_rows(sc, df, runs_of, paired))
+        runs = st_rows.set_index(["dataset", "arm"])["runs"]
+        for r in st_rows[(st_rows["arm"] == FIXED) & st_rows["method_over_arm_pooled"].notna()].itertuples():
+            x = 1 / float(r.method_over_arm_pooled)          # the arm over the method
+            g = f"{sc} {r.dataset}"
+            RATIO_POINT[(LONG_FIXED_FAMILY, g)] = x
+            cls = "win" if x > b else ("loss" if x < 1 / b else "tie")
+            pr_ = paired.get((r.dataset, FIXED), [])
+            row = dict(family=LONG_FIXED_FAMILY, group=g, cls=cls, ratio=x)
+            if r.ratio_basis == "paired" and len(pr_) >= 2:
+                q = np.asarray([1 / v for _, v, _ in pr_])
+                if abs(float(np.exp(np.log(q).mean())) / x - 1) > 1e-12:
+                    raise SystemExit(f"{LONG_FIXED_FAMILY} {g}: the sessions give another ratio than the table")
+                idx = np.random.default_rng(rng_seed).integers(0, len(q), size=(BOOTSTRAP_RESAMPLES, len(q)))
+                smp = np.exp(np.log(q)[idx].mean(axis=1))
+                RATIO_SAMPLES[(LONG_FIXED_FAMILY, g)] = smp
+                lo, hi = np.percentile(smp, [2.5, 97.5])
+                row.update(runs_second=len(q), runs_first=len(q), ci_low=float(lo), ci_high=float(hi),
+                           alt_cls="win" if lo > 1 else ("loss" if hi < 1 else "tie"))
+            elif r.ratio_basis == "pooled" and max(int(runs[(r.dataset, FIXED)]), int(runs[(r.dataset, P)])) > 1:
+                raise SystemExit(f"{LONG_FIXED_FAMILY} {g}: pooled ratio over several runs, no resampling defined")
+            else:
+                row.update(runs_second=1, runs_first=1)
+            rows.append(row)
+    if not rows:
+        raise SystemExit(f"{LONG_FIXED_FAMILY}: no long stream")
+    return rows
+
+
 def alternative_rule_keys(put, out):
     """The timed comparisons of the paper's summary table, classified a second way: a 95% bootstrap
     interval of the ratio (BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED; runs resampled independently, seeds
@@ -3411,6 +3540,16 @@ def alternative_rule_keys(put, out):
             lo, hi = np.percentile(smp, [2.5, 97.5])
             row.update(ci_low=float(lo), ci_high=float(hi), alt_cls="win" if lo > 1 else ("loss" if hi < 1 else "tie"))
         rows.append(row)
+    lf = long_fixed_floor_rows(b, rng_seed)
+    rows += lf
+    aa = aa_band()
+    if aa is None:
+        raise SystemExit(f"{LONG_FIXED_FAMILY}: no A/A band")
+    pts = [RATIO_POINT[(LONG_FIXED_FAMILY, x["group"])] for x in lf]
+    w, lo_ = sum(v > aa["r"] for v in pts), sum(v < 1 / aa["r"] for v in pts)
+    # the classes of the row, under the A/A band as every other row of the summary table
+    put(f"classes_aa_LONG_method_vs_FixedFloor", f"wins {w}, ties {len(pts) - w - lo_}, losses {lo_} of {len(pts)}",
+        "table_alternative_rule.csv")
     t = pd.DataFrame(rows)
     src = "table_alternative_rule.csv"
     mf.write_csv(t, os.path.join(out, src))
@@ -3484,7 +3623,7 @@ SUMMARY_TIMED_FAMILIES = [
     "SC1_method_vs_HUSP-ULL", "SC2_method_vs_IncUSP-Miner+", f"SC2_method_vs_{OWN_UUT}",
     f"SC2_method_vs_{OWN_UUT_REUSE}", "mixed_pooled_stream_vs_Remine", "mixed_pooled_stream_vs_Remine-UUT",
     "mixed_pooled_stream_vs_Remine-UUT-reuse", "mixed_joint_rule_vs_PIHUPMOD", "mixed_pooled_stream_vs_FixedFloor",
-    "LONG_DUNNHUMBY_method_vs_FixedFloor"]
+    "LONG_DUNNHUMBY_method_vs_FixedFloor", LONG_FIXED_FAMILY]
 
 
 def summary_ratio_intervals(put, out):
@@ -4913,6 +5052,7 @@ def export_all(out_dir=None):
     comparison_classes(put, out)
     bootstrap_remine_uut(put, out)
     total_counter_keys(put, out)
+    long_total_counter_keys(put, out)
     counted_record_keys(put)
     alternative_rule_keys(put, out)
     if aa_band() is not None:

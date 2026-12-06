@@ -73,6 +73,29 @@ JDK (the zip and SHA-256 of the lock file) into `..\jdk\` and sets `JAVA_HOME` f
 | SC7 | ablations of the miner and of the maintenance | all but BMS1 |
 | FIDELITY | the Pre-HUSPM implementation under its paper's setting, on SPMF's files (`./fetch-spmf-husp.sh` or `.\fetch-spmf-husp.ps1` first) | SIGN, FIFA, BIBLE, Kosarak10k, BMS |
 
+**Run IDs and the settings of the paper.** The run IDs name the runs in the code, the result trees and the keys; the paper prints the names below and never a run ID (`analysis/experiment_labels.py`, which every table generator uses). SC11 replays the log of Online Retail II by day; FIDELITY is not in the paper.
+
+| run ID | name in the text | short name in a table | part of the experiments |
+|---|---|---|---|
+| SC1 | mines of D_init | D_init | single mines |
+| SC3 | mines of the whole database | whole | single mines |
+| SC4 | the pre-large ratio r_l | | single mines |
+| SC7 (one mine) | the miner without the node check or IPS | | single mines |
+| SC2 | insertion streams | | dynamic databases; parts of the method |
+| SC7 (stream) | the rule and the block index switched off; block sizes | | parts of the method |
+| SC5 | stream cuts | | choice of the lower threshold |
+| SC6 | short streams, insertion-heavy | insertion-heavy | dynamic databases |
+| SC6D | short streams, deletion-heavy | deletion-heavy | dynamic databases |
+| SC6B | short streams with a large deletion | large deletion | dynamic databases |
+| SC8 | long streams, uniform | uniform | dynamic databases |
+| SC8P | long streams with a phase change | phase change | dynamic databases |
+| SC9 | long streams, alternating | alternating | dynamic databases |
+| SC10 | long streams with modifications in place | in place | dynamic databases |
+| SC10H | long streams with heavy batches | heavy batches | dynamic databases |
+| SC11 | the retail log | retail log | dynamic databases |
+
+Short streams: 20 operations, 5 seeds. Long streams: 500 operations, 3 seeds. Together: mixed streams.
+
 **Arm names** (`algorithm` column):
 - `Pre-HUSPM-Joint` is the method: the static mine in SC1, SC3, SC4 and SC7's static ablations, the
   maintenance with the rescan threshold selection in SC2, SC5 and SC6*.

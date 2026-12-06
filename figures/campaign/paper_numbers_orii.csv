@@ -147,6 +147,11 @@ summary_ratio_ORII_PIHUPMOD_geomean,1.429,table_orii_streams.csv
 summary_ratio_ORII_PIHUPMOD_ci95,1.413 to 1.445,table_orii_streams.csv
 summary_ratio_ORII_PIHUPMOD_comparisons,1,table_orii_streams.csv
 summary_ratio_ORII_PIHUPMOD_single_run_comparisons,0,table_orii_streams.csv
+classes_aa_ORII_joint_rule_vs_PIHUPMOD,"wins 1, ties 0, losses 0 of 1",table_orii_streams.csv
+summary_ratio_ORII_joint_rule_vs_PIHUPMOD_geomean,1.635,table_orii_streams.csv
+summary_ratio_ORII_joint_rule_vs_PIHUPMOD_ci95,1.612 to 1.660,table_orii_streams.csv
+summary_ratio_ORII_joint_rule_vs_PIHUPMOD_comparisons,1,table_orii_streams.csv
+summary_ratio_ORII_joint_rule_vs_PIHUPMOD_runs,3 and 3,table_orii_streams.csv
 ORII_runs_per_arm,3,table_orii_streams.csv
 ORII_runs_per_arm_range,3 to 3,table_orii_streams.csv
 ORII_mine_ms_at_threshold,190.707,SC11_long.csv (mine_ms)

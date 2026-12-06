@@ -134,7 +134,7 @@ def sc2_parts(keys, d, band_r=None, order=SC2_DBS):
 RULE_A = "table_SC2_rule_a.tex"
 NOTE_A = ("Gain: Eq.~\\eqref{eq:gain} at the median $\\alpha$; "
           "Selection: rescans of the threshold selection, in parentheses those at the threshold.")
-NOTE_B = ("Ratios over the fixed lower threshold; Miner: over the same rule and tracking on the proposed "
+NOTE_B = ("Ratios over the fixed lower threshold; Miner: Pre-HUSPM miner over the same rule and tracking on the proposed "
           "miner; Floor: tracked patterns on increments taken directly.")
 
 
@@ -200,7 +200,7 @@ def proposed_time(time, cells, row):
 
 SHORT_NOTE = ("Pre-HUSPM-Joint: total over the five seeds. Remine to $w=5$: time of Pre-HUSPM-Joint over that of "
               "the arm (Fixed: fixed lower threshold; $w=5$: window rule). PIHUP-MOD: joint rule over PIHUP-MOD "
-              "rule, both at the fixed lower threshold.")
+              "rule, both at the fixed lower threshold. --: not run on TAFENG and DUNNHUMBY.")
 LONG_NOTE = ("Pre-HUSPM-Joint: total over the three seeds. Remine to $w=5$: as in Table~\\ref{tab:mixed}. "
              "p99: 99th-percentile operation time over that of Remine-UUT-R.")
 
@@ -208,7 +208,7 @@ LONG_NOTE = ("Pre-HUSPM-Joint: total over the three seeds. Remine to $w=5$: as i
 def mixed_tables(keys, d, band_r=None):
     """table_mixed_short (label tab:mixed, the short mixed streams) and table_mixed_long (label
     tab:mixed_long, the long streams). Each drops the column that is empty in it: p99 in the short table,
-    PIHUP-MOD in the long one. The cells are classified before the column is dropped, so bold follows the
+    PIHUP-MOD in the long one until table_total_counter_long.csv exists, which adds it. The cells are classified before the column is dropped, so bold follows the
     same rule as in the single table they replace."""
     k = lambda name: keys[name] if name in keys else sys.exit(f"table_mixed: key {name} missing")
     problems = []
@@ -225,11 +225,12 @@ def mixed_tables(keys, d, band_r=None):
     tc = {(r["scenario"], r["dataset"]): r for r in rows_of(os.path.join(d, "table_total_counter.csv"))}
     pihup = {}
     def head(caption, label, last):
+        cols = "r" * (7 + last.count("&"))
         return ["\\begin{table}[pos=htbp]\\centering",
                 f"\\caption{{{caption}}}\\label{{{label}}}",
                 "\\footnotesize",
                 "\\setlength{\\tabcolsep}{3pt}",
-                "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}llrrrrrrr@{}}\\toprule",
+                f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}ll{cols}@{{}}}}\\toprule",
                 f"Setting & Database & {two('Pre-HUSPM-', 'Joint (s)')} & Remine & {two('Remine-', 'UUT')} & "
                 f"{two('Remine-', 'UUT-R')} & Fixed & $w=5$ & {last} \\\\\\midrule"]
     body = []
@@ -257,6 +258,11 @@ def mixed_tables(keys, d, band_r=None):
         if r["arm"] in ("Pre-HUSPM-Joint", "Remine-own-UUT-reuse") and r["latency_ms_p99"]:
             lat[(r["scenario"], r["dataset"], r["arm"])] = float(r["latency_ms_p99"])
     p99 = {}
+    # the PIHUP-MOD column of the long streams: the joint rule over the rule of PIHUP-MOD, both at the fixed
+    # lower threshold in one session (scenario_tables.long_total_counter_keys); absent until that tree is measured
+    tcl_path = os.path.join(d, "table_total_counter_long.csv")
+    tcl = {(r["scenario"], r["dataset"]): float(r["time_fixed_s"]) / float(r["time_total_s"])
+           for r in rows_of(tcl_path)} if os.path.exists(tcl_path) else None
     for sc in LONG_SCS:
         for db in MIXED_DBS:
             base = f"LONG_{sc}_{db}_"
@@ -266,15 +272,18 @@ def mixed_tables(keys, d, band_r=None):
             if m is None or rr is None:
                 sys.exit(f"table_mixed_long: no 99th percentile latency for {sc} {db}")
             p99[(sc, db)] = m / rr
+            if tcl is not None and (sc, db) not in tcl:
+                sys.exit(f"table_mixed_long: {tcl_path} has no row for {sc} {db}")
+            pm = tcl[(sc, db)] if tcl is not None else None
             cells = [first(k(base + "Remine_method_over_arm_pooled")), first(k(base + "RemineUUT_method_over_arm_pooled")),
                      first(k(base + "Remine-UUT-reuse_method_over_arm_pooled")),
                      first(k(base + "FixedFloor_method_over_arm_pooled")), first(k(base + "Window5_method_over_arm_pooled")),
-                     DASH, f"{p99[(sc, db)]:.3f}"]
-            mark_faster_arm(cells, f"{experiment_labels.short(sc)} {db}", band_r)
+                     DASH if pm is None else f"{pm:.3f}", f"{p99[(sc, db)]:.3f}"]
+            mark_faster_arm(cells, f"{experiment_labels.short(sc)} {db}", band_r,
+                            unrounded=None if pm is None else {5: pm})
             t = proposed_time(k(base + "Method_stream_s_total"), cells, f"{experiment_labels.short(sc)} {db}")
-            if cells[5] != DASH:
-                sys.exit(f"table_mixed_long: {sc} {db} has a PIHUP-MOD cell {cells[5]}")
-            long_body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(cells[:5] + cells[6:]) + " \\\\")
+            shown_cells = cells if pm is not None else cells[:5] + cells[6:]
+            long_body.append(f"{setting(sc)} & {db} & {t} & " + " & ".join(shown_cells) + " \\\\")
     if len(p99) != 24:
         problems.append(f"{len(p99)} long streams, not 24")
     # the cells without a key of their own, against the keys that summarise them
@@ -289,8 +298,16 @@ def mixed_tables(keys, d, band_r=None):
     tail = lambda note: ["\\bottomrule\\end{tabular*}", "\\par\\smallskip\\raggedright " + note, "\\end{table}", ""]
     short = head("Runtime and time ratios, short mixed streams", "tab:mixed", two("PIHUP-", "MOD")) + body \
         + tail(SHORT_NOTE)
-    long = head("Runtime and time ratios, long mixed streams", "tab:mixed_long", "p99") + long_body \
-        + tail(LONG_NOTE)
+    if tcl is not None and len(tcl) != len(p99):
+        problems.append(f"{tcl_path}: {len(tcl)} streams, the table {len(p99)}")
+    if tcl is not None:
+        hi_l = max(1 / v for v in tcl.values())
+        if first(k("LONG_PIHUPMOD_time_over_joint_range").split(" to ")[1]) != f"{hi_l:.3f}":
+            problems.append(f"LONG_PIHUPMOD_time_over_joint_range is '{k('LONG_PIHUPMOD_time_over_joint_range')}', "
+                            f"the table gives at most {hi_l:.3f}")
+    long = head("Runtime and time ratios, long mixed streams", "tab:mixed_long",
+                "p99" if tcl is None else two("PIHUP-", "MOD") + " & p99") + long_body \
+        + tail(LONG_NOTE if tcl is None else LONG_NOTE + " PIHUP-MOD: as in Table~\\ref{tab:mixed}.")
     return {"table_mixed_short.tex": "\n".join(short), "table_mixed_long.tex": "\n".join(long)}, problems
 
 

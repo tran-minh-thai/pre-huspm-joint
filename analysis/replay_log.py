@@ -309,6 +309,23 @@ def timing_keys(put, raw, df, runs_of, out):
             put(f"{k}_ci95", f"{lo:.3f} to {hi:.3f}", src)
         put(f"{k}_comparisons", 1, src)
         put(f"{k}_single_run_comparisons", int(single), src)
+    # the joint rule against the rule of PIHUP-MOD, both at the fixed lower threshold (the arms FIXED and
+    # TOTAL): the time of the PIHUP-MOD rule over that of the joint rule, as the row of the short streams
+    q, p = run_totals(raw, TOTAL), run_totals(raw, ls.FIXED)
+    if not q or not p:
+        sys.exit(f"[{SC}] no finished run of {TOTAL} or {ls.FIXED}: no joint rule against PIHUP-MOD")
+    ratio = float(np.mean(q) / np.mean(p))
+    cls = "win" if ratio > r_aa else ("loss" if ratio < 1 / r_aa else "tie")
+    put("classes_aa_ORII_joint_rule_vs_PIHUPMOD",
+        f"wins {int(cls == 'win')}, ties {int(cls == 'tie')}, losses {int(cls == 'loss')} of 1", src)
+    k = "summary_ratio_ORII_joint_rule_vs_PIHUPMOD"
+    put(f"{k}_geomean", f"{ratio:.3f}", src)
+    if min(len(q), len(p)) < 2:
+        sys.exit(f"[{SC}] {TOTAL} or {ls.FIXED} has fewer than two runs: no interval")
+    lo, hi = np.percentile(st.bootstrap_ratio_samples(q, p), [2.5, 97.5])
+    put(f"{k}_ci95", f"{lo:.3f} to {hi:.3f}", src)
+    put(f"{k}_comparisons", 1, src)
+    put(f"{k}_runs", f"{len(q)} and {len(p)}", src)
     put("ORII_runs_per_arm", min(runs) if runs else 0, src)
     put("ORII_runs_per_arm_range", f"{min(runs)} to {max(runs)}" if runs else "0", src)
 

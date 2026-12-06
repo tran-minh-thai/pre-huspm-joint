@@ -16,3 +16,4 @@ mixed_pooled_stream_vs_Remine-UUT-reuse,15,0,1.122,1.106,1.139
 mixed_joint_rule_vs_PIHUPMOD,15,0,1.085,1.072,1.097
 mixed_pooled_stream_vs_FixedFloor,15,0,1.109,1.1,1.12
 LONG_DUNNHUMBY_method_vs_FixedFloor,5,0,0.934,0.88,0.979
+LONG_FixedFloor,24,19,0.976,0.964,0.986
