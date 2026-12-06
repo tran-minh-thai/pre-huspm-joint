@@ -1,0 +1,2 @@
+host=PC-THAI finished=2026-12-06 23:13:15 seconds=0 rc=0 rows=0 capped=False commit=aaa174e1a src=clean os="Microsoft Windows NT 10.0.26300.0"
+No rows: SC10H has no arm 'Joint-rule+total-counter' on SIGN. Not a measurement. Delete this file once the arm lists in campaign.ps1 are right.
