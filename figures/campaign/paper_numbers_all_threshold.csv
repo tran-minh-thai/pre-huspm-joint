@@ -497,3 +497,13 @@ ORII_verify_with_all_threshold_comparisons,4152,figures/campaign/paper_numbers*.
 ORII_verify_with_all_threshold_mismatches,0,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-*-all-threshold/verify_husps.csv
 ORII_verify_with_all_threshold_added,519 comparisons of Pre-HUSPM-Joint-all-threshold on 1 streams of 519 rows to 3633 of ORII_verify,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-*-all-threshold/verify_husps.csv
 verify_all_threshold_reference_link,36591 of 36591 operations: the reference count after each operation equals the record the cell reads,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-*-all-threshold/verify_husps.csv
+verify_long_all_every_arm_comparisons,223947,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+verify_long_all_every_arm_mismatches,0,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+verify_long_all_every_arm_added,36072 comparisons of Joint-rule+total-counter on 72 streams of 501 rows to 187875 of verify_long_all_with_all_threshold,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+ORII_verify_every_arm_comparisons,4152,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+ORII_verify_every_arm_mismatches,0,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+ORII_verify_every_arm_added,none: ORII_verify_arms holds Joint-rule+total-counter; 4152 of ORII_verify_with_all_threshold,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+verify_total_counter_long_comparisons,36072,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+verify_total_counter_long_mismatches,0,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+verify_total_counter_long_streams,72,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv
+verify_total_counter_reference_link,36072 of 36072 operations: the reference count after each operation equals the record the long cell reads,figures/campaign/paper_numbers*.csv; results/verify-joint/husps-long-*-total-counter/verify_husps.csv

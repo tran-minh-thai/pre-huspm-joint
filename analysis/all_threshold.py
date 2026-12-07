@@ -383,14 +383,14 @@ def source_digests(tree):
     return out
 
 
-def git_provenance():
-    """The src tree of every commit that wrote results/campaign-all-threshold (one tree, or stop), and
-    a check that a record ran on that tree: the tree of its commit is the campaign's, and its
-    source_sha256 is the LF digest or the legacy Windows digest of that tree (so the files compiled were the
-    commit's; record_run.py refuses to run with src changed)."""
-    commits = _git("log", "--format=%H", "--", "results/campaign-all-threshold").split()
+def git_provenance(paths=("results/campaign-all-threshold",)):
+    """The src tree of every commit that wrote the campaign paths (results/campaign-all-threshold by
+    default; one tree, or stop), and a check that a record ran on that tree: the tree of its commit is the
+    campaign's, and its source_sha256 is the LF digest or the legacy Windows digest of that tree (so the
+    files compiled were the commit's; record_run.py refuses to run with src changed)."""
+    commits = _git("log", "--format=%H", "--", *paths).split()
     if not commits:
-        raise Stop("no commit wrote results/campaign-all-threshold")
+        raise Stop(f"no commit wrote {', '.join(paths)}")
     trees = set(_git("rev-parse", *[c + ":src" for c in commits]).split())
     if len(trees) != 1:
         raise Stop(f"the campaign was written under {len(trees)} src trees")
@@ -579,6 +579,7 @@ def exactness_cells(scope_frames, old, link, put):
     if old.get("verify_long_all_status", ("",))[0] != "finished":
         raise Stop(f"verify_long_all_status is {old.get('verify_long_all_status', ('missing',))[0]!r}")
     want_rows = {"LONG": stream_operations() + 1, "ORII": _number(old, "ORII_verify_operations") + 1}
+    totals = {}
     for scope, (old_p, new_p) in CELLS.items():
         if scope not in scope_frames:
             raise Stop(f"no pattern check of the arm in scope {scope}")
@@ -604,6 +605,7 @@ def exactness_cells(scope_frames, old, link, put):
         n_new, b_new = n_old + len(r), b_old + int(bad.sum())
         if n_new - n_old != len(per_stream) * want_rows[scope]:
             raise Stop(f"{scope}: {n_new - n_old} comparisons added, {len(per_stream)} streams of {want_rows[scope]} rows")
+        totals[scope] = (n_new, b_new)
         put(f"{new_p}_comparisons", n_new, src)
         put(f"{new_p}_mismatches", b_new, src)
         put(f"{new_p}_added", f"{len(r)} comparisons of {ARM} on {len(per_stream)} streams of {want_rows[scope]} rows "
@@ -613,6 +615,114 @@ def exactness_cells(scope_frames, old, link, put):
         raise Stop(f"reference counts: {equal} of {n} operations equal to the records the cells read, {missing} without one")
     put("verify_all_threshold_reference_link",
         f"{equal} of {n} operations: the reference count after each operation equals the record the cell reads", src)
+    return totals
+
+
+# ---------------------------------------------------------------------- the rule of PIHUP-MOD in the two exactness cells
+# The arm of PIHUP-MOD's rule at the fixed lower threshold (TOTAL_COUNTER) was checked on the long streams
+# against the same reference arm (TOTAL_COUNTER_RECORDS, run on the src tree of the long steps of
+# results/campaign-total-counter). The long cell adds its comparisons to the cell with the always-at-threshold
+# arm; the retail-log record the cell reads holds the arm already (ORII_verify_arms), so that cell is the
+# cell with the always-at-threshold arm, unchanged. Keys *_every_arm_*.
+TOTAL_COUNTER = "Joint-rule+total-counter"
+LONG_SCENARIOS = ("SC8", "SC8P", "SC9", "SC10", "SC10H")
+TOTAL_COUNTER_CAMPAIGN = tuple(f"results/campaign-total-counter/s0r0/{sc}" for sc in LONG_SCENARIOS)
+TOTAL_COUNTER_RECORDS = [f"husps-long-{s.lower()}{d}-total-counter" for s in LONG_SCENARIOS for d in ("", "-dunnhumby")]
+TOTAL_COUNTER_SOURCE = "results/verify-joint/husps-long-*-total-counter/verify_husps.csv"
+EVERY_ARM = {"LONG": ("verify_long_all_with_all_threshold", "verify_long_all_every_arm"),
+             "ORII": ("ORII_verify_with_all_threshold", "ORII_verify_every_arm")}
+
+
+def read_arm_records(verify_root, names, arm, provenance):
+    """The comparisons of one arm against REFERENCE in the named records, merged with their reference
+    rows (column ref_husps). Stops as pattern_checks stops on a record."""
+    key = ["scenario", "dataset", "seed", "iteration"]
+    frames = []
+    for name in names:
+        d = os.path.join(verify_root, name)
+        meta_path, f_path = os.path.join(d, "run_meta.json"), os.path.join(d, "verify_husps.csv")
+        for p in (meta_path, f_path):
+            if not os.path.exists(p):
+                raise Stop(f"{name}: no {os.path.basename(p)} under {d}")
+        meta = json.load(open(meta_path, encoding="utf-8"))
+        if meta.get("exit_code") != 0:
+            raise Stop(f"{name}: exit code {meta.get('exit_code')!r}")
+        provenance(name, meta)
+        f = pd.read_csv(f_path)
+        if set(f["arm"]) != {REFERENCE, arm}:
+            raise Stop(f"{name}: arms {sorted(set(f['arm']))}, expected {REFERENCE} and {arm}")
+        ref, cmp_ = f[f["arm"] == REFERENCE], f[f["arm"] == arm]
+        if (ref["status"] != "reference").any() or (cmp_["status"] == "reference").any():
+            raise Stop(f"{name}: a reference status on the wrong arm")
+        if ref.duplicated(key).any() or cmp_.duplicated(key).any() or len(ref) != len(cmp_):
+            raise Stop(f"{name}: {len(cmp_)} rows of the arm, {len(ref)} reference rows, or a row twice")
+        m = cmp_.merge(ref[key + ["husps"]].rename(columns={"husps": "ref_husps"}), on=key, how="left")
+        if m["ref_husps"].isna().any():
+            raise Stop(f"{name}: {int(m['ref_husps'].isna().sum())} rows of the arm without a reference row")
+        if (m["reference_husps"] != m["ref_husps"]).any():
+            raise Stop(f"{name}: the reference count of a comparison is not the reference row's count")
+        frames.append(m.assign(record=name))
+    if not frames:
+        raise Stop("no record of the arm")
+    return pd.concat(frames, ignore_index=True)
+
+
+def every_arm_cells(r, streams, totals, old, link, put):
+    """The keys of the two exactness cells with TOTAL_COUNTER added. r: its comparisons (read_arm_records);
+    streams: the (scenario, database, seed) streams the arm was timed on, which the records must cover
+    exactly; totals: {scope: (comparisons, mismatches)} of the cells with the always-at-threshold arm;
+    link: reference_link of r against the records the long cell reads. Stops when the arm is in the long
+    cell already, or not in the retail-log cell; when a comparison is counted twice; when a stream has
+    another number of rows than its operations plus the initial mine; when the records and the timed
+    streams differ; or when a reference count differs from the record the cell reads."""
+    src = "figures/campaign/paper_numbers*.csv; " + TOTAL_COUNTER_SOURCE
+    if TOTAL_COUNTER in old.get("verify_long_all_arms", ("",))[0].split("; "):
+        raise Stop(f"verify_long_all_arms holds {TOTAL_COUNTER} already: adding its records would count them twice")
+    if TOTAL_COUNTER not in old.get("ORII_verify_arms", ("",))[0].split("; "):
+        raise Stop(f"ORII_verify_arms holds no {TOTAL_COUNTER}: the retail-log cell would miss the arm")
+    if r.duplicated(OP_KEY).any():
+        raise Stop(f"{int(r.duplicated(OP_KEY).sum())} comparisons of {TOTAL_COUNTER} counted twice")
+    want = stream_operations() + 1
+    per_stream = r.groupby(["scenario", "dataset", "seed"]).size()
+    off = per_stream[per_stream != want]
+    if len(off):
+        raise Stop(f"{len(off)} streams of {TOTAL_COUNTER} without {want} rows, e.g. {off.index[0]}: {int(off.iloc[0])}")
+    got = {(sc, d, int(s)) for sc, d, s in per_stream.index}
+    if got != set(streams):
+        raise Stop(f"checked streams {len(got)}, timed streams {len(streams)}: not checked "
+                   f"{sorted(set(streams) - got)[:3]}, not timed {sorted(got - set(streams))[:3]}")
+    n, equal, missing = link
+    if n == 0 or equal != n or missing:
+        raise Stop(f"reference counts of {TOTAL_COUNTER}: {equal} of {n} operations equal to the records the long cell reads, "
+                   f"{missing} without one")
+    bad = ((r["status"] != "match") | (r["missing"] != 0) | (r["extra"] != 0)
+           | (pd.to_numeric(r["max_utility_gap"]).abs() > 0) | (r["husps"] != r["reference_husps"]))
+    for scope, (old_p, new_p) in EVERY_ARM.items():
+        if scope not in totals:
+            raise Stop(f"no total of {old_p}")
+        n_old, b_old = totals[scope]
+        add_n, add_b = (len(r), int(bad.sum())) if scope == "LONG" else (0, 0)
+        put(f"{new_p}_comparisons", n_old + add_n, src)
+        put(f"{new_p}_mismatches", b_old + add_b, src)
+        put(f"{new_p}_added", (f"{add_n} comparisons of {TOTAL_COUNTER} on {len(per_stream)} streams of {want} rows "
+                               f"to {n_old} of {old_p}") if scope == "LONG" else
+            f"none: ORII_verify_arms holds {TOTAL_COUNTER}; {n_old} of {old_p}", src)
+    put("verify_total_counter_long_comparisons", len(r), src)
+    put("verify_total_counter_long_mismatches", int(bad.sum()), src)
+    put("verify_total_counter_long_streams", len(per_stream), src)
+    put("verify_total_counter_reference_link",
+        f"{equal} of {n} operations: the reference count after each operation equals the record the long cell reads", src)
+
+
+def timed_streams(root):
+    """(scenario, database, seed) of the finished TOTAL_COUNTER arms of the long steps of the campaign."""
+    out = set()
+    for sc in LONG_SCENARIOS:
+        for f in glob.glob(os.path.join(root, "s*r*", sc, "*", TOTAL_COUNTER, f"{sc}_long.csv")):
+            if os.path.exists(os.path.join(os.path.dirname(f), "DONE")):
+                g = pd.read_csv(f, usecols=["dataset", "seed"])
+                out |= {(sc, d, int(s)) for d, s in zip(g["dataset"], g["seed"])}
+    return out
 
 
 def analyse(tree, replay_frames, band, resamples, seed, put, checks=None):
@@ -626,7 +736,13 @@ def analyse(tree, replay_frames, band, resamples, seed, put, checks=None):
         _, _, frames = pattern_checks(df, verify_root, records, provenance, put)
         if len(checks) > 3:             # the old keys: add the arm to the two exactness cells
             old = checks[3]
-            exactness_cells(frames, old, reference_link(frames, old_records(old, verify_root)), put)
+            dirs = old_records(old, verify_root)
+            totals = exactness_cells(frames, old, reference_link(frames, dirs), put)
+            if len(checks) > 4:         # then the rule of PIHUP-MOD: (provenance, timing tree)
+                tc_provenance, tc_tree = checks[4]
+                r = read_arm_records(verify_root, TOTAL_COUNTER_RECORDS, TOTAL_COUNTER, tc_provenance)
+                every_arm_cells(r, timed_streams(tc_tree), totals, old,
+                                reference_link({"LONG": r}, {"LONG": dirs["LONG"]}), put)
     return t, nodes
 
 
@@ -878,6 +994,75 @@ def exactness_self_test():
     return ok_all
 
 
+def every_arm_self_test():
+    """every_arm_cells on fake comparisons of TOTAL_COUNTER: two long streams of SC8 SIGN."""
+    rows = stream_operations() + 1
+    r = _cell_frames()["LONG"]
+    streams = {("SC8", "SIGN", 42), ("SC8", "SIGN", 1337)}
+    totals = {"LONG": (1000, 0), "ORII": (3638, 0)}
+    old = _cell_old(ORII_verify_arms=(f"{METHOD}; {REMINE_ARM}; {TOTAL_COUNTER}", ""))
+    link = (2 * rows, 2 * rows, 0)
+    clean = {"verify_long_all_every_arm_comparisons": str(1000 + 2 * rows),
+             "verify_long_all_every_arm_mismatches": "0",
+             "ORII_verify_every_arm_comparisons": "3638", "ORII_verify_every_arm_mismatches": "0",
+             "verify_total_counter_long_streams": "2"}
+    mism = r.copy()
+    mism.loc[3, "missing"] = 1
+    gap = r.copy()
+    gap["max_utility_gap"] = gap["max_utility_gap"].astype(float)
+    gap.loc[4, "max_utility_gap"] = 0.5
+    dup = pd.concat([r, r.iloc[[0]]], ignore_index=True)
+    swap = r.copy()
+    swap.loc[1, "iteration"] = 0
+    cases = [
+        ("every-arm cells, clean", r, streams, old, link, clean),
+        ("every-arm cells, a missing pattern is counted", mism, streams, old, link,
+         {"verify_long_all_every_arm_mismatches": "1", "ORII_verify_every_arm_mismatches": "0"}),
+        ("every-arm cells, a utility gap is counted", gap, streams, old, link, {"verify_total_counter_long_mismatches": "1"}),
+        ("every-arm cells, a comparison counted twice", dup, streams, old, link, "stop"),
+        ("every-arm cells, a comparison twice in place of another", swap, streams, old, link, "stop"),
+        ("every-arm cells, a timed stream not checked", r, streams | {("SC8", "SIGN", 2024)}, old, link, "stop"),
+        ("every-arm cells, a checked stream not timed", r, {("SC8", "SIGN", 42)}, old, link, "stop"),
+        ("every-arm cells, the arm already in the long cell", r, streams,
+         _cell_old(verify_long_all_arms=(f"{METHOD}; {REMINE_ARM}; {TOTAL_COUNTER}", ""),
+                   ORII_verify_arms=(f"{METHOD}; {TOTAL_COUNTER}", "")), link, "stop"),
+        ("every-arm cells, the arm not in the retail-log cell", r, streams, _cell_old(), link, "stop"),
+        ("every-arm cells, a reference count unlike the cell's record", r, streams, old, (2 * rows, 2 * rows - 1, 0), "stop"),
+        ("every-arm cells, an operation without a record of the cell", r, streams, old, (2 * rows, 2 * rows - 1, 1), "stop"),
+        ("every-arm cells, streams of another length", _cell_frames(long_rows=rows - 1)["LONG"], streams, old, link, "stop"),
+    ]
+    ok_all = []
+    for name, frame, ss, o, ln, want in cases:
+        got = {}
+        try:
+            every_arm_cells(frame, ss, totals, o, ln, lambda k, v, s_: got.__setitem__(k, str(v)))
+            res = got
+        except Stop:
+            res = "stop"
+        ok = (isinstance(want, dict) and isinstance(res, dict) and all(res.get(k) == v for k, v in want.items())) \
+            or (want == "stop" and res == "stop")
+        print(f"  {'ok ' if ok else 'BAD'} {name}" + ("" if ok else f": got {res}"))
+        ok_all.append(ok)
+    # read_arm_records: a record holding another arm stops
+    root = tempfile.mkdtemp(prefix="all_threshold_tc_")
+    try:
+        vroot = _fake_verify(root)
+        try:
+            read_arm_records(vroot, ["v-sc2"], TOTAL_COUNTER, _stub_provenance)
+            ok = False
+        except Stop:
+            ok = True
+        print(f"  {'ok ' if ok else 'BAD'} every-arm records, a record of another arm stops")
+        ok_all.append(ok)
+        got = read_arm_records(vroot, ["v-sc2"], ARM, _stub_provenance)
+        ok = len(got) == 3 and (got["ref_husps"] == 7).all()
+        print(f"  {'ok ' if ok else 'BAD'} every-arm records, the comparisons of the named arm are read ({len(got)} rows)")
+        ok_all.append(ok)
+    finally:
+        shutil.rmtree(root)
+    return ok_all
+
+
 def self_test():
     band = 1.0982956925158671
     base = {("SC2", "SIGN", METHOD): [1000] * 5, ("SC2", "SIGN", ARM): [2000] * 5,
@@ -943,6 +1128,7 @@ def self_test():
             shutil.rmtree(root)
     ok_all += pattern_self_test()
     ok_all += exactness_self_test()
+    ok_all += every_arm_self_test()
     print(f"self-test: {sum(ok_all)} of {len(ok_all)} cases as expected")
     return all(ok_all)
 
@@ -965,9 +1151,12 @@ def main(argv=None):
     try:
         check, src_tree, n_commits = git_provenance()
         print(f"campaign: {n_commits} commits, src tree {src_tree}")
+        tc_check, tc_tree, tc_commits = git_provenance(TOTAL_COUNTER_CAMPAIGN)
+        print(f"long steps of campaign-total-counter: {tc_commits} commits, src tree {tc_tree}")
         t, nodes = analyse(a.tree, [pd.read_csv(p) for p in [REPLAY_SHORT] + REPLAY_LONG], band,
                            st.BOOTSTRAP_RESAMPLES, st.BOOTSTRAP_SEED, lambda k, v, s: rows.append((k, v, s)),
-                           checks=(a.verify, RECORDS, check, read_old_keys(a.out)))
+                           checks=(a.verify, RECORDS, check, read_old_keys(a.out),
+                                   (tc_check, os.path.join(REPO, "results", "campaign-total-counter"))))
     except Stop as e:
         sys.exit(f"STOP, no keys: {e}")
     t.drop(columns=["stream_nodes"]).to_csv(os.path.join(a.out, "table_all_threshold.csv"), index=False, lineterminator="\n")
