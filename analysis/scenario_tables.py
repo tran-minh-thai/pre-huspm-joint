@@ -3161,6 +3161,10 @@ def long_total_counter_keys(put, out, tree=None):
     put("LONG_PIHUPMOD_time_over_joint_range", f"{t['time_ratio'].min():.3f} to {t['time_ratio'].max():.3f}", src)
     put("LONG_PIHUPMOD_rescans_over_joint", f"{int(t['rescans_total'].sum())} and {int(t['rescans_fixed'].sum())}", src)
     put("LONG_PIHUPMOD_same_rescans_streams", f"{int((t['rescans_total'] == t['rescans_fixed']).sum())} of {len(t)}", src)
+    if (t["rescans_fixed"] <= 0).any():
+        raise SystemExit("long total counter: a stream where the joint rule never rescans has no rescan ratio")
+    rr = t["rescans_total"] / t["rescans_fixed"]
+    put("LONG_PIHUPMOD_rescans_over_joint_range", f"{rr.min():.3f} to {rr.max():.3f}", src)
     return t
 
 

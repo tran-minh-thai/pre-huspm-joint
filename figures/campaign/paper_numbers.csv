@@ -6493,7 +6493,7 @@ session_drift_others_max_pct,4.7,results-invariant/session-drift/2026-11-06/cons
 session_drift_others_max_database,KOSARAK,results-invariant/session-drift/2026-11-06/console.txt
 session_drift_others_arms,119,results-invariant/session-drift/2026-11-06/console.txt
 DATA_dunnhumby_url,https://www.dunnhumby.com/source-files/,analysis/data_availability.json
-DATA_code_release_tag,v2.7-submission,analysis/data_availability.json
+DATA_code_release_tag,v2.8-submission,analysis/data_availability.json
 DATA_onlineretail_release_tag,v2.1.0-onlineretail,analysis/data_availability.json
 SC7_stream_C8T1S5I8N5K_full_s,8.94,table_SC7_incremental.csv
 SC7_stream_C8T1S5I8N5K_rescan_every_increment_s,11.31,table_SC7_incremental.csv
@@ -9025,6 +9025,7 @@ summary_ratio_LONG_joint_rule_vs_PIHUPMOD_comparisons,24,table_total_counter_lon
 LONG_PIHUPMOD_time_over_joint_range,0.985 to 5.786,table_total_counter_long.csv
 LONG_PIHUPMOD_rescans_over_joint,15396 and 8072,table_total_counter_long.csv
 LONG_PIHUPMOD_same_rescans_streams,4 of 24,table_total_counter_long.csv
+LONG_PIHUPMOD_rescans_over_joint_range,1.000 to 7.456,table_total_counter_long.csv
 modification_halves_rescanned,236 of 250,results-invariant/modification-halves/2026-11-11/modification_halves.csv
 modification_halves_deletion_only,0,results-invariant/modification-halves/2026-11-11/modification_halves.csv
 modification_halves_whole_only,76,results-invariant/modification-halves/2026-11-11/modification_halves.csv
