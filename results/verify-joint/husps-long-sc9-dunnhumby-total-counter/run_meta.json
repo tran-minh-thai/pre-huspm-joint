@@ -1,0 +1,17 @@
+{
+  "command": "java -Xmx20g -Xss64m -cp build-tc -Dverify.husps=true -Drepeats=1 -Ddataset.only=DUNNHUMBY -Dalgo.only=Pre-HUSPM-Joint-fixed-threshold,Joint-rule+total-counter -Dresults.dir=results/verify-joint/husps-long-sc9-dunnhumby-total-counter/ AutomatedExperimentRunner SC9",
+  "path_substitutions": 0,
+  "build_dir": "build-tc",
+  "git_commit": "6181a3c0f55a8643b6e60f75be5b6a5447838897",
+  "tree": "src clean, other files modified",
+  "source_sha256": "c3e980afcdaa0bbae650aad8f1d780658b247f4558f6e081ffd21cbcd9b54b40",
+  "source_sha256_rule": "posix paths sorted with case, CRLF read as LF (record_run.digest_of)",
+  "source_files": 57,
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "os": "Windows 10 (Windows-10-10.0.26300-SP0)",
+  "machine": "PC-THAI",
+  "role": "correctness check: counters only, no timings",
+  "start": "2026-12-07T10:51:15",
+  "end": "2026-12-07T11:42:25",
+  "exit_code": 0
+}
