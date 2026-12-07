@@ -18,16 +18,16 @@ The environment variables `HUSP_DATA_DIR` and `HUSP_OUT_DIR` override the input 
   The script has no table of its own, so a threshold changed there is picked up here.
 - `results/machine/<host>.json` and `environment.lock.json` for the platform sentence.
 
-The remining rivals `Remine-from-scratch` and `Remine-own-UUT` are read from the arms that rebuild their
+The remining rivals `Remine-from-scratch` and `Remine-own-UUT` are read from the variants that rebuild their
 per-sequence data inside the clock, `Remine-from-scratch-rebuild` and `Remine-own-UUT-rebuild`
-(`RIVAL_SOURCE`; `docs/experiments.md` gives the two analyses that keep the arms without the suffix).
+(`RIVAL_SOURCE`; `docs/experiments.md` gives the two analyses that keep the variants without the suffix).
 
-An arm is read only when its directory holds `DONE`. A `DEFERRED` arm keeps a partial CSV and
+A variant is read only when its directory holds `DONE`. A `DEFERRED` variant keeps a partial CSV and
 is left out; the figures name it under the panels instead.
 
 Every row is classified from its `op_type` suffix, then its runtime: `OK`, `OT` (`_OT` or
 runtime -2), `OOM` (`_OOM`), `Fail` (`_FAILED` or runtime -1), `MemSkip` (`_BUDGET`) and `Skip`
-(`_SKIPPED_POISONED`: not run after an earlier failure of the same arm or a refusal by the
+(`_SKIPPED_POISONED`: not run after an earlier failure of the same variant or a refusal by the
 memory guard). A runtime of -3 is a completed run of the memory campaign, whose time is void.
 A configuration that did not finish is marked with its outcome on the figure and left out of
 every sum.
@@ -70,13 +70,13 @@ series keeps its own dash pattern and marker, so a black-and-white print still r
 |---|---|---|
 | `fig_scalability_runtime_ms.pdf` | SC3 | runtime against UUT, six algorithms, SIGN / LEVIATHAN / C8T1S5I8N5K |
 | `fig_scalability_explored_nodes.pdf` | SC3 | explored nodes against UUT, same panels; a node counts when its candidate extensions are scanned, so the proposal's root items stopped at once by its node bound are subtracted (`results/invariant-root-items`, `docs/result-columns.md`) |
-| `fig_incremental_cumulative.pdf` | SC2 | cumulative runtime over the 100 increments (initial mine excluded), six arms (Remine-UUT, the arm `Remine-own-UUT` read from its rebuild arm, among them), the SC2 databases; a curve that stops early ends in a cross, and arms with no curve are named under the panels |
+| `fig_incremental_cumulative.pdf` | SC2 | cumulative runtime over the 100 increments (initial mine excluded), six variants (Remine-UUT, the variant `Remine-own-UUT` read from its rebuild variant, among them), the SC2 databases; a curve that stops early ends in a cross, and variants with no curve are named under the panels |
 | `fig_C5_ablation.pdf` | SC7 | runtime summed over the 100 increments and number of rescans, adaptive rescan decision against a rescan at every increment, SIGN and C8T1S5I8N5K |
 | `fig_block_size.pdf` | SC7 | against the block size `B_sz` (the default marked): (a) sequences read on the increments without a rescan, (b) their time, (c) the time of the whole stream; SIGN and C8T1S5I8N5K |
 | `fig_sl_sensitivity_prelarge_count.pdf` | SC4 | pre-large set size against `r_l`, Pre-HUSPM and the proposal, SIGN / LEVIATHAN / C8T1S5I8N5K |
 | `fig_batch_ratio.pdf` | SC5 | the proposal's runtime over Remine-UUT's (its closest competitor in every cell), summed over the increments of the mean run, against K, one line per strategy; below one the proposal is faster; the two thin dashed lines bound the tie band (`jit_tie_band`) |
 | `fig_memory_static.pdf` | memory SC1 | live set at each database's default threshold, six algorithms, the SC1 databases; a live set read as 0 MB (below the column's 1 MB resolution) is drawn at 1 MB |
-| `fig_memory_incremental.pdf` | memory SC2 | state held after each increment (`mem_retained_mb`), the six arms of `fig_incremental_cumulative.pdf`, the SC2 databases |
+| `fig_memory_incremental.pdf` | memory SC2 | state held after each increment (`mem_retained_mb`), the six variants of `fig_incremental_cumulative.pdf`, the SC2 databases |
 
 `main_all()` adds `fig_scalability_SC1_runtime_ms.pdf` and
 `fig_scalability_SC1_explored_nodes.pdf` (SC1 on all its databases) and
@@ -92,14 +92,14 @@ series keeps its own dash pattern and marker, so a black-and-white print still r
 | `table_SC1_runtime_replicates.csv`, `table_SC1_runtime.tex` | SC1 runtime at the default threshold over the replicates: n, mean, sample standard deviation, minimum, maximum, replicates that did not finish. The table has the six algorithms and, in its last column, `Joint-miner@UUT` (Miner-UUT), the proposal's miner with its cutoff at UUT; the lowest mean of each row, over all seven columns, is in bold |
 | `table_static_joint_miner_uut.csv` | SC1 and SC3 per database and threshold, `Joint-miner@UUT` against HUSP-ULL and HUSP-SP at the same cutoff: runtime over the runs (mean, deviation, min, max), HUSP count against HUSP-ULL's, explored nodes with and without the root items stopped at once, the SC1 live set, each rival's runtime, nodes and live set over the miner's with the separation of the runs, and the proposal at r_l * UUT over the miner |
 | `table_PreHUSPM_fidelity.csv`, `table_PreHUSPM_fidelity_increments.csv` | the reimplemented Pre-HUSPM (SWUmax and TSU) in the setting of its paper on SPMF's files with utilities (`results/campaign/FIDELITY`): per database and variant the rescans and the final cumulative time, TSU over SWUmax; per increment the rescan flags and cumulative times of both |
-| `table_SC2_totals.csv` | SC2 per arm: increments completed, seconds over them, rescans, first failure |
+| `table_SC2_totals.csv` | SC2 per variant: increments completed, seconds over them, rescans, first failure |
 | `table_SC2_operating_region.csv` | SC2, the proposal's rescan test per database: `iau_max / sft_val` median, minimum and maximum, increments within the budget, rescans, and a check that the rescans equal the increments above 1; alpha = 1 / `iau_tightness` at the decisions (median, minimum, maximum, increments with alpha <= UUT), alpha over the whole insertion stream and a check against `results/invariant-insertion-alpha`; the budget factor (1 - UUT) / (alpha - UUT) and the rescans of Pre-HUSPM-TSU and Pre-HUSPM-SWUmax beside the proposal's, read against the prediction registered in `make_figures.rescan_hypothesis` |
-| `table_SC2_replicates.csv` | SC2 runtime summed over the increments, spread over the replicates, per database and arm that has replicates |
-| `table_SC2_runtime.tex` | the SC2 runtime table in two parts: the incremental methods, then remining after every operation (the proposal printed in both); the lowest time of a row, over all nine arms, in bold |
+| `table_SC2_replicates.csv` | SC2 runtime summed over the increments, spread over the replicates, per database and variant that has replicates |
+| `table_SC2_runtime.tex` | the SC2 runtime table in two parts: the incremental methods, then remining after every operation (the proposal printed in both); the lowest time of a row, over all nine variants, in bold |
 | `table_SC6_seeds.csv`, `table_SC6_seed_summary.csv` | SC6 per database and seed: the proposal's and remining's time over the twenty operations, their ratio, and whether every pattern count agreed; then the ratio's spread over the seeds |
 | `table_SC7_static.csv`, `table_SC7_ablation.tex` | SC7 on one mine: full, IUB off, Pre-HUSPM - runtime, explored nodes, IUB cuts |
 | `table_SC7_incremental.csv` | SC7 over the increments: full, adaptive rescan off, block index off - increments completed, runtime, rescans, `blocks_read` summed, mean pre-large set, final pattern count |
-| `table_SC2_window.csv`, `table_SC2_window.tex` | the rescan floor selection at `w` in {1, 2, 3, 5, 10} in SC2 (the arms `Pre-HUSPM-Joint-w<n>`; w = 5 is the comparison arm of the method's break-even rule): per database the time (mean, deviation, runs), the rescans and those mined at UUT, the time over the fixed floor and over the fastest competitor of the SC2 and remining tables, and whether the runs separate. The LaTeX table prints the time over the fixed floor with the rescans at UUT |
+| `table_SC2_window.csv`, `table_SC2_window.tex` | the rescan floor selection at `w` in {1, 2, 3, 5, 10} in SC2 (the variants `Pre-HUSPM-Joint-w<n>`; w = 5 is the comparison variant of the method's break-even rule): per database the time (mean, deviation, runs), the rescans and those mined at UUT, the time over the fixed floor and over the fastest competitor of the SC2 and remining tables, and whether the runs separate. The LaTeX table prints the time over the fixed floor with the rescans at UUT |
 | `table_SC2_window_loo.csv` | for each SC2 database, the window `analysis/window_rule.py` picks on the other streams, and the database's result at that window |
 | `table_SC5_window.csv`, `table_SC6_window.csv` | the same windows in SC5 (per cell: time over the fixed floor, against the fastest competitor) and in SC6, SC6D and SC6B (the stream's time over remining's and over the fixed floor's, averaged over the seeds; the deletions right after a mine at UUT) |
 | `table_datasets.csv`, `table_databases.tex` | the database table: sequences, items that occur, the largest item identifier, average length, elements per sequence, items per element and total utility, counted on the data files (`results/invariant-database-stats`, `analysis/database_stats.py`), with `D_init` and the default UUT of `common.Datasets`; the LaTeX table adds the four thresholds of SC1 and SC3 (`table_thresholds.csv`), the second of which is the default |
@@ -120,8 +120,9 @@ Two scripts outside `main_all()` write into the same directory; run them after i
 
 | Script | Files | Content |
 |---|---|---|
-| `analysis/long_streams.py` | `table_long_streams.csv`, `table_long_index.csv`, `paper_numbers_long.csv` | the long streams SC8, SC8P, SC9, SC10 and SC10H: time per arm summed over the seeds, the ratio of the method to every other arm (on DUNNHUMBY inside each repeat the two arms share a session in), the block index along the stream |
-| `analysis/floor_gap.py` | `table_floor_gap.csv`, `table_floor_absorption.csv`, `paper_numbers_floor_gap.csv` | the method against its fixed-threshold version, operation by operation: the time difference of every stream split by what the two arms did at each operation (the same mine, the method's mine at the threshold, the method mining where the fixed version updates directly), and, from the counters, how many operations a rescan at the lower threshold absorbs next to the break-even of the rule |
+| `analysis/long_streams.py` | `table_long_streams.csv`, `table_long_index.csv`, `paper_numbers_long.csv` | the long streams SC8, SC8P, SC9, SC10 and SC10H: time per variant summed over the seeds, the ratio of the method to every other variant (on DUNNHUMBY inside each repeat the two variants share a session in), the block index along the stream |
+| `analysis/floor_gap.py` | `table_floor_gap.csv`, `table_floor_absorption.csv`, `paper_numbers_floor_gap.csv` | the method against its fixed-threshold version, operation by operation: the time difference of every stream split by what the two variants did at each operation (the same mine, the method's mine at the threshold, the method mining where the fixed version updates directly), and, from the counters, how many operations a rescan at the lower threshold absorbs next to the break-even of the rule |
+| `analysis/loo_summary.py` | `table_loo_summary.csv`, `paper_numbers_loo.csv` | leave-one-database-out check of the summary table: for every timed row whose ratio is a geometric mean over two or more databases, the geometric mean with each database left out, and whether every such value keeps the class of the full value under the tie band; reads the unrounded points `table_summary_points.csv`, `table_total_counter_long_points.csv` and `table_all_threshold.csv`, so it runs after `scenario_tables` and `analysis/all_threshold.py` |
 
 The scenario READMEs under `results/campaign/<SC>/` and `results/campaign-mem/<SC>/` explain
 each result. `analysis/scenario_readmes.py` regenerates the READMEs of SC2, SC5, SC6,

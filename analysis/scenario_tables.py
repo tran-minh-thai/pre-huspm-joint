@@ -3120,8 +3120,9 @@ def long_total_counter_keys(put, out, tree=None):
     path = os.path.join(out, src)
     streams = sorted({k[:2] for k in per})
     if not streams:
-        if os.path.exists(path):
-            os.remove(path)
+        for stale in (path, os.path.join(out, "table_total_counter_long_points.csv")):
+            if os.path.exists(stale):
+                os.remove(stale)
         print(f"[not written] LONG_*PIHUPMOD*, {src}: no finished arm in {os.path.relpath(tree, mf.REPO_DIR)}")
         return None
     aa = aa_band()
@@ -3151,6 +3152,8 @@ def long_total_counter_keys(put, out, tree=None):
             draws.append(np.full(BOOTSTRAP_RESAMPLES, math.log(ratio)))
     t = pd.DataFrame(rows)
     mf.write_csv(t, path)
+    write_points([("LONG_joint_rule_vs_PIHUPMOD", f"{x.scenario} {x.dataset}", x.time_ratio) for x in t.itertuples()],
+                 out, "table_total_counter_long_points.csv")
     w, lo_ = int((t["cls"] == "win").sum()), int((t["cls"] == "loss").sum())
     put("classes_aa_LONG_joint_rule_vs_PIHUPMOD", f"wins {w}, ties {len(t) - w - lo_}, losses {lo_} of {len(t)}", src)
     k = "summary_ratio_LONG_joint_rule_vs_PIHUPMOD"
@@ -3630,6 +3633,13 @@ SUMMARY_TIMED_FAMILIES = [
     "LONG_DUNNHUMBY_method_vs_FixedFloor", LONG_FIXED_FAMILY]
 
 
+def write_points(rows, out, name):
+    """Unrounded time ratios, one row per comparison (family, group, ratio), for analysis/loo_summary.py:
+    the classes are decided on unrounded ratios, and write_csv rounds to three decimals."""
+    pd.DataFrame(rows, columns=["family", "group", "ratio"]).to_csv(
+        os.path.join(out, name), index=False, float_format="%.17g")
+
+
 def summary_ratio_intervals(put, out):
     """Per timed row of the summary table: the geometric mean over its comparisons of the time ratio
     (second arm over the first, above 1 the first is faster) and a 95% percentile bootstrap interval of
@@ -3645,7 +3655,7 @@ def summary_ratio_intervals(put, out):
     runs = {}
     for (sc, d, op, a), g in cold[cold["scenario"].isin(["SC1", "SC3"])].groupby(["scenario", "dataset", "op_type", "algorithm"]):
         runs[(sc, d, f"{float(op.split('=')[1]):g}", a)] = g.sort_values("run")["runtime_ms"].astype(float).tolist()
-    rows = []
+    rows, point_rows = [], []
     for fam in SUMMARY_TIMED_FAMILIES:
         if fam.startswith("LONG_") or fam == "mixed_joint_rule_vs_PIHUPMOD":
             fc = alt[alt["family"] == fam][["group", "ratio"]]
@@ -3660,6 +3670,7 @@ def summary_ratio_intervals(put, out):
                 raise ValueError(f"summary_ratio_intervals: no unrounded ratio for {fam} {g}")
             ratio = RATIO_POINT[(fam, g)]
             points.append(ratio)
+            point_rows.append((fam, g, ratio))
             smp = RATIO_SAMPLES.get((fam, g))
             if smp is None and "_cold_" in fam:
                 sc = fam.split("_")[0]
@@ -3684,6 +3695,7 @@ def summary_ratio_intervals(put, out):
     t = pd.DataFrame(rows)
     src = "table_summary_ratios.csv"
     mf.write_csv(t, os.path.join(out, src))
+    write_points(point_rows, out, "table_summary_points.csv")
     for r in t.itertuples():
         k = f"summary_ratio_{r.family}"
         put(f"{k}_geomean", f"{r.geomean:.3f}", src)

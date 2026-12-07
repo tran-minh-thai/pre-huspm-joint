@@ -21,14 +21,14 @@ does not apply to an algorithm holds 0 unless stated otherwise.
 | `runtime_ms` | Meaning |
 |---|---|
 | 0 or more | the call completed; wall-clock milliseconds |
-| `-1` | the call failed (out of memory, stack overflow, exception), or was skipped because an earlier call of the same arm failed or the memory guard refused it |
+| `-1` | the call failed (out of memory, stack overflow, exception), or was skipped because an earlier call of the same variant failed or the memory guard refused it |
 | `-2` | the call exceeded the time limit (`-Dtimeout.min`, 120 minutes by default) |
 | `-3` | the call completed in live memory mode, where the timing is not valid |
 
 `op_type` names the scenario and phase. A suffix records how a call ended: `_OT` (time limit),
 `_OOM` (out of memory or stack overflow), `_BUDGET` (the proposal's candidate or time budget,
 active only when `-Dadapt.rescanBudget` or `-Dadapt.rescanMillis` is set), `_FAILED` (any other
-error), `_SKIPPED_POISONED` (not run: an earlier call of the arm failed, or fewer than 10% of
+error), `_SKIPPED_POISONED` (not run: an earlier call of the variant failed, or fewer than 10% of
 the heap was free before the call). A row without a suffix completed.
 
 ## Columns
@@ -39,7 +39,7 @@ the heap was free before the call). A row without a suffix completed.
 |---|---|
 | `run_id` | `<algorithm>_<dataset>_<op_type>_<iteration>`, built before the call starts |
 | `timestamp` | local time when the row was created, at the start of the call, ISO-8601 |
-| `algorithm` | algorithm or arm name; SC4 writes `Pre-HUSPM[sl=<r_l>]` and `Pre-HUSPM-Joint[sl=<r_l>]` inside the arm directories `Pre-HUSPM` and `Pre-HUSPM-Joint` |
+| `algorithm` | algorithm or variant name; SC4 writes `Pre-HUSPM[sl=<r_l>]` and `Pre-HUSPM-Joint[sl=<r_l>]` inside the variant directories `Pre-HUSPM` and `Pre-HUSPM-Joint` |
 | `dataset` | database name |
 | `iteration` | 0 for the initial or static mine; 1 to K for an increment; 1 to 20 for an SC6 operation |
 
@@ -56,7 +56,7 @@ the heap was free before the call). A row without a suffix completed.
 ### Work counters by algorithm
 
 Each algorithm counts `candidate_count` and `explored_nodes` on its own search, so the two
-columns mean different things for different algorithms. "Pre-HUSPM" covers the arms
+columns mean different things for different algorithms. "Pre-HUSPM" covers the variants
 `Pre-HUSPM`, `Pre-HUSPM-SWUmax`, `Pre-HUSPM-TSU` and `Pre-HUSPM[sl=...]`.
 
 | Algorithm | `candidate_count` | `explored_nodes` |
@@ -84,7 +84,7 @@ the previous row's value plus the work of the deletion's own mine when it rescan
 taken directly repeats the previous value. The work of one deletion is the difference from the
 previous row (SC6D on SIGN: an insertion row 5796, the deletion after it 11643, so 5847 for the
 deletion). No table, figure or key adds these columns over deletion rows: they are read on static
-mines, on SC2 (insertions only), on initial mines and on the remining arms, which use a new
+mines, on SC2 (insertions only), on initial mines and on the remining variants, which use a new
 instance per operation. The break-even rule is not affected, since it takes the difference of the
 counter around each mine.
 
@@ -109,7 +109,7 @@ calls, and `explored_nodes` = the Algorithm 3 calls minus `pruned_peu`.
 ### Pre-large state and rescans
 
 These columns are written by the proposal (`Pre-HUSPM-Joint`, `Pre-HUSPM-Joint-fixed-threshold`, `Pre-HUSPM-Joint[sl=...]`, the SC7
-`Pre-HUSPM-Joint-*` arms, and `Remine-from-scratch`, which runs the proposal's miner) and, where
+`Pre-HUSPM-Joint-*` variants, and `Remine-from-scratch`, which runs the proposal's miner) and, where
 stated, by Pre-HUSPM. Their reading under each rescan rule is given in the next section.
 
 | Column | Meaning |
@@ -121,7 +121,7 @@ stated, by Pre-HUSPM. Their reading under each rescan rule is given in the next 
 | `prelarge_count` | number of pre-large patterns held after the call. Pre-HUSPM: buffered patterns with `r_l * UUT * TSU <= SWU_proj(X) < UUT * TSU` (Yan et al., 2025, Definition 12), `SWU_proj` being the PEU computed on the projected database. Proposal: tracked patterns below `UUT * TSU` |
 | `uut_val` | proposal only: the absolute threshold `UUT * TSU` |
 | `sft_val` | the bound the rescan quantity is compared with. Proposal, initial mine: `(UUT - LUT_min) * TSU`, compared with nothing. Pre-HUSPM: `((UUT - LUT_min) / (1 - UUT)) * TSU_ref` |
-| `rescan_count` | rescans since the initial mine, cumulative over the arm. 0 for algorithms without rescans and for `Remine-from-scratch` |
+| `rescan_count` | rescans since the initial mine, cumulative over the variant. 0 for algorithms without rescans and for `Remine-from-scratch` |
 | `blocks_read` | proposal: sequences of the increment read through the block index while updating tracked patterns, on the most recent increment that took the direct update. Reset at each direct insertion update and carried unchanged on a row that rescanned |
 | `blocks_skipped` | proposal: cumulative since the initial mine. Sequences the block index skipped, plus, for a pattern with an item in no block of the increment, the increment's size in blocks plus one |
 | `sigma2` | proposal, rules other than `joint`: variance of the sequence utilities of the batch. 0 under `joint` and on an initial mine |
@@ -146,7 +146,7 @@ stated, by Pre-HUSPM. Their reading under each rescan rule is given in the next 
 | `repeat` | repeat index; `campaign.ps1 -Repeat n` writes `n` |
 | `block_size` | `B_sz`, sequences per block of the block index (`-Dblock.size`, default 100). 0 on Pre-HUSPM rows |
 | `kappa`, `delta0` | coefficients of the adaptive floor used by the comparison rules. `NaN` on the proposal's rows under `joint`, where they have no effect; 0 on Pre-HUSPM rows; the runner defaults (0.5, 1e-4) elsewhere |
-| `trigger_rule` | rescan rule. Proposal: `joint`, `iaumax`, `cub` or `swumax`. Pre-HUSPM: `swumax` (arms `Pre-HUSPM-SWUmax`, and `Pre-HUSPM` in the static scenarios, whose mining does not depend on the test) or `tsud` (arm `Pre-HUSPM-TSU`); on these rows `swumax` names the test of Theorem 2 of Yan et al., not the proposal's rule of the same name. Other algorithms carry the runner's `-Dadapt.trigger` value, which has no effect on them |
+| `trigger_rule` | rescan rule. Proposal: `joint`, `iaumax`, `cub` or `swumax`. Pre-HUSPM: `swumax` (variants `Pre-HUSPM-SWUmax`, and `Pre-HUSPM` in the static scenarios, whose mining does not depend on the test) or `tsud` (variant `Pre-HUSPM-TSU`); on these rows `swumax` names the test of Theorem 2 of Yan et al., not the proposal's rule of the same name. Other algorithms carry the runner's `-Dadapt.trigger` value, which has no effect on them |
 | `iau_max` | proposal: the rescan quantity at the decision, taken before the counters are reset. Under `joint` it is `max_i A_i - UUT * I + UUT * D`. 0 on an initial mine |
 | `iau_tightness` | proposal, set on insertion: `cub_val / max_i A_i` before the decision; 1 when `max_i A_i` is 0 |
 | `repetition` | proposal: item occurrences per distinct item of the database mined first. NaN on the rows of `Remine-from-scratch` and `Remine-own-UUT` after the initial mine, which `runRemine` does not measure; rows written before `runRemine` carry the value |
@@ -156,13 +156,13 @@ stated, by Pre-HUSPM. Their reading under each rescan rule is given in the next 
 | `rescans_at_uut` | proposal with a floor selection: rescans since the initial mine that mined at `UUT` instead of `LUT_min`, cumulative like `rescan_count`; 0 otherwise. A rescan mines at one of the two, so the rescans at `LUT_min` are `rescan_count - rescans_at_uut` |
 | `floor_rho`, `floor_delta`, `floor_absorption` | break-even floor rule: the ratios its last decision used; `NaN` when the rule does not apply |
 | `mine_ms` | break-even floor rule: time of the mine this row made, in ms; `NaN` on a row without a mine |
-| `index_blocks`, `index_set_bits`, `index_allocated_bits` | incremental arms of the proposal: the block index after the call, its blocks, the bits set in its item bitmaps, and the bits those bitmaps hold in memory. `-1` for other algorithms; on the remining arms, which build a new instance at every call, they describe that instance and carry no meaning |
-| `live_sequences` | incremental arms of the proposal: sequences of the current database after the call; `-1` for other algorithms |
+| `index_blocks`, `index_set_bits`, `index_allocated_bits` | incremental variants of the proposal: the block index after the call, its blocks, the bits set in its item bitmaps, and the bits those bitmaps hold in memory. `-1` for other algorithms; on the remining variants, which build a new instance at every call, they describe that instance and carry no meaning |
+| `live_sequences` | incremental variants of the proposal: sequences of the current database after the call; `-1` for other algorithms |
 | `runtime_us` | the measurement of `runtime_ms`, read from `System.nanoTime` and written in microseconds, for calls shorter than a few milliseconds; the same negative statuses. Absent from rows written before the column existed |
 
 The rescan rule has no effect on a call that makes no rescan decision: an initial or static
 mine, and every `Remine-from-scratch` row. In `results/campaign` and `results/campaign-mem`
-those rows (SC1, SC3, SC4, the static SC7 arms, and `Remine-from-scratch`) record
+those rows (SC1, SC3, SC4, the static SC7 variants, and `Remine-from-scratch`) record
 `trigger_rule = iaumax` with `kappa = 0.5`; the rows that make a rescan decision record `joint`.
 
 ## Proposal columns by rescan rule
@@ -179,7 +179,7 @@ single inserted sequence; it is not the `SWUmax` of Yan et al.
 | `iau_max` | `max_i A_i - UUT * I + UUT * D` | the compared quantity: `max_i A_i`, `cub_val`, or the largest sequence utility of the batch |
 | `sft_val` | `(UUT - LUT_min) * TSU_ref`, on insertion and deletion | insertion `((UUT - LUT_min) / (1 - UUT)) * TSU_ref`; deletion `((UUT - LUT_min) / UUT) * TSU_ref` |
 | `cub_triggered` | `iau_max > sft_val` | `iau_max > sft_val` on insertion; `cub_val > sft_val` on deletion |
-| `lut_dyn` | `LUT_min * TSU_ref`, the floor a rescan mines at; the drop floor of a pattern `X` adds `max_{i in X} A_i` (`min_{i in X} A_i` in arm `Joint-rule+min-floor`, nothing in `Joint-rule+plain-floor`) and is not stored | the adaptive floor, `UUT * TSU` minus a band width that is at least the width the safety bound requires |
+| `lut_dyn` | `LUT_min * TSU_ref`, the floor a rescan mines at; the drop floor of a pattern `X` adds `max_{i in X} A_i` (`min_{i in X} A_i` in variant `Joint-rule+min-floor`, nothing in `Joint-rule+plain-floor`) and is not stored | the adaptive floor, `UUT * TSU` minus a band width that is at least the width the safety bound requires |
 | `sigma2`, `rho` | 0 | batch statistics feeding the adaptive floor |
 | `kappa`, `delta0` | `NaN` | the coefficients used |
 | `iau_tightness` | recorded, not used | recorded |
@@ -199,7 +199,7 @@ These are not stored; compute them from the columns.
 | pruning rate | `pruned_* / candidate_count` | share of candidates removed by one rule |
 | materialisation rate | `explored_nodes / candidate_count` | share of candidates expanded, within one algorithm (the two columns are counted differently per algorithm) |
 | band width | `uut_val - lut_dyn` | width of the pre-large band |
-| rescan rate | `rescan_count` of the last row / number of increments | how often the arm remines |
+| rescan rate | `rescan_count` of the last row / number of increments | how often the variant remines |
 | completeness | `total_patterns_found` against `Remine-from-scratch` at the same operation | whether the incremental result matches remining |
 
 For the block index, take `blocks_read` from rows with `cub_triggered = false` and the
@@ -208,7 +208,7 @@ scopes (per increment and cumulative).
 
 ## Components and the columns that measure them
 
-The SC7 ablation arms switch these components off one at a time.
+The SC7 ablation variants switch these components off one at a time.
 
 | Component | Columns |
 |---|---|
@@ -229,7 +229,7 @@ larger heap lets the collector run later, and it depends on what ran earlier in 
 
 `mem_live_mb` (live mode, `-Dmem.mode=live`) is the live set: the sampler forces a full
 collection and reads the used heap right after. Live mode refuses to run unless
-`-Dalgo.only` names one arm, so every arm starts in a fresh JVM, and unless `results.dir`
+`-Dalgo.only` names one variant, so every variant starts in a fresh JVM, and unless `results.dir`
 contains `mem`, so live rows never share a directory with timing rows. Forcing collections
 distorts timing, so a live row carries `runtime_ms = -3` and its elapsed time only in
 `wall_ms_perturbed`; timing comes from separate used-mode runs.
@@ -242,10 +242,10 @@ about a fifth of the wall time. `gc_forced` gives the number of samples behind e
 a row with two samples was read only at its start and its end.
 
 A static mine is one call, and its memory is measured against the heap after a collection at
-the start of that call. An incremental arm is many calls and is measured against one baseline
-fixed for the whole arm: the heap after a full collection, taken before the arm's algorithm
+the start of that call. An incremental variant is many calls and is measured against one baseline
+fixed for the whole variant: the heap after a full collection, taken before the variant's algorithm
 is created. An increment's `mem_retained_mb` is therefore everything the algorithm holds
 after that increment, and its `mem_live_mb` the peak during the increment with that state
 included. `Remine-from-scratch` creates a new miner at every increment, so its rows are the
 peak of each fresh mine. The harness's own list of the sequences seen so far grows along the
-stream and is counted in every incremental arm alike.
+stream and is counted in every incremental variant alike.

@@ -1,0 +1,29 @@
+comparison,key,settings,databases,considered,full,full_class,loo_min,loo_min_left_out,loo_max,loo_max_left_out,same_class,changed_when_left_out
+"vs. IncUSP-Miner+, insertion streams",summary_ratio_SC2_method_vs_IncUSP-Miner+_geomean,7,7,True,2.796,faster,2.482,KOSARAK,3.287,BIBLE,True,
+"vs. Remine-UUT, insertion streams",summary_ratio_SC2_method_vs_Remine-own-UUT_geomean,8,8,True,1.277,faster,1.177,TAFENG,1.325,DUNNHUMBY,True,
+"vs. Remine-UUT-R, insertion streams",summary_ratio_SC2_method_vs_Remine-own-UUT-reuse_geomean,8,8,True,1.181,faster,1.116,FIFA,1.215,C8T1S5I8N5K,True,
+"vs. Remine, short streams",summary_ratio_mixed_pooled_stream_vs_Remine_geomean,15,5,True,1.679,faster,1.576,TAFENG,1.77,DUNNHUMBY,True,
+"vs. Remine-UUT, short streams",summary_ratio_mixed_pooled_stream_vs_Remine-UUT_geomean,15,5,True,1.249,faster,1.115,TAFENG,1.297,LEVIATHAN,True,
+"vs. Remine-UUT-R, short streams",summary_ratio_mixed_pooled_stream_vs_Remine-UUT-reuse_geomean,15,5,True,1.122,faster,1.048,TAFENG,1.157,C8T1S5I8N5K,False,TAFENG
+"vs. Remine, retail log",summary_ratio_ORII_Remine_geomean,1,1,False,,,,,,,,
+"vs. Remine-UUT, retail log",summary_ratio_ORII_RemineUUT_geomean,1,1,False,,,,,,,,
+"vs. Remine-UUT-R, retail log",summary_ratio_ORII_Remine-UUT-reuse_geomean,1,1,False,,,,,,,,
+"joint rule vs. PIHUP-MOD, short streams",summary_ratio_mixed_joint_rule_vs_PIHUPMOD_geomean,15,5,True,1.085,tie,1.02,TAFENG,1.113,SIGN,False,SIGN LEVIATHAN
+"joint rule vs. PIHUP-MOD, long streams",summary_ratio_LONG_joint_rule_vs_PIHUPMOD_geomean,24,5,True,1.999,faster,1.554,C8T1S5I8N5K,2.364,LEVIATHAN,True,
+"joint rule vs. PIHUP-MOD, retail log",summary_ratio_ORII_joint_rule_vs_PIHUPMOD_geomean,1,1,False,,,,,,,,
+"Miner-UUT vs. HUSP-ULL, D_init",summary_ratio_SC1_miner_at_threshold_vs_HUSP-ULL_geomean,36,9,True,1.369,faster,1.302,DUNNHUMBY,1.429,TAFENG,True,
+"Miner-UUT vs. HUSP-ULL, D_init, cold",summary_ratio_SC1_cold_miner_at_threshold_vs_HUSP-ULL_geomean,32,8,True,1.049,tie,0.962,FIFA,1.123,C8T1S5I8N5K,False,C8T1S5I8N5K
+"Miner-UUT vs. HUSP-SP, D_init, cold",summary_ratio_SC1_cold_miner_at_threshold_vs_HUSP-SP_geomean,32,8,True,1.165,faster,1.105,BMS1,1.227,C8T1S5I8N5K,True,
+"Miner-UUT vs. HUSP-ULL, whole database, cold",summary_ratio_SC3_cold_miner_at_threshold_vs_HUSP-ULL_geomean,12,3,True,1.109,faster,0.999,SIGN,1.269,C8T1S5I8N5K,False,SIGN LEVIATHAN
+"Miner-UUT vs. HUSP-SP, whole database, cold",summary_ratio_SC3_cold_miner_at_threshold_vs_HUSP-SP_geomean,12,3,True,1.219,faster,1.143,SIGN,1.276,C8T1S5I8N5K,True,
+"proposed method vs. HUSP-ULL, D_init, cold",summary_ratio_SC1_cold_method_vs_HUSP-ULL_geomean,32,8,True,0.823,slower,0.777,KOSARAK,0.845,C8T1S5I8N5K,True,
+"proposed method vs. HUSP-SP, D_init, cold",summary_ratio_SC1_cold_method_vs_HUSP-SP_geomean,32,8,True,0.913,tie,0.855,BMS1,0.945,FIFA,False,BMS1 TAFENG
+"proposed method vs. HUSP-ULL, D_init",summary_ratio_SC1_method_vs_HUSP-ULL_geomean,36,9,True,0.986,tie,0.921,DUNNHUMBY,1.053,C8T1S5I8N5K,True,
+"vs. fixed lower threshold, short streams",summary_ratio_mixed_pooled_stream_vs_FixedFloor_geomean,15,5,True,1.109,faster,1.047,C8T1S5I8N5K,1.171,TAFENG,False,SIGN C8T1S5I8N5K
+"vs. fixed lower threshold, retail log",summary_ratio_ORII_FixedFloor_geomean,1,1,False,,,,,,,,
+"vs. fixed lower threshold, long streams",summary_ratio_LONG_FixedFloor_geomean,24,5,True,0.976,tie,0.972,SIGN,0.987,DUNNHUMBY,True,
+"vs. always at the threshold, insertion streams",summary_ratio_SC2_all_threshold_geomean,8,8,True,1.158,faster,1.097,FIFA,1.187,DUNNHUMBY,False,FIFA
+"vs. always at the threshold, stream cuts",summary_ratio_SC5_all_threshold_geomean,48,3,True,1.01,tie,1.0,LEVIATHAN,1.015,C8T1S5I8N5K,True,
+"vs. always at the threshold, short streams",summary_ratio_mixed_all_threshold_geomean,15,5,True,1.065,tie,1.009,TAFENG,1.097,C8T1S5I8N5K,True,
+"vs. always at the threshold, long streams",summary_ratio_LONG_all_threshold_geomean,24,5,True,3.925,faster,2.958,TAFENG,5.219,DUNNHUMBY,True,
+"vs. always at the threshold, retail log",summary_ratio_SC11_all_threshold_geomean,1,1,False,,,,,,,,

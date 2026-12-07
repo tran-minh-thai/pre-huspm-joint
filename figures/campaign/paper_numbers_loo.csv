@@ -1,0 +1,3 @@
+key,value,source
+LOO_summary_rows_same_class,15 of 22,table_loo_summary.csv
+LOO_summary_rows_changed,"vs. Remine-UUT-R, short streams; joint rule vs. PIHUP-MOD, short streams; Miner-UUT vs. HUSP-ULL, D_init, cold; Miner-UUT vs. HUSP-ULL, whole database, cold; proposed method vs. HUSP-SP, D_init, cold; vs. fixed lower threshold, short streams; vs. always at the threshold, insertion streams",table_loo_summary.csv

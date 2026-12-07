@@ -16,14 +16,14 @@ new code, so that they are kept rather than measured again.
 - Code: `v2.7-submission` (old) and the commit of this file or a later one with the same `src/`
   (new), each in its own checkout on the measurement machine, under `environment.lock.json` (the JDK
   pinned there, `-Xmx48g`), through the `campaign.ps1` of each checkout.
-- Arms: `Pre-HUSPM-Joint` (the proposed method) and `Remine-own-UUT-rebuild` (the rival that runs
+- Variants: `Pre-HUSPM-Joint` (the proposed method) and `Remine-own-UUT-rebuild` (the rival that runs
   the same miner, read for the comparisons). Both run the threshold code that changed.
 - Streams: the eight SC2 streams (BIBLE, C8T1S5I8N5K, DUNNHUMBY, FIFA, KOSARAK, LEVIATHAN, SIGN,
   TAFENG), seed index 0, as in the campaign.
 - Trees: `results/campaign-exact-old/s0r<k>` and `results/campaign-exact-new/s0r<k>`, k = 0..3.
-- Pairs: for k = 0..3 and for each stream in the order above, both arms are run with the old code
+- Pairs: for k = 0..3 and for each stream in the order above, both variants are run with the old code
   and with the new code back to back, old first when k is even and new first when k is odd. Each run
-  is its own JVM. A pair is (stream, arm, k): 8 x 2 x 4 = 64 pairs.
+  is its own JVM. A pair is (stream, variant, k): 8 x 2 x 4 = 64 pairs.
 
 ## The quantities
 
@@ -40,12 +40,12 @@ new code, so that they are kept rather than measured again.
 
 - r = the A/A bound of `docs/aa-tie-band.md` (the largest q over its 80 pairs, read by
   `analysis/aa_band.py` from `results/campaign-aa`).
-- A (stream, arm) keeps its campaign timings when all four of its pairs have both runs, every pair
+- A (stream, variant) keeps its campaign timings when all four of its pairs have both runs, every pair
   has q <= r, and every counter of every increment is equal between old and new.
-- A (stream, arm) that fails any of these is measured again with the new code in the campaign
+- A (stream, variant) that fails any of these is measured again with the new code in the campaign
   (repeats 0 to 2), and its tables use the new runs; the comparisons it enters are classified
   again with the band in use.
-- Reported with it, for information only: the median of b/a per arm, the largest q per arm, and the
+- Reported with it, for information only: the median of b/a per variant, the largest q per variant, and the
   number of rows compared and found equal.
 
 ## Commands
@@ -57,19 +57,19 @@ The measurement machine runs the block of the project's run list; the analysis i
 
 `analysis/exact_timing.py` on the 64 pairs of branch `campaign-sc11` (commit 383a01712), A/A bound
 r = 1.098296 from 80 pairs: every counter of every increment equal between old and new code (6,464
-of 6,464 rows, and equal to the rows of `results/campaign`); 15 of the 16 (stream, arm) keep their
+of 6,464 rows, and equal to the rows of `results/campaign`); 15 of the 16 (stream, variant) keep their
 campaign timings. DUNNHUMBY with `Pre-HUSPM-Joint` does not: pair 2 has q = 1.1097 (old 135.654 s,
 new 122.245 s), the other three pairs 1.0148, 1.0044 and 1.0816. Median new/old over the 32 pairs
-of an arm: 0.9997 (`Pre-HUSPM-Joint`), 1.0031 (`Remine-own-UUT-rebuild`).
+of a variant: 0.9997 (`Pre-HUSPM-Joint`), 1.0031 (`Remine-own-UUT-rebuild`).
 
-That (stream, arm) is measured again with the new code. Two points the rule did not settle:
+That (stream, variant) is measured again with the new code. Two points the rule did not settle:
 
 - Repeats. The rule names repeats 0 to 2; the SC2 tables pool five runs of the method on DUNNHUMBY
   (`results/campaign` and `results/campaign-replicates/s0r1` to `s0r4`). All five are measured
   again, so that no cell pools runs of the old and the new code.
 - Sessions. On DUNNHUMBY times move between sessions by up to a factor 1.664
-  (`results-invariant/session-drift/2026-11-06`), so every arm whose time is within that factor of
+  (`results-invariant/session-drift/2026-11-06`), so every variant whose time is within that factor of
   the method's is measured again in the method's session:
   `python analysis/session_cells.py --db DUNNHUMBY --drift 1.664 --new-session SC2`, 87 cells (the
-  method 5, near arms 82), plan in `results-invariant/session-plan/2026-11-26`. The far arms (more
+  method 5, near variants 82), plan in `results-invariant/session-plan/2026-11-26`. The far variants (more
   than 1.664 times slower) keep their runs: the side of their comparison cannot change.

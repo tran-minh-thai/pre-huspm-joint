@@ -1,6 +1,6 @@
-# Arm names
+# Variant names
 
-Until commit 88f3017c the proposal's arms carried historical names. They were renamed to their roles
+Until commit 88f3017c the proposal's variants carried historical names. They were renamed to their roles
 in the code, in `campaign.ps1`, in the analysis and in the result trees `results/campaign*`
 (directories and the `algorithm` and `run_id` columns), by `analysis/rename_arms.py`, which holds the
 table below and checks that every rewritten file maps back to its original bytes.
@@ -9,7 +9,7 @@ table below and checks that every rewritten file maps back to its original bytes
 |---|---|---|---|
 | SC2, SC5, SC6, SC6D, SC6B | `Adaptive-FloorSelect` | `Pre-HUSPM-Joint` | the method: maintenance with the rescan threshold selection, window 5, up to the break-even floor rule; the runs measured under that rule were renamed `Pre-HUSPM-Joint-w5` in SC2 and SC5 (`analysis/rename_to_window5.py`) |
 | SC2, SC5, SC6, SC6D, SC6B | `Adaptive-FloorSelect-w<n>` | `Pre-HUSPM-Joint-w<n>` | the selection with window n (sensitivity study) |
-| SC2, SC5, SC6, SC6D, SC6B, SC8 to SC10H, SC11 | (new, 2026-12-02) | `Pre-HUSPM-Joint-all-threshold` | the method with every rescan after the initial mine made at the threshold (the selection ALL_UUT of the cost bound); a comparison arm, run only when named |
+| SC2, SC5, SC6, SC6D, SC6B, SC8 to SC10H, SC11 | (new, 2026-12-02) | `Pre-HUSPM-Joint-all-threshold` | the method with every rescan after the initial mine made at the threshold (the selection ALL_UUT of the cost bound); a comparison variant, run only when named |
 | SC2, SC5, SC6, SC6D, SC6B | `Adaptive-Full` | `Pre-HUSPM-Joint-fixed-threshold` | the method at the fixed lower threshold, an ablation row |
 | SC1, SC3, SC4 | `Adaptive-Full` | `Pre-HUSPM-Joint` | the method's static mine |
 | SC4 (rows) | `Adaptive[sl=<r>]` | `Pre-HUSPM-Joint[sl=<r>]` | the static mine at lower threshold ratio r |
@@ -23,6 +23,6 @@ table below and checks that every rewritten file maps back to its original bytes
 
 The logs (`run.log`, `run.err`) and the DONE files of the renamed runs, and the records of
 `results/verify-joint`, `results/invariant-*` and `results/v1-submitted`, are kept as written; they name
-the arms by their old names. The analysis maps those names where it reads them
-(`rename_arms.new_name`). The keys of `paper_numbers.csv` that named an arm follow the new names; every
+the variants by their old names. The analysis maps those names where it reads them
+(`rename_arms.new_name`). The keys of `paper_numbers.csv` that named a variant follow the new names; every
 value is unchanged.

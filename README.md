@@ -49,8 +49,8 @@ python tafeng/build_tafeng.py --zip archive.zip --out-dir datasets --name TAFENG
 ## Reproduce the experiments
 
 `./run.sh SC2` (or `.\run.ps1 SC2`) runs one scenario into `results/run-<time>-<commit>/` with a
-manifest. The published results come from `campaign.ps1`. It runs one JVM per arm
-(algorithm, database, scenario) and commits each finished arm. Before measuring, it refuses
+manifest. The published results come from `campaign.ps1`. It runs one JVM per variant
+(algorithm, database, scenario) and commits each finished variant. Before measuring, it refuses
 any JVM other than the one pinned in `environment.lock.json`. `.\use-pinned-jdk.ps1` fetches that
 JDK (the zip and SHA-256 of the lock file) into `..\jdk\` and sets `JAVA_HOME` for the session.
 
@@ -58,7 +58,7 @@ JDK (the zip and SHA-256 of the lock file) into `..\jdk\` and sets `JAVA_HOME` f
 .\campaign.ps1 -Scenario SC2                   # timing
 .\campaign.ps1 -Scenario SC2 -MemMode live     # live-set memory
 .\campaign.ps1 -Scenario SC2 -Repeat 1         # a replicate
-.\campaign.ps1 -List                           # arms not yet measured
+.\campaign.ps1 -List                           # variants not yet measured
 ```
 
 | Scenario | What runs | Databases |
@@ -77,10 +77,10 @@ JDK (the zip and SHA-256 of the lock file) into `..\jdk\` and sets `JAVA_HOME` f
 
 | run ID | name in the text | short name in a table | part of the experiments |
 |---|---|---|---|
-| SC1 | mines of D_init | D_init | single mines |
-| SC3 | mines of the whole database | whole | single mines |
-| SC4 | the pre-large ratio r_l | | single mines |
-| SC7 (one mine) | the miner without the node check or IPS | | single mines |
+| SC1 | mines of D_init | D_init | single mining runs |
+| SC3 | mines of the whole database | whole | single mining runs |
+| SC4 | the pre-large ratio r_l | | single mining runs |
+| SC7 (one mine) | the miner without the node check or IPS | | single mining runs |
 | SC2 | insertion streams | | dynamic databases; parts of the method |
 | SC7 (stream) | the rule and the block index switched off; block sizes | | parts of the method |
 | SC5 | stream cuts | | choice of the lower threshold |
@@ -96,18 +96,18 @@ JDK (the zip and SHA-256 of the lock file) into `..\jdk\` and sets `JAVA_HOME` f
 
 Short streams: 20 operations, 5 seeds. Long streams: 500 operations, 3 seeds. Together: mixed streams.
 
-**Arm names** (`algorithm` column):
+**Variant names** (`algorithm` column):
 - `Pre-HUSPM-Joint` is the method: the static mine in SC1, SC3, SC4 and SC7's static ablations, the
   maintenance with the rescan threshold selection in SC2, SC5 and SC6*.
 - `Pre-HUSPM-Joint-fixed-threshold` is the method at the fixed lower threshold `r_l` (SC2, SC5, SC6*).
 - `Pre-HUSPM-Joint-w<n>` choose the floor by a window rule instead (UUT when the last `n` operations
-  each exceeded the low budget); `-w5` is the comparison arm, `Pre-HUSPM-Joint-*` in SC7 the ablations.
+  each exceeded the low budget); `-w5` is the comparison variant, `Pre-HUSPM-Joint-*` in SC7 the ablations.
 - `Pre-HUSPM-Joint-be<n>` (n = 1, 2, 3, 10, 20) are the method with the mean taken over the last `n`
   rescans instead of 5; `Pre-HUSPM-Joint-time` is the method with `rho` and `delta` taken from measured
   times instead of explored nodes.
 - The historical names (`Adaptive-Full`, `Adaptive-FloorSelect`, `proposed_*`) are mapped in
   `docs/arm-names.md`.
-- The other arms are the baselines and controls:
+- The other variants are the baselines and controls:
   - `Pre-HUSPM-SWUmax`, `Pre-HUSPM-TSU` (`Pre-HUSPM` in the static scenarios)
   - `IncUSP-Miner+`, `USpan`, `HUSP-ULL`, `HUSP-SP`
   - `Remine-from-scratch`, `Remine-HUSP-ULL`, `Remine-HUSP-SP`
@@ -115,7 +115,7 @@ Short streams: 20 operations, 5 seeds. Long streams: 500 operations, 3 seeds. To
   - `Joint-rule+total-counter` (mixed streams, run only when named; measured with the fixed lower
     threshold in `results/campaign-total-counter/`)
 
-Each arm is described in `docs/experiments.md`.
+Each variant is described in `docs/experiments.md`.
 
 **Correctness checks** (counts only, any machine; outputs in `results/verify-joint/`):
 
@@ -127,10 +127,10 @@ java -Xmx48g -Xss64m -cp build verify.BaselineAgreement ALL          # every min
 java -Xmx4g -cp build verify.ItemRemovalCheck random 2000 1          # the miner against brute force
 ```
 
-`-Dverify.husps=true` makes the runner compare every arm's patterns with the method's after
+`-Dverify.husps=true` makes the runner compare every variant's patterns with the method's after
 every operation.
 
-The runner sets the rescan floor rule of each arm: the arm `Pre-HUSPM-Joint` of every incremental
+The runner sets the rescan floor rule of each variant: the variant `Pre-HUSPM-Joint` of every incremental
 scenario runs the method's rule, break-even by explored nodes over the last 5 absorptions. A check
 run by hand uses the class defaults instead: without flags the floor stays at `r_l` (no selection),
 and `-Dadapt.floorRule=breakEven` alone selects by measured time. The records
@@ -174,20 +174,20 @@ with `DIR`.
 | `r_l` (`LUT_min = r_l * UUT`) | 0.80 on every database | `Datasets.java` |
 | rescan rule | `joint` | `-Dadapt.trigger` |
 | insertion charge of the rescan rule | `max_i A_i` (`item`); the inserted utility alone (`total`) in `Joint-rule+total-counter` | `-Dadapt.jointCounter` |
-| rescan floor rule | break-even by explored nodes for `Pre-HUSPM-Joint` in the incremental scenarios, over the last 5 rescans (`Pre-HUSPM-Joint-be<n>`: the last n; `Pre-HUSPM-Joint-time`: by measured time); window `w = n` for `Pre-HUSPM-Joint-w<n>` (n = 1, 2, 3, 5, 10); fixed floor otherwise. The runner sets the rule of each arm; a check run by hand keeps the floor fixed without flags, and selects by time with `-Dadapt.floorRule=breakEven` alone | `-Dadapt.floorRule`, `-Dadapt.breakEvenCost`, `-Dadapt.breakEvenWindow`, `-Dadapt.floorWindow` |
+| rescan floor rule | break-even by explored nodes for `Pre-HUSPM-Joint` in the incremental scenarios, over the last 5 rescans (`Pre-HUSPM-Joint-be<n>`: the last n; `Pre-HUSPM-Joint-time`: by measured time); window `w = n` for `Pre-HUSPM-Joint-w<n>` (n = 1, 2, 3, 5, 10); fixed floor otherwise. The runner sets the rule of each variant; a check run by hand keeps the floor fixed without flags, and selects by time with `-Dadapt.floorRule=breakEven` alone | `-Dadapt.floorRule`, `-Dadapt.breakEvenCost`, `-Dadapt.breakEvenWindow`, `-Dadapt.floorWindow` |
 | modification | one unit, mines at most once | `-Dadapt.mergeModification` |
 | irrelevant item pruning | `once` per node | `-Dadapt.iip` |
 | batches `K` | 100 (SC5: 100, 67, 50, 25) | `-Dbatch.count` |
 | block size | 100 sequences, never across two batches | `-Dblock.size` |
 | one-at-a-time child lists | above 100,000 sequences per node | `-Dadapt.singlePassCap` |
 | seeds (SC6*) | 42, 1337, 2024, 31415, 271828 | `AutomatedExperimentRunner.SEEDS` |
-| time limit | 120 min per call, 8 h per arm | `-Dtimeout.min`, `campaign.ps1 -CapSeconds` |
-| memory guard | stop an arm when less than 10% of the heap is free before a batch | `AutomatedExperimentRunner` |
+| time limit | 120 min per call, 8 h per variant | `-Dtimeout.min`, `campaign.ps1 -CapSeconds` |
+| memory guard | stop a variant when less than 10% of the heap is free before a batch | `AutomatedExperimentRunner` |
 | static warm-up | before the first timed static mine of a JVM, untimed mines until two consecutive ones differ by less than 10%, at most 10, one over 10 s being enough | `-Dstatic.warmup` |
 | live-set sampling | at least 20 ms apart, longer as the live set grows; short mines repeated until 5 samples or 120 s | `-Dmem.interval.ms`, `-Dmem.minSamples`, `-Dmem.repeatMaxMs` |
 | JVM | Eclipse Temurin 25.0.4.1+1, `-Xmx48g -Xss64m` | `environment.lock.json`, `campaign.ps1` |
 | machine | AMD Ryzen 9 9950X, 64 GB, Windows 11 | `results/machine/PC-THAI.json` |
-| tie band | a time ratio inside the band of key `jit_tie_band` (`figures/campaign/paper_numbers.csv`) is a tie: the largest ratio between two arms that make the same search at every increment of SC2, and its reciprocal | `analysis/scenario_tables.py` (`jit_tie_band`) |
+| tie band | a time ratio inside the band of key `jit_tie_band` (`figures/campaign/paper_numbers.csv`) is a tie: the largest ratio between two variants that make the same search at every increment of SC2, and its reciprocal | `analysis/scenario_tables.py` (`jit_tie_band`) |
 
 | Database | Sequences | `D_init` | Default UUT | Utilities |
 |---|---:|---:|---:|---|
@@ -212,7 +212,7 @@ default value, and `campaign.ps1` passes none of the properties that turn them o
 
 | Path | Default | Used by |
 |---|---|---|
-| Candidate budget at a rescan (`mineWithBudget`): when a rescan exceeds the budget, `r_l` is raised by 0.05 and the database mined again | off (`-Dadapt.rescanBudget=0`, `-Dadapt.rescanMillis=0`) | the reference mine of `verify.DirectPathVerifier`, which looks for the target pattern of an adversarial operation and must not mine without bound; never by an arm |
+| Candidate budget at a rescan (`mineWithBudget`): when a rescan exceeds the budget, `r_l` is raised by 0.05 and the database mined again | off (`-Dadapt.rescanBudget=0`, `-Dadapt.rescanMillis=0`) | the reference mine of `verify.DirectPathVerifier`, which looks for the target pattern of an adversarial operation and must not mine without bound; never by a variant |
 | Adaptive band (`kappa`, `delta0`) of the rescan rules `iaumax`, `cub` and `swumax` | inactive under `joint` and under the tests of Pre-HUSPM (`pre_swumax`, `pre_tsu`), which keep the tracking of `joint` | the control rule `iaumax` of the correctness checks (`verify.MixedBudgetFuzz`, `verify.MixedBudgetProbe`, record `results/verify-joint/fuzz`), which shows that the checks detect an unsound rule; `cub` and `swumax` are kept for comparison and run in no record |
 | Mining each batch for new patterns after a direct update (`mineNewPatternsPerBatch`) | `false` | nothing |
 | Starting floor raised by the repetition of the database (`useDensityFloor`) | off (`-Dadapt.densityFloor`) | nothing |

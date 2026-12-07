@@ -7,12 +7,12 @@ changed after the runs are read.
 
 The tie band in use is the largest time ratio between the proposed method and Remine-UUT-R on the
 SC2 streams where both make the same search at every increment. It is therefore taken from runs that
-it also classifies. This measurement estimates the run-to-run spread of one arm in runs that no
+it also classifies. This measurement estimates the run-to-run spread of one variant in runs that no
 comparison uses.
 
 ## What is run
 
-- Arm: `Pre-HUSPM-Joint`, code of release `v2.6-submission` (commit `4bc552331`), on the
+- Variant: `Pre-HUSPM-Joint`, code of release `v2.6-submission` (commit `4bc552331`), on the
   measurement machine, under `environment.lock.json` (the JDK pinned there, `-Xmx48g`), through
   `campaign.ps1` unchanged.
 - Streams: the eight SC2 streams (BIBLE, C8T1S5I8N5K, DUNNHUMBY, FIFA, KOSARAK, LEVIATHAN, SIGN,
