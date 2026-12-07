@@ -4096,7 +4096,7 @@ def datasets_table(put, out):
                  if (t["utilities"] == "replayed").any() else "")
               # SC1 and SC3 sweep the four thresholds; every other scenario mines at the default
               # (AutomatedExperimentRunner: ds.suSweep in SC1 and SC3 only, ds.defaultSu elsewhere)
-              + "$\\UUT$: thresholds of the single mines; the streams use the default.",
+              + "$\\UUT$: thresholds of the single mining runs; the streams use the default.",
               "\\end{table}", ""]
     open(os.path.join(out, "table_databases.tex"), "w", encoding="utf-8").write("\n".join(lines))
     for old in ("table_datasets.tex", "table_thresholds.tex"):   # merged into table_databases.tex

@@ -309,6 +309,7 @@ def keys(gap, ab):
         if r.cycles:
             put(f"{k}_mean", f"{r.absorbed_mean:.3f}", src_a)
             put(f"{k}_share_absorbing_none", f"{r.share_absorbing_none:.3f}", src_a)
+            put(f"{k}_share_absorbing_none_pct", f"{100 * r.share_absorbing_none:.1f}", src_a)
         if r.lag1_autocorrelation == r.lag1_autocorrelation:
             put(f"{k}_lag1_autocorrelation", f"{r.lag1_autocorrelation:.3f}", src_a)
         if r.rho_nodes_median == r.rho_nodes_median:
@@ -316,6 +317,7 @@ def keys(gap, ab):
             put(f"{k}_break_even", f"{r.break_even_absorption:.3f}", src_a)
         if r.share_windows_below_break_even == r.share_windows_below_break_even:
             put(f"{k}_share_windows_below_break_even", f"{r.share_windows_below_break_even:.3f}", src_a)
+            put(f"{k}_share_windows_below_break_even_pct", f"{100 * r.share_windows_below_break_even:.1f}", src_a)
         if r.method_rescans_at_threshold == r.method_rescans_at_threshold:
             put(f"{k}_method_rescans_at_threshold", f"{int(r.method_rescans_at_threshold)} of {r.method_rescans}", src_a)
     return pd.DataFrame(out)

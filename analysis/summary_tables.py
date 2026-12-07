@@ -160,12 +160,12 @@ def sc2_rule(keys, d, band_r=None):
         sys.exit(f"table_SC2_rule: part (a) holds the databases {order}, expected {SC2_DBS}")
     part_b, problems = sc2_parts(keys, d, band_r, order)
     tex = (["\\begin{table}[pos=htbp]\\centering",
-            "\\caption{Rescan rule and single-change arms, insertion streams}\\label{tab:sc2_rule}",
+            "\\caption{Rescan rule and single-change variants, insertion streams}\\label{tab:sc2_rule}",
             "{\\raggedright (a) Rescan rule\\par}",
             # both parts at the table size of every other table of the paper
             "{\\footnotesize"] + part_a + ["}",
             "\\par\\medskip",
-            "{\\raggedright (b) Single-change arms\\par}",
+            "{\\raggedright (b) Single-change variants\\par}",
             "{\\footnotesize",
             "\\setlength{\\tabcolsep}{2pt}"] + part_b + ["}",
             "\\par\\smallskip\\raggedright (a) " + NOTE_A + " (b) " + NOTE_B,
@@ -199,7 +199,7 @@ def proposed_time(time, cells, row):
 
 
 SHORT_NOTE = ("Pre-HUSPM-Joint: total over the five seeds. Remine to $w=5$: time of Pre-HUSPM-Joint over that of "
-              "the arm (Fixed: fixed lower threshold; $w=5$: window rule). PIHUP-MOD: joint rule over PIHUP-MOD "
+              "the variant (Fixed: fixed lower threshold; $w=5$: window rule). PIHUP-MOD: joint rule over PIHUP-MOD "
               "rule, both at the fixed lower threshold. --: not run on TAFENG and DUNNHUMBY.")
 LONG_NOTE = ("Pre-HUSPM-Joint: total over the three seeds. Remine to $w=5$: as in Table~\\ref{tab:mixed}. "
              "p99: 99th-percentile operation time over that of Remine-UUT-R.")
