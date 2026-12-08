@@ -123,7 +123,7 @@ def sc2_parts(keys, d, band_r=None, order=SC2_DBS):
                 cells[i] = bold(cells[i])
         lines.append(f"{db} & " + " & ".join(cells) + " \\\\")
     tex = ["\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrr@{}}\\toprule",
-           " & \\multicolumn{2}{c}{Rule} & \\multicolumn{2}{c}{Tracking} & Miner & \\multicolumn{2}{c}{Floor} & "
+           " & \\multicolumn{2}{c}{Rule time} & \\multicolumn{2}{c}{Tracking} & Miner & \\multicolumn{2}{c}{Floor} & "
            "Selection \\\\",
            "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-6}\\cmidrule(lr){7-8}\\cmidrule(l){9-9}",
            "Database & TSU & SWUmax & Tracked & Time & Time & min & $L_{\\mathrm{ref}}$ & Time \\\\\\midrule"]

@@ -245,7 +245,8 @@ ALGO_HATCH = {a: v[3] for a, v in SERIES_STYLE.items()}
 SERIES_COLORS = ["#D62728", "#000000", "#2CA02C", "#7B3294", "#B8860B", "#1F77B4", "#8C564B", "#01665E"]
 PANEL_COLS = 3          # every multi-panel figure: three columns of equal panels
 PANEL_H = 1.9           # height of one row of panels, in inches
-SC3_PANEL_H = 1.55      # the same for Fig. 1 (two figures stacked), set so that the pair is at least 18% lower
+SC3_PANEL_H = 1.85      # the same for Fig. 1 (two figures stacked); with the x labels now printed under the first
+                        # figure too, its plot keeps the height it had at 1.55 without them (72 pt)
 
 
 def series_style(k, linestyle="-", marker="o", label=None):
@@ -728,9 +729,8 @@ def panel_grid(n, ncols=PANEL_COLS, h=PANEL_H, width=LINEWIDTH_IN):
 def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
                        metrics=("runtime_ms", "explored_nodes"), stacked=False, h=None, with_sc=True):
     """stacked: the metrics are printed one above the other with the same panels (Fig. 1 of the paper).
-    The first then names each panel by its database above it, carries the legend above the panels on
-    as few rows as fit, and prints no x labels; the later ones print the x labels and "UUT (%)",
-    without names or legend. h: the height of a row of panels, in inches (default PANEL_H).
+    The first then names each panel by its database above it and carries the legend above the panels on
+    as few rows as fit; the later ones have no names or legend. Every one prints the x labels and "UUT (%)". h: the height of a row of panels, in inches (default PANEL_H).
     with_sc: the file name carries the scenario code (fig_scalability_SC1_runtime_ms.pdf); Fig. 1 of the
     paper is written without it (fig_scalability_runtime_ms.pdf), since no scenario code is printed."""
     stem = f"{tag}_{sc}" if with_sc else tag
@@ -784,11 +784,12 @@ def figset_scalability(sc="SC3", tag="fig_scalability", datasets=None,
             # so a panel is named by its database alone
             if not stacked:
                 panel_xlabel(ax, i, ds, "UUT (%)", lettered=False)
-            elif top:
-                # the panel's name above it; the x labels only under the last figure of the stack
-                ax.set_title(ds, fontsize=FONT_PT, pad=3)
-                ax.set_xticklabels([])
             else:
+                # every figure of the stack prints its x labels: the manuscript may include the first
+                # alone (Fig. 1 holds the runtime only), and a figure without them does not say
+                # which thresholds its levels are
+                if top:
+                    ax.set_title(ds, fontsize=FONT_PT, pad=3)
                 ax.set_xlabel("UUT (%)")
             safe_log(ax)
             if i % ncols == 0:
