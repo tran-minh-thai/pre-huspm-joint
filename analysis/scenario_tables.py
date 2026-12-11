@@ -595,7 +595,7 @@ def mixed_seed_spread(put, out):
     # group row, so that four databases fit the text width at the text size.
     # "{}" after the line break, or "[min, max]" is read as its optional vertical space
     two = lambda a, b: f"\\begin{{tabular}}[t]{{@{{}}r@{{}}}}{a}\\\\{{}}{b}\\end{{tabular}}"
-    lines = ["\\begin{table}[pos=htbp]\\centering",
+    lines = ["\\begin{table}[htbp]\\centering",
              "\\caption{Stream time (s) of SC6, SC6-D and SC6-B over five seeds}\\label{tab:sc6_seeds}",
              "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}l" + "r" * len(dbs) + "}\\toprule",
              "Arm & " + " & ".join(dbs) + " \\\\"]
@@ -621,7 +621,7 @@ def mixed_seed_spread(put, out):
 
     rng = lambda r, c: (f"{r[c + '_mean']:.1f} [{int(r[c + '_min'])}, {int(r[c + '_max'])}]"
                         if pd.notna(r.get(c + "_mean")) else "--")
-    bl = ["\\begin{table}[pos=htbp]\\centering",
+    bl = ["\\begin{table}[htbp]\\centering",
           "\\caption{Rescans and direct updates of the proposal over five seeds}\\label{tab:sc6_branches}",
           "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrr}\\toprule",
           "Database & Rescans & \\multicolumn{4}{c}{Direct updates} \\\\\\cmidrule{3-6}",
@@ -2023,12 +2023,13 @@ def sc2_tex(totals, region, reps=None):
         n, m = counts.pop()
         note.append(f"$^{{\\ddagger}}$\\,Stopped after {n} of {m} increments.")
     caption('Runtime (s) of the insertion streams', every, 'SC2_time_table_runs', bare=True)
-    runtime_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
+    runtime_tex = "\n".join(["\\begin{table}[htbp]\\centering",
                              "\\caption{Runtime (s) of the insertion streams}\\label{tab:sc2_time}",
-                             # 1.5 pt is 0.68 pt wider than the text with the class fonts (measured)
-                             "\\setlength{\\tabcolsep}{1pt}", "\\footnotesize",
+                             # database names turned upright: written across, they make the table 55 pt
+                             # wider than the 372 pt text of sn-jnl (measured)
+                             "\\setlength{\\tabcolsep}{3pt}",
                              f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}l{'r' * len(order)}@{{}}}}\\toprule",
-                             "Method & " + " & ".join(order) + " \\\\\\midrule"]
+                             "Method & " + " & ".join(f"\\rotatebox{{90}}{{{d}}}" for d in order) + " \\\\\\midrule"]
                             + body + ["\\bottomrule\\end{tabular*}",
                                       "\\par\\smallskip\\raggedright " + " ".join(note),
                                       "\\end{table}", ""])
@@ -2045,7 +2046,7 @@ def sc2_tex(totals, region, reps=None):
             f"{op.loc[d, 'gain_at_decisions']:.2f} & "
             f"{100 * op.loc[d, 'ratio_median']:.0f} & {int(op.loc[d, 'within_budget'])} & {rescans(d)} \\\\"
             for d in order]
-    rule_tex = "\n".join(["\\begin{table}[pos=htbp]\\centering",
+    rule_tex = "\n".join(["\\begin{table}[htbp]\\centering",
                           "\\caption{Rescan rule on the insertion streams}\\label{tab:sc2_rule}",
                           # ten columns: at 4pt the table is 7pt wider than the text (measured)
                           "\\setlength{\\tabcolsep}{3pt}",
@@ -2197,7 +2198,7 @@ def window_sc2_tex(t):
         cells = [(f"\\textbf{{{txt[w]}}}" if bold[w] else txt[w]) + f" ({int(g.loc[w, 'rescans_at_uut'])})"
                  if w in txt else "--" for w in mf.WINDOWS]
         lines.append(f"{d} & " + " & ".join(cells) + " \\\\")
-    return ("\\begin{table}[pos=htbp]\\centering\n"
+    return ("\\begin{table}[htbp]\\centering\n"
             "\\caption{Effect of the window $w$ in SC2}\\label{tab:sc2_window}\n"
             "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}l" + "r" * len(mf.WINDOWS) + "}\\toprule\n"
             f"Database & {head} \\\\\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\\end{tabular*}\n\\end{table}\n")
@@ -2658,7 +2659,7 @@ def break_even_window_sensitivity(put, out):
     head = " & ".join(f"$m={w}$" for w in BE_SWEEP)
     body = "\n".join(f"{names[sc]} & " + " & ".join(f"{tot.loc[sc, w] / tot.loc[sc, 5]:.3f}" for w in BE_SWEEP) + " \\\\"
                      for sc in ("SC2", "SC5", "SC6", "SC6D", "SC6B") if sc in tot.index)
-    tex = ("\\begin{table}[pos=htbp]\\centering\n"
+    tex = ("\\begin{table}[htbp]\\centering\n"
            "\\caption{Total runtime at $m$ over that at $m=5$}\\label{tab:be_window}\n"
            "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}l" + "r" * len(BE_SWEEP) + "}\\toprule\n"
            f"Scenario & {head} \\\\\\midrule\n{body}\n\\bottomrule\\end{{tabular*}}\n\\end{{table}}\n")
@@ -4079,19 +4080,23 @@ def datasets_table(put, out):
             sys.exit(f"table_databases.tex: on {d} the default UUT {mf.DATASETS[d]['default_uut']} is not "
                      f"the second of the four thresholds {sweep}")
     two = lambda a, b: f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
-    lines = ["\\begin{table}[pos=htbp]\\centering", "\\setlength{\\tabcolsep}{1.5pt}", "\\footnotesize",
-             "\\caption{Databases and thresholds}\\label{tab:datasets}",
-             "\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrrrrrr@{}}\\toprule",
-             " & & & & & & & & \\multicolumn{4}{c@{}}{$\\UUT$ (\\%)} \\\\\\cmidrule(l){9-12}",
-             f"Database & $|D|$ & $|I|$ & {two('Elem./', 'seq.')} & {two('Items/', 'seq.')} & "
-             f"{two('Items/', 'elem.')} & $\\TU(D)$ & $|D_{{\\mathrm{{init}}}}|$ & & default & & \\\\\\midrule"]
+    # Two parts, as the text width of sn-jnl (372 pt) does not hold the twelve columns at the class's
+    # table size: written as one, the table is 22.5 pt wider than the text (measured). (a) the size and
+    # shape of each database, (b) its four thresholds; both parts list the databases in the same order.
+    part_a = ["\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrrrrr@{}}\\toprule",
+              f"Database & $|D|$ & $|I|$ & {two('Elem./', 'seq.')} & {two('Items/', 'seq.')} & "
+              f"{two('Items/', 'elem.')} & $\\TU(D)$ & $|D_{{\\mathrm{{init}}}}|$ \\\\\\midrule"]
+    part_b = ["\\begin{tabular*}{\\textwidth}{@{\\extracolsep\\fill}lrrrr@{}}\\toprule",
+              " & \\multicolumn{4}{c@{}}{$\\UUT$ (\\%)} \\\\\\cmidrule(l){2-5}",
+              "Database & & default & & \\\\\\midrule"]
     for r in t.itertuples():
         tu = f"{int(half_up(r.total_utility, 0)):,}"
         # the source of the utilities is stated in the text; only the retail log is marked
         mark = {"replayed": "$^{\\dagger}$"}.get(r.utilities, "")
-        lines.append(f"{r.dataset}{mark} & {r.sequences:,} & {r.items:,} & {half_up(r.elements_per_sequence)} & "
-                     f"{half_up(r.avg_length)} & {half_up(r.items_per_element)} & {tu} & {r.d_init:,} & "
-                     + " & ".join(pct4(f"{v:.6f}") for v in mf.DATASETS[r.dataset]["sweep"]) + " \\\\")
+        part_a.append(f"{r.dataset}{mark} & {r.sequences:,} & {r.items:,} & {half_up(r.elements_per_sequence)} & "
+                      f"{half_up(r.avg_length)} & {half_up(r.items_per_element)} & {tu} & {r.d_init:,} \\\\")
+        part_b.append(f"{r.dataset}{mark} & "
+                      + " & ".join(pct4(f"{v:.6f}") for v in mf.DATASETS[r.dataset]["sweep"]) + " \\\\")
         b = f"DB_{r.dataset}"
         put(f"{b}_sequences", f"{r.sequences:,}", src)
         put(f"{b}_items", f"{r.items:,}", src)
@@ -4101,15 +4106,20 @@ def datasets_table(put, out):
         put(f"{b}_items_per_element", half_up(r.items_per_element), src)
         put(f"{b}_total_utility", tu, src)
         put(f"{b}_sequences_after_dinit", f"{r.sequences - r.d_init:,}", src)
-    lines[-1] = lines[-1] + "\\bottomrule"
-    lines += ["\\end{tabular*}",
+    part_a[-1] += "\\bottomrule"
+    part_b[-1] += "\\bottomrule"
+    lines = (["\\begin{table}[htbp]\\centering", "\\setlength{\\tabcolsep}{3pt}",
+              "\\caption{Databases and thresholds}\\label{tab:datasets}",
+             ] + panel_label(part_a, "(a) Databases") + ["\\end{tabular*}",
+              "\\par\\medskip",
+             ] + panel_label(part_b, "(b) Thresholds") + ["\\end{tabular*}",
               "\\par\\smallskip "
               + ("$^{\\dagger}$\\,Retail log; $|D|$ after its last day. "
                  if (t["utilities"] == "replayed").any() else "")
               # SC1 and SC3 sweep the four thresholds; every other scenario mines at the default
               # (AutomatedExperimentRunner: ds.suSweep in SC1 and SC3 only, ds.defaultSu elsewhere)
               + "$\\UUT$: thresholds of the single mining runs; the streams use the default.",
-              "\\end{table}", ""]
+              "\\end{table}", ""])
     open(os.path.join(out, "table_databases.tex"), "w", encoding="utf-8").write("\n".join(lines))
     for old in ("table_datasets.tex", "table_thresholds.tex"):   # merged into table_databases.tex
         if os.path.exists(os.path.join(out, old)):
@@ -4454,6 +4464,22 @@ def threshold_probe_keys(put, path=THRESHOLD_SCAN):
     put("threshold_probe_trajectory_min_pct", f"{100 * traj:g}", src)
     for name, counts in targets:
         put(f"DB_{name}_threshold_target_patterns", "; ".join(f"{int(c):,}" for c in counts.split(",")), src)
+
+
+
+def panel_label(part, label):
+    """Put the label of a table part, "(a) ...", as the first row of its tabular, above \\toprule.
+    sn-jnl sets the caption of a table at its first tabular, so a label written before that tabular
+    prints above the caption (measured on the manuscript)."""
+    i = next((k for k, x in enumerate(part) if x.startswith("\\begin{tabular*}")), None)
+    if i is None:
+        sys.exit(f"panel_label: no tabular* in the part labelled {label}")
+    head = part[i]
+    m = re.match(r"^(\\begin\{tabular\*\}\{\\textwidth\}\{(.*)\})\\toprule$", head)
+    if not m:
+        sys.exit(f"panel_label: the part does not open with a tabular* and \\toprule: {head}")
+    ncol = len(re.findall(r"[lrc]", re.sub(r"@\{[^{}]*(\{[^{}]*\})?[^{}]*\}", "", m.group(2))))
+    return part[:i] + [m.group(1), f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{{label}}} \\\\\\toprule"] + part[i + 1:]
 
 
 def export_all(out_dir=None):

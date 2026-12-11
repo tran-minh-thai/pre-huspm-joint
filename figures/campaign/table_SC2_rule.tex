@@ -1,9 +1,9 @@
-\begin{table}[pos=htbp]\centering
+\begin{table}[htbp]\centering
 \caption{Rescan rule and single-change variants, insertion streams}\label{tab:sc2_rule}
-{\raggedright (a) Rescan rule\par}
-{\footnotesize
+{
 \setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}\toprule
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}
+\multicolumn{10}{@{}l}{(a) Rescan rule} \\\toprule
  & \multicolumn{2}{c}{$\alpha$ (\%)} & & & & \multicolumn{4}{c}{Rescans} \\\cmidrule(lr){2-3}\cmidrule(l){7-10}
 Database & Median & Range & Gain & \begin{tabular}[b]{@{}r@{}}Median\\$\Phi/\beta$ (\%)\end{tabular} & \begin{tabular}[b]{@{}r@{}}No\\rescan\end{tabular} & Joint & SWUmax & TSU & \begin{tabular}[b]{@{}r@{}}Selec-\\tion\end{tabular} \\\midrule
 SIGN & 100.0 & 100.0--100.0 & 1.00 & 110 & 41 & \textbf{59} & \textbf{59} & \textbf{59} & 100 (100) \\
@@ -17,10 +17,10 @@ DUNNHUMBY & 56.4 & 33.6--82.5 & 1.78 & 1372 & 0 & \textbf{100} & \textbf{100} & 
 \bottomrule\end{tabular*}
 }
 \par\medskip
-{\raggedright (b) Single-change variants\par}
-{\footnotesize
+{
 \setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrr@{}}\toprule
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrr@{}}
+\multicolumn{9}{@{}l}{(b) Single-change variants} \\\toprule
  & \multicolumn{2}{c}{Rule time} & \multicolumn{2}{c}{Tracking} & Miner & \multicolumn{2}{c}{Floor} & Selection \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}\cmidrule(l){9-9}
 Database & TSU & SWUmax & Tracked & Time & Time & min & $L_{\mathrm{ref}}$ & Time \\\midrule

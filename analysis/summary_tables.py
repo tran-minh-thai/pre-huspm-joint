@@ -98,6 +98,22 @@ def rows_of(path):
         return list(csv.DictReader(f))
 
 
+
+def panel_label(part, label):
+    """Put the label of a table part, "(a) ...", as the first row of its tabular, above \\toprule.
+    sn-jnl sets the caption of a table at its first tabular, so a label written before that tabular
+    prints above the caption (measured on the manuscript)."""
+    i = next((k for k, x in enumerate(part) if x.startswith("\\begin{tabular*}")), None)
+    if i is None:
+        sys.exit(f"panel_label: no tabular* in the part labelled {label}")
+    head = part[i]
+    m = re.match(r"^(\\begin\{tabular\*\}\{\\textwidth\}\{(.*)\})\\toprule$", head)
+    if not m:
+        sys.exit(f"panel_label: the part does not open with a tabular* and \\toprule: {head}")
+    ncol = len(re.findall(r"[lrc]", re.sub(r"@\{[^{}]*(\{[^{}]*\})?[^{}]*\}", "", m.group(2))))
+    return part[:i] + [m.group(1), f"\\multicolumn{{{ncol}}}{{@{{}}l}}{{{label}}} \\\\\\toprule"] + part[i + 1:]
+
+
 def sc2_parts(keys, d, band_r=None, order=SC2_DBS):
     """Part (b) of table_SC2_rule: the tabular, its rows in the given order of databases."""
     k = lambda name: keys[name] if name in keys else sys.exit(f"table_SC2_rule (b): key {name} missing")
@@ -159,15 +175,13 @@ def sc2_rule(keys, d, band_r=None):
     if sorted(order) != sorted(SC2_DBS):
         sys.exit(f"table_SC2_rule: part (a) holds the databases {order}, expected {SC2_DBS}")
     part_b, problems = sc2_parts(keys, d, band_r, order)
-    tex = (["\\begin{table}[pos=htbp]\\centering",
+    tex = (["\\begin{table}[htbp]\\centering",
             "\\caption{Rescan rule and single-change variants, insertion streams}\\label{tab:sc2_rule}",
-            "{\\raggedright (a) Rescan rule\\par}",
             # both parts at the table size of every other table of the paper
-            "{\\footnotesize"] + part_a + ["}",
+            "{"] + panel_label(part_a, "(a) Rescan rule") + ["}",
             "\\par\\medskip",
-            "{\\raggedright (b) Single-change variants\\par}",
-            "{\\footnotesize",
-            "\\setlength{\\tabcolsep}{2pt}"] + part_b + ["}",
+            "{",
+            "\\setlength{\\tabcolsep}{2pt}"] + panel_label(part_b, "(b) Single-change variants") + ["}",
             "\\par\\smallskip\\raggedright (a) " + NOTE_A + " (b) " + NOTE_B,
             "\\end{table}", ""])
     return "\n".join(tex), problems
@@ -226,10 +240,10 @@ def mixed_tables(keys, d, band_r=None):
     pihup = {}
     def head(caption, label, last):
         cols = "r" * (7 + last.count("&"))
-        return ["\\begin{table}[pos=htbp]\\centering",
+        return ["\\begin{table}[htbp]\\centering",
                 f"\\caption{{{caption}}}\\label{{{label}}}",
-                "\\footnotesize",
-                "\\setlength{\\tabcolsep}{3pt}",
+                # 1.5 pt: at 3 pt the long-stream table is 27 pt wider than the 372 pt text of sn-jnl (measured)
+                "\\setlength{\\tabcolsep}{1.5pt}",
                 f"\\begin{{tabular*}}{{\\textwidth}}{{@{{\\extracolsep\\fill}}ll{cols}@{{}}}}\\toprule",
                 f"Setting & Database & {two('Pre-HUSPM-', 'Joint (s)')} & Remine & {two('Remine-', 'UUT')} & "
                 f"{two('Remine-', 'UUT-R')} & Fixed & $w=5$ & {last} \\\\\\midrule"]
